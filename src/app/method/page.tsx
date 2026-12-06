@@ -41,11 +41,11 @@ const CONFIDENCE: { level: string; text: string }[] = [
   { level: "Low", text: "A faded-out verdict with only the price and volume chart behind it, and no trade or liquidity data." },
 ];
 
-const WONT: { line: string; sub?: string }[] = [
-  { line: "Guess at intent.", sub: "A report says what an address did, never why." },
-  { line: "Link an address to a person." },
-  { line: "Pass off estimates as facts." },
-  { line: "Tell you what to buy or sell." },
+const WONT: { title: string; text: string }[] = [
+  { title: "Guess at intent", text: "A report says what an address did, never why it did it." },
+  { title: "Name a person", text: "Wallets are addresses. Gooplabb never says who is behind one." },
+  { title: "Pass off estimates as facts", text: "Anything estimated is labelled as an estimate, in the report itself." },
+  { title: "Tell you what to buy or sell", text: "It explains what happened. What you do with that is up to you." },
 ];
 
 export default function MethodPage() {
@@ -115,11 +115,13 @@ export default function MethodPage() {
 
         <section className="section home-section" aria-labelledby="wont">
           <h2 id="wont">What Gooplabb won&apos;t do</h2>
-          <ul className="method-wont">
+          <p className="section-lede">Some lines a report never crosses.</p>
+          <ul className="method-columns method-wont">
             {WONT.map((w) => (
-              <li key={w.line}>
-                {w.line}
-                {w.sub ? <span>{w.sub}</span> : null}
+              <li key={w.title}>
+                <Icon name="cross" size={26} />
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
               </li>
             ))}
           </ul>

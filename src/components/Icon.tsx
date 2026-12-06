@@ -20,6 +20,7 @@ const ICONS: Record<string, ReactElement> = {
   "data-source": <><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></>,
   "liquidity": <><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></>,
   "holders": <><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="16.5" cy="8" r="2.4"/><path d="M15.5 13.6c2.4-.3 4.3 1 5 3.9"/></>,
+  "cross": <><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></>,
 };
 
 export type IconName = keyof typeof ICONS;
