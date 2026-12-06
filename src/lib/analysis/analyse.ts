@@ -287,6 +287,8 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
   if (tradesSeen && devSoldUsd !== null) add({ id: "dev_sold", label: "Developer address sold around the collapse", value: devSoldUsd, display: devSoldUsd > 0 ? usd(devSoldUsd) : "Nothing", kind: "observed", sources: ["trades", "info"] });
   if (holdersChange !== null) add({ id: "holders_change", label: "Holders now vs peak", value: holdersChange, display: `${holdersNow!.toLocaleString("en-US")} (${holdersChange >= 0 ? "+" : ""}${pct(holdersChange)})`, kind: "derived", sources: ["holdersChart"] });
   const lookalike = lookalikeChars(`${d.token.symbol} ${d.token.name}`);
+  if (d.token.hiddenChars)
+    add({ id: "hidden_chars", label: "Name or ticker hides text-direction characters", value: 1, display: "Yes, removed for display", kind: "observed", sources: ["token"], tone: "bad" });
   if (lookalike) add({ id: "lookalike", label: "Ticker or name uses look-alike letters", value: 1, display: lookalike, kind: "observed", sources: ["token"], tone: "bad" });
   if (d.info?.top10Pct != null) add({ id: "top10", label: "Supply held by top 10 wallets", value: d.info.top10Pct, display: pct(d.info.top10Pct, 1), kind: "observed", sources: ["info"] });
   if (d.info && d.coverage.info?.status === "ok") {

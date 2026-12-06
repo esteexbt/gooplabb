@@ -120,3 +120,19 @@ export function getHoldersChart(network: string, token: string): Promise<CgResul
     analystOnly: true,
   });
 }
+
+/**
+ * Pools across a network, sorted server-side. Used by the Obituary to find
+ * tokens that collapsed in the last 24 hours. Checked with the probe script on
+ * 6 Dec 2026: sort works; price-change filter parameters are ignored.
+ */
+export function getMegafilterPools(
+  network: string,
+  sort: "h24_volume_usd_desc" | "h24_price_change_percentage_asc",
+  page: number,
+): Promise<CgResult<PoolsResponse>> {
+  return cgGet("/onchain/pools/megafilter", { networks: network, sort, page }, {
+    endpoint: `/onchain/pools/megafilter?networks=${network}&sort=${sort}`,
+    ttl: 900,
+  });
+}

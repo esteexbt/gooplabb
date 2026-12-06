@@ -12,12 +12,13 @@ export function Wordmark() {
   );
 }
 
-export function Header({ children, current }: { children?: ReactNode; current?: "cases" | "method" }) {
+export function Header({ children, current }: { children?: ReactNode; current?: "cases" | "method" | "obituary" }) {
   return (
     <header className="site-head">
       <Wordmark />
       {children}
       <nav className="site-nav" aria-label="Main">
+        <Link href="/obituary" aria-current={current === "obituary" ? "page" : undefined}>Obituary</Link>
         <Link href="/#case-files" aria-current={current === "cases" ? "page" : undefined}>Case files</Link>
         <Link href="/method" aria-current={current === "method" ? "page" : undefined}>Method</Link>
         <ThemeToggle />

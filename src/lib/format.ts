@@ -72,3 +72,18 @@ export function duration(seconds: number | null | undefined): string {
   if (s < 86_400 * 2) return `${Math.round(s / 3600)} h`;
   return `${Math.round(s / 86_400)} days`;
 }
+
+// Invisible characters that change text direction or hide text. Token names
+// sometimes use them to disguise what they are, for example "\u202enerraW",
+// which displays as "Warren".
+const HIDDEN = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+
+/** True when the text contains hidden direction or zero-width characters. */
+export function hasHiddenChars(text: string | null | undefined): boolean {
+  return !!text && new RegExp(HIDDEN.source).test(text);
+}
+
+/** Removes hidden direction and zero-width characters so text shows as it really is. */
+export function cleanText(text: string): string {
+  return text.replace(HIDDEN, "");
+}

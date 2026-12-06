@@ -3,6 +3,9 @@ import { AddressForm } from "@/components/AddressForm";
 import { CauseStack } from "@/components/CauseStack";
 import { GoopMark } from "@/components/GoopMark";
 import { HeroStage } from "@/components/HeroStage";
+import { ObituaryList, ObituarySkeleton } from "@/components/ObituaryList";
+import { getObituary } from "@/lib/obituaryData";
+import { Suspense } from "react";
 import { Footer, Header } from "@/components/Chrome";
 import { MiniTimeline } from "@/components/Timeline";
 import { analyse } from "@/lib/analysis/analyse";
@@ -11,6 +14,9 @@ import { syntheticDossier } from "@/lib/demo/synthetic";
 import { date } from "@/lib/format";
 import { listSnapshots } from "@/lib/snapshots";
 
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export default async function Home() {
   const snapshots = await listSnapshots();
@@ -43,6 +49,17 @@ export default async function Home() {
         </Link>
         </div>
 
+        <section className="section home-section" aria-labelledby="died">
+          <h2 id="died">Died in the last 24 hours</h2>
+          <p className="section-lede">Solana tokens that lost 90% or more today after real trading. Updated every hour.</p>
+          <Suspense fallback={<ObituarySkeleton rows={5} />}>
+            <HomeObituary />
+          </Suspense>
+          <p className="ob-more">
+            <Link href="/obituary">See the full obituary</Link>
+          </p>
+        </section>
+
         <section className="section home-section" aria-labelledby="causes">
           <h2 id="causes">What a report can tell you</h2>
           <p className="section-lede">Four ways tokens usually die. When the evidence doesn&apos;t clearly fit one, the report says so instead of guessing.</p>
@@ -72,4 +89,8 @@ export default async function Home() {
       <Footer method={METHOD_VERSION} />
     </>
   );
+}
+
+async function HomeObituary() {
+  return <ObituaryList data={await getObituary()} limit={5} />;
 }

@@ -31,7 +31,7 @@ const STEPS: { title: string; body: string; stage?: string }[] = [
 const EXTRA: { icon: IconName; title: string; text: string }[] = [
   { icon: "liquidity", title: "Estimated liquidity", text: "When a pool's starting liquidity was never recorded, often after a launchpad migration, the share removed is estimated, and the report says so." },
   { icon: "wallet", title: "Developer wallet", text: "If the wallet that pulled liquidity is the developer address CoinGecko lists, the report says that too." },
-  { icon: "warning", title: "Look-alike names", text: "Tickers or names that use look-alike letters from other alphabets, a common way to imitate real tokens, are flagged." },
+  { icon: "warning", title: "Look-alike names", text: "Tickers or names that use look-alike letters from other alphabets, or hidden characters that flip how text displays, are flagged. Both are common ways to imitate real tokens." },
   { icon: "evidence", title: "Thin trading", text: "If very little was sold around a crash, the report says the price fell on thin trading instead of blaming the few sellers it can see." },
 ];
 

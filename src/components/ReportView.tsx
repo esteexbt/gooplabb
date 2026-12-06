@@ -16,7 +16,7 @@ const ROLE_TEXT: Record<WalletRole, string> = {
   top_seller_lifetime: "Top lifetime seller",
   top_holder: "Top holder now",
 };
-const VERDICT_TONE: Record<VerdictClass, Tone> = {
+export const VERDICT_TONE: Record<VerdictClass, Tone> = {
   rug_pull: "bad",
   insider_dump: "bad",
   slow_bleed: "warn",
@@ -27,7 +27,7 @@ const VERDICT_TONE: Record<VerdictClass, Tone> = {
 const STATUS_TONE: Record<Report["status"], Tone> = { dead: "bad", dying: "warn", alive: "good", insufficient: "neutral" };
 const STAGE_TONE: Record<string, Tone> = { launch: "info", peak: "good", collapse: "bad", decline: "warn" };
 /** Colour a measurement only when the verdict rests on it, or when it's a red flag on its own. */
-const RED_FLAGS = new Set(["dev_removed", "lookalike", "dev_sold", "mint_authority", "freeze_authority"]);
+const RED_FLAGS = new Set(["dev_removed", "lookalike", "hidden_chars", "dev_sold", "mint_authority", "freeze_authority"]);
 const showTone = (s: Report["signals"][number]) => !!s.tone && s.tone !== "neutral" && (s.supportsVerdict === true || (s.tone === "bad" && RED_FLAGS.has(s.id)));
 
 const dropTone = (d: number | null): Tone | undefined => (d === null ? undefined : d >= 0.9 ? "bad" : d >= 0.5 ? "warn" : "good");

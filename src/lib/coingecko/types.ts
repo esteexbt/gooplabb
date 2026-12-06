@@ -46,6 +46,8 @@ export interface PoolAttributes {
   market_cap_usd?: string | null;
   reserve_in_usd?: string | null;
   volume_usd?: Record<string, string | null>;
+  price_change_percentage?: Record<string, string | null>;
+  transactions?: Record<string, { buys?: number; sells?: number; buyers?: number; sellers?: number } | null>;
   last_trade_timestamp?: number | string | null;
   launchpad_details?: LaunchpadDetails | null;
 }

@@ -4,6 +4,7 @@ import type { CgResult } from "@/lib/coingecko/client";
 import * as cg from "@/lib/coingecko/endpoints";
 import type { OhlcvResponse, PoolResource } from "@/lib/coingecko/types";
 import { THRESHOLDS as T } from "@/lib/analysis/config";
+import { cleanText, hasHiddenChars } from "@/lib/format";
 import { clean, evidenceWindow, locateCollapse, removeSpikes } from "@/lib/analysis/series";
 import type { Candle, Coverage, CoverageStatus, Dossier, LiquidityEvent, PoolSummary, SourceKey, Trade } from "@/lib/analysis/types";
 
@@ -89,7 +90,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
 
   const pools: PoolSummary[] = included.map((p) => ({
     address: p.attributes.address ?? poolAddress(p.id),
-    name: p.attributes.name ?? "Pool",
+    name: cleanText(p.attributes.name ?? "Pool"),
     dex: p.relationships?.dex?.data?.id ?? null,
     createdAt: toUnix(p.attributes.pool_created_at),
     reserveUsd: num(p.attributes.reserve_in_usd),
@@ -100,8 +101,9 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
 
   const token: Dossier["token"] = {
     address,
-    name: ta.name ?? "Unknown token",
-    symbol: ta.symbol ?? "?",
+    name: cleanText(ta.name ?? "") || "Unknown token",
+    symbol: cleanText(ta.symbol ?? "") || "?",
+    hiddenChars: hasHiddenChars(ta.name) || hasHiddenChars(ta.symbol),
     imageUrl: ta.image_url && !ta.image_url.includes("missing") ? ta.image_url : null,
     priceUsd: num(ta.price_usd),
     reserveUsd: num(ta.total_reserve_in_usd),

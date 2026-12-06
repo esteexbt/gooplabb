@@ -50,3 +50,20 @@ Every report shows the method version it was made with. When a rule or threshold
 - "All liquidity ever added" comes from the liquidity events fetched. If older events weren't fetched, the share can be overstated, so confidence is capped at medium.
 - Only the main pool (highest lifetime volume) is used for trades. Selling on other pools isn't counted.
 - Price and volume across pools are merged for the daily timeline; hourly detail comes from the main pool.
+
+## The Obituary
+
+Every hour Gooplabb scans the day's busiest Solana pools and the day's biggest
+drops (CoinGecko `pools/megafilter`, sorted by 24-hour volume and by 24-hour
+price change). A token is listed when it lost 90% or more in 24 hours while
+trading at least $20,000 in that time. One entry per token, using its busiest
+pool, biggest first, up to 15.
+
+This is a screen, not a verdict. The cause of death comes only from the full
+report, which the five biggest entries run automatically. Every row shows the
+token's address, and a ticker that appears twice is labelled, because copycats
+reuse famous tickers.
+
+Names with hidden direction or zero-width characters (for example a name that
+displays as "Warren" but is stored reversed) are cleaned for display and
+flagged, in the Obituary and in reports.

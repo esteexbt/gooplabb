@@ -85,8 +85,11 @@ export interface Dossier {
   collectedAt: string;
   token: {
     address: string;
+    /** Display name with hidden direction and zero-width characters removed. */
     name: string;
     symbol: string;
+    /** The original name or ticker contained hidden direction or zero-width characters. */
+    hiddenChars?: boolean;
     imageUrl: string | null;
     priceUsd: number | null;
     reserveUsd: number | null;

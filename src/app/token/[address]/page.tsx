@@ -6,10 +6,9 @@ import { Footer, Header } from "@/components/Chrome";
 import { ReportView } from "@/components/ReportView";
 import { GoopMark } from "@/components/GoopMark";
 import { ReportSkeleton, type QuickToken } from "@/components/ReportSkeleton";
-import { analyse } from "@/lib/analysis/analyse";
 import { METHOD_VERSION } from "@/lib/analysis/config";
 import { DEFAULT_CHAIN, getChain } from "@/lib/chains";
-import { collect } from "@/lib/collect";
+import { getReport } from "@/lib/reportCache";
 import { getToken } from "@/lib/coingecko/endpoints";
 
 export const dynamic = "force-dynamic";
@@ -71,7 +70,7 @@ async function SkeletonWithToken({ address }: { address: string }) {
 
 async function Report({ address }: { address: string }) {
   const chain = getChain(DEFAULT_CHAIN)!;
-  const result = await collect(chain, address);
+  const result = await getReport(chain, address);
   if ("error" in result) {
     const copy: Record<typeof result.error, readonly [string, string]> = {
       no_key: ["The CoinGecko API key isn't set up", "Add COINGECKO_API_KEY to .env.local (see .env.example), restart the server and try again."],
@@ -83,7 +82,7 @@ async function Report({ address }: { address: string }) {
     const [title, body] = copy[result.error];
     return <State title={title} body={body} />;
   }
-  return <ReportView report={analyse(result, new Date())} />;
+  return <ReportView report={result} />;
 }
 
 function Frame({ children }: { children: React.ReactNode }) {

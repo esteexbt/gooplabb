@@ -188,7 +188,7 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 400; 
 .hero p.lede { font-size: var(--s-20); line-height: 1.5; color: var(--muted); max-width: 62ch; margin: 0 0 36px; text-wrap: balance; }
 .hero form { width: 100%; max-width: 680px; }
 .hero .search { max-width: none; text-align: left; }
-.hero .search-error { text-align: left; }
+.hero .search-error { text-align: center; margin: 12px 0 0; }
 .samples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 0 20px; font-size: var(--s-13); color: var(--faint); }
 .samples a { text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
 .samples a:hover { color: var(--text); border-color: var(--line-strong); }
@@ -456,6 +456,24 @@ td.status[data-s="error"]::before { background: var(--death); }
 @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .ph, .reading .pulse, .ph-chart { animation: none; } }
 @media (max-width: 720px) { .ph-chart { height: 240px; } }
+
+/* ---------- obituary ---------- */
+.ob-section { margin-top: 56px; }
+table.obituary td { vertical-align: middle; padding-top: 16px; padding-bottom: 16px; }
+.ob-token a { text-decoration: none; }
+.ob-sub { display: block; font-size: var(--s-13); margin-top: 3px; }
+.ob-flag { color: var(--caution); }
+.ob-cause { font-weight: 500; text-decoration: none; }
+.ob-cause[data-tone] { color: var(--tone); }
+.ob-cause:hover { text-decoration: underline; }
+.ob-run { color: var(--muted); }
+.ob-reading { animation: breathe 1.8s ease-in-out infinite; }
+.ob-empty { color: var(--muted); text-align: center; padding: 32px 0; margin: 0; }
+.ob-meta { margin: 14px 0 0; font-size: var(--s-13); color: var(--faint); }
+.ob-more { text-align: center; margin: 28px 0 0; }
+.ob-more a { color: var(--text); }
+@media (max-width: 760px) { .ob-hide-sm { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ob-reading { animation: none; } }
 
 /* ---------- method page: same grammar as the homepage ---------- */
 .method-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 0 0; }

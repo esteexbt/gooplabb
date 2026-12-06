@@ -6,6 +6,13 @@
 export const METHOD_VERSION = "method v0.3";
 
 export const THRESHOLDS = {
+  /** The Obituary: tokens that collapsed in the last 24 hours after real trading. */
+  obituary: {
+    minDrop24h: 0.9,
+    minVolume24hUsd: 20_000,
+    maxEntries: 15,
+    reportsShown: 5,
+  },
   /** Minimum candles before we analyse anything. */
   minCandles: 6,
 
