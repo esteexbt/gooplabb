@@ -35,6 +35,7 @@ export function AddressForm({ compact = false, autoFocus = false }: { compact?: 
   return (
     <form onSubmit={submit} noValidate role="search">
       <div className={`search${compact ? " compact" : ""}`}>
+        <span className="search-field">
         {compact ? null : (
           <Icon name="search" size={19} />
         )}
@@ -54,6 +55,7 @@ export function AddressForm({ compact = false, autoFocus = false }: { compact?: 
           aria-invalid={error && !error.empty ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
         />
+        </span>
         <button type="submit" disabled={pending}>{pending ? "Opening…" : compact ? "Look up" : "Run report"}</button>
       </div>
       {error ? (

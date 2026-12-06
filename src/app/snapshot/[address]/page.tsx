@@ -21,7 +21,7 @@ export default async function SnapshotPage(props: PageProps<"/snapshot/[address]
           <Link href={`/token/${address}`}>Run a fresh report with live data</Link>
         </p>
       </main>
-      <Footer method={report.method} />
+      <Footer />
     </>
   );
 }

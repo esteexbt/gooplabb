@@ -177,3 +177,39 @@ describe("locateCollapse", () => {
     expect(found.deathT).toBe(10800);
   });
 });
+
+describe("young tokens", () => {
+  // Seen live on the Obituary: a token four hours old, down 99.9%, reported "Still alive"
+  // because its one daily candle was both its peak and its present.
+  function youngDossier(withFine: boolean): Dossier {
+    const d = syntheticDossier("rug_pull");
+    const now = Math.floor(new Date(d.collectedAt).getTime() / 1000);
+    const t0 = now - 4 * 3600;
+    const fine = Array.from({ length: 48 }, (_, i) => {
+      const p = i < 30 ? 0.001 * (1 + i / 5) : 0.000005;
+      return { t: t0 + i * 300, o: p, h: p, l: p, c: p, v: 5_000 };
+    });
+    const hourly = [0, 12, 24, 36].map((i) => ({ ...fine[i + 11]!, t: t0 + (i / 12) * 3600 }));
+    d.candles = {
+      daily: [{ t: Math.floor(t0 / 86_400) * 86_400, o: 0.001, h: 0.007, l: 0.000005, c: 0.000005, v: 240_000 }],
+      hourly,
+      fine: withFine ? fine : [],
+    };
+    d.pools = d.pools.map((p) => ({ ...p, createdAt: t0 }));
+    d.token = { ...d.token, priceUsd: 0.000005, lastTradeAt: now - 60 };
+    return d;
+  }
+
+  it("reads a token that is only hours old from 5-minute candles", () => {
+    const r = analyse(youngDossier(true));
+    expect(r.status).toBe("dead");
+    expect(r.verdict.cls).not.toBe("still_alive");
+    expect(r.series.resolution).toBe("minute");
+    expect(r.verdict.deathPrecision).toBe("minute");
+  });
+
+  it("says there is too little history rather than 'still alive' when only one daily candle exists", () => {
+    const r = analyse(youngDossier(false));
+    expect(r.status).toBe("insufficient");
+  });
+});

@@ -3,7 +3,7 @@
  * These are starting values for method v0.1, to be tuned against real
  * tokens in the gallery. Change METHOD_VERSION whenever a rule changes.
  */
-export const METHOD_VERSION = "method v0.3";
+export const METHOD_VERSION = "method v0.4";
 
 export const THRESHOLDS = {
   /** The Obituary: tokens that collapsed in the last 24 hours after real trading. */

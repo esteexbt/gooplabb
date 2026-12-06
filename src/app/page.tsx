@@ -9,7 +9,6 @@ import { Suspense } from "react";
 import { Footer, Header } from "@/components/Chrome";
 import { MiniTimeline } from "@/components/Timeline";
 import { analyse } from "@/lib/analysis/analyse";
-import { METHOD_VERSION } from "@/lib/analysis/config";
 import { syntheticDossier } from "@/lib/demo/synthetic";
 import { date } from "@/lib/format";
 import { listSnapshots } from "@/lib/snapshots";
@@ -86,7 +85,7 @@ export default async function Home() {
           )}
         </section>
       </main>
-      <Footer method={METHOD_VERSION} />
+      <Footer />
     </>
   );
 }

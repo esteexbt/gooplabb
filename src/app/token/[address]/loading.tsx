@@ -7,7 +7,7 @@ export default function Loading() {
   return (
     <>
       <Header>
-        <div style={{ flex: "0 1 400px", marginLeft: "auto" }}>
+        <div className="head-search">
           <AddressForm compact />
         </div>
       </Header>

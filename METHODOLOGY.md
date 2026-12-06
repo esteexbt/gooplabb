@@ -1,4 +1,4 @@
-# Gooplabb methodology, v0.3
+# Gooplabb methodology, v0.4
 
 Every report shows the method version it was made with. When a rule or threshold changes, the version changes. All thresholds live in `src/lib/analysis/config.ts`.
 
@@ -13,7 +13,7 @@ Every report shows the method version it was made with. When a rule or threshold
 ## Steps
 
 1. **Peak.** The highest *closing* price, so a single-trade wick doesn't count. One-candle spikes more than 3x the closes on both sides, on no more volume than the candles around them, are ignored and listed under "What we couldn't see" (a stablecoin printing $4.80 for one day in a thin pool is not a peak).
-2. **Collapse.** After the peak, the window (6 hours on hourly data, one day on daily data) with the largest fall. The **time of death** is the candle with the largest single fall inside that window, refined to 5-minute candles when available. It is only reported when the fall is 50% or more.
+2. **Collapse.** After the peak, the window (6 hours on hourly or 5-minute data, one day on daily data) with the largest fall. The **time of death** is the candle with the largest single fall inside that window, refined to 5-minute candles when available. It is only reported when the fall is 50% or more.
 3. **Status.**
    - *Dead*: 99% or more below peak; or 90% or more below peak with recent daily volume at 2% or less of the busiest day, or nothing traded for 7 days.
    - *Dying*: 70% or more below peak.
@@ -40,6 +40,7 @@ Every report shows the method version it was made with. When a rule or threshold
 
 ## Changes
 
+- v0.4 (6 Dec 2026): tokens only a few hours old are read from 5-minute candles, and a token with fewer than 6 candles at any resolution is reported as "not enough history". Found on the Obituary: a 4-hour-old token down 99.9% was reported "Still alive" because its single daily candle was both its peak and its current price.
 - v0.3 (4 Dec 2026): ignore one-candle, low-volume price spikes. Found on a bridged DAI pool that showed a fake $4.81 peak.
 
 - v0.2 (4 Dec 2026): total-loss rule for "dead", estimated liquidity share, developer-removal and look-alike checks, thin-trading wording. Found by testing real tokens (MoonBoy, a fake USDT).

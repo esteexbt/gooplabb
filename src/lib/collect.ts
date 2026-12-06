@@ -205,8 +205,26 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   empty.candles.hourly = hourly;
 
   const useHourly = hourly.length >= T.minCandles;
-  const detection = removeSpikes(useHourly ? hourly : daily).candles;
-  const windowSec = useHourly ? T.collapseWindowHours * HOUR : DAY;
+
+  // 4b. A token only a few hours old has too few hourly candles to read. Fetch 5-minute
+  //     candles for its whole life instead (1000 of them cover about 3.5 days).
+  let finePerPool: typeof hourlyPerPool = [];
+  if (!useHourly && launch > nowSec - 3 * DAY) {
+    finePerPool = await Promise.all(
+      candidates.map(async (p) => {
+        const res = await cg.getPoolOhlcv(net, p.address, "minute", { aggregate: 5, limit: 1000 });
+        return { pool: p, res, rows: clean(candlesOf(res)) };
+      }),
+    );
+    empty.candles.fine = mergeCandles(finePerPool.map((x) => x.rows));
+    const firstFine = finePerPool.find((x) => x.res.ok)?.res ?? finePerPool[0]?.res;
+    if (firstFine) coverage.ohlcvFine = cov(firstFine, empty.candles.fine.length);
+  }
+  const useFine = !useHourly && empty.candles.fine.length >= T.minCandles;
+  const intraday = useHourly || useFine;
+
+  const detection = removeSpikes(useHourly ? hourly : useFine ? empty.candles.fine : daily).candles;
+  const windowSec = intraday ? T.collapseWindowHours * HOUR : DAY;
   const found = locateCollapse(detection, windowSec);
   if (!found?.deathT || !found.windowStart || found.drop < T.sharpDrop * 0.6) {
     coverage.trades = { status: "missing", endpoint: `/onchain/networks/${net}/pools/{pool}/trades/range`, note: "No sharp collapse to investigate." };
@@ -214,14 +232,14 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     return empty;
   }
 
-  const window = evidenceWindow(found.deathT, useHourly ? "hour" : "day", T.evidenceWindowHours);
+  const window = evidenceWindow(found.deathT, useHourly ? "hour" : useFine ? "minute" : "day", T.evidenceWindowHours);
   const from = window.from;
   // CoinGecko rejects a "to" that is even slightly in the future (clock skew), so stay 5 minutes behind now.
   const to = Math.min(window.to, nowSec - 300);
 
   // Which pools actually traded around the collapse? Rank by volume in the window.
   const volumeIn = (rows: Candle[]) => rows.filter((c) => c.t >= from && c.t <= to).reduce((sum, c) => sum + c.v, 0);
-  const source = useHourly ? hourlyPerPool : dailyPerPool;
+  const source = useHourly ? hourlyPerPool : useFine ? finePerPool : dailyPerPool;
   const activePools = source
     .map((x) => ({ pool: x.pool, vol: volumeIn(x.rows) }))
     .filter((x) => x.vol > 0)

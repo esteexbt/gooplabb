@@ -223,7 +223,7 @@ export interface Report {
     launchedAt: Unix | null;
     lifespanDays: number | null;
   };
-  series: { resolution: "hour" | "day"; candles: Candle[] };
+  series: { resolution: "minute" | "hour" | "day"; candles: Candle[] };
   events: TimelineEvent[];
   signals: Signal[];
   wallets: WalletFinding[];

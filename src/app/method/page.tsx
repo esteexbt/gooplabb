@@ -3,7 +3,7 @@ import { CauseStack } from "@/components/CauseStack";
 import { Footer, Header } from "@/components/Chrome";
 import { Icon, type IconName } from "@/components/Icon";
 import { MethodDiagram } from "@/components/MethodDiagram";
-import { METHOD_VERSION, THRESHOLDS as T } from "@/lib/analysis/config";
+import { THRESHOLDS as T } from "@/lib/analysis/config";
 import { pct } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Method" };
@@ -54,7 +54,6 @@ export default function MethodPage() {
       <Header current="method" />
       <main>
         <section className="method-hero">
-          <span className="method-version">{METHOD_VERSION.replace("method", "Method")}</span>
           <h1>How Gooplabb decides</h1>
           <p className="lede">
             Every report follows the same written rules, using only data from the CoinGecko API. Every number links back to where it came from, and when the evidence
@@ -130,7 +129,7 @@ export default function MethodPage() {
           </p>
         </section>
       </main>
-      <Footer method={METHOD_VERSION} />
+      <Footer />
     </>
   );
 }

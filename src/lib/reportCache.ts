@@ -27,7 +27,7 @@ async function build(chainId: ChainId, address: string): Promise<Report> {
 
 const cachedReport = unstable_cache(
   async (chainId: ChainId, address: string): Promise<Report> => build(chainId, address),
-  ["gooplabb-report-v1"],
+  ["gooplabb-report-v2"],
   { revalidate: REPORT_TTL_SECONDS, tags: ["reports"] },
 );
 
@@ -35,7 +35,7 @@ const cachedReport = unstable_cache(
 // doesn't change by the minute, so they are kept longer to save CoinGecko calls.
 const cachedLongReport = unstable_cache(
   async (chainId: ChainId, address: string): Promise<Report> => build(chainId, address),
-  ["gooplabb-report-long-v1"],
+  ["gooplabb-report-long-v2"],
   { revalidate: 6 * 3600, tags: ["reports"] },
 );
 

@@ -245,7 +245,7 @@ export function ReportView({ report, notice }: { report: Report; notice?: string
       ) : null}
 
       {/* 8. Sources */}
-      <Section id="sources" title="Sources" lede={`${report.synthetic ? "Generated sample data, not fetched from any API." : `Fetched from the CoinGecko API on ${dateTime(Math.floor(Date.parse(report.collectedAt) / 1000))}.`} Analysed with ${report.method}.`}>
+      <Section id="sources" title="Sources" lede={`${report.synthetic ? "Generated sample data, not fetched from any API." : `Fetched from the CoinGecko API on ${dateTime(Math.floor(Date.parse(report.collectedAt) / 1000))}.`}`}>
         <details className="sources">
           <summary>Show every endpoint and what it returned</summary>
           <div className="table-wrap">

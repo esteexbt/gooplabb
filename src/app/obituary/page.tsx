@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Attribution, Footer, Header } from "@/components/Chrome";
 import { ObituaryList, ObituarySkeleton } from "@/components/ObituaryList";
-import { METHOD_VERSION, THRESHOLDS as T } from "@/lib/analysis/config";
+import { THRESHOLDS as T } from "@/lib/analysis/config";
 import { pct, usd } from "@/lib/format";
 import { getObituary } from "@/lib/obituaryData";
 
@@ -47,7 +47,7 @@ export default function ObituaryPage() {
           <Attribution />
         </section>
       </main>
-      <Footer method={METHOD_VERSION} />
+      <Footer />
     </>
   );
 }

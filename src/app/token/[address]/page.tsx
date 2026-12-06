@@ -6,7 +6,6 @@ import { Footer, Header } from "@/components/Chrome";
 import { ReportView } from "@/components/ReportView";
 import { GoopMark } from "@/components/GoopMark";
 import { ReportSkeleton, type QuickToken } from "@/components/ReportSkeleton";
-import { METHOD_VERSION } from "@/lib/analysis/config";
 import { DEFAULT_CHAIN, getChain } from "@/lib/chains";
 import { getReport } from "@/lib/reportCache";
 import { getToken } from "@/lib/coingecko/endpoints";
@@ -89,12 +88,12 @@ function Frame({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header>
-        <div style={{ flex: "0 1 400px", marginLeft: "auto" }}>
+        <div className="head-search">
           <AddressForm compact />
         </div>
       </Header>
       <main>{children}</main>
-      <Footer method={METHOD_VERSION} />
+      <Footer />
     </>
   );
 }

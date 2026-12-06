@@ -41,7 +41,7 @@ export function Attribution({ className = "attribution" }: { className?: string 
   );
 }
 
-export function Footer({ method }: { method?: string }) {
+export function Footer() {
   return (
     <footer className="site-foot">
       <span className="foot-brand">
@@ -54,7 +54,7 @@ export function Footer({ method }: { method?: string }) {
           Coingecko API
         </a>
       </span>
-      <span>{method ? `${method[0]!.toUpperCase()}${method.slice(1)}. ` : ""}Reports describe on-chain activity, not intent. Not financial advice.</span>
+      <span>Reports describe on-chain activity, not intent. Not financial advice.</span>
     </footer>
   );
 }

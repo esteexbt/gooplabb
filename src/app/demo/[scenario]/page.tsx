@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { ReportView } from "@/components/ReportView";
 import { analyse } from "@/lib/analysis/analyse";
-import { METHOD_VERSION } from "@/lib/analysis/config";
 import { syntheticDossier, type Scenario } from "@/lib/demo/synthetic";
 
 const SCENARIOS: { id: Scenario; name: string }[] = [
@@ -28,7 +27,7 @@ export default async function DemoPage(props: PageProps<"/demo/[scenario]">) {
       <main>
         <ReportView report={report} notice="Example report built from generated data, not a real token. It shows how a report reads." />
       </main>
-      <Footer method={METHOD_VERSION} />
+      <Footer />
     </>
   );
 }

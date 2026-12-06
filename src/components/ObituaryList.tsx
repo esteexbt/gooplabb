@@ -29,7 +29,7 @@ function ago(iso: string | null, now: number): string {
 /** The cause of death, from the full report. Streams in after the list. */
 async function Cause({ mint }: { mint: string }) {
   const report = await getReport(getChain(DEFAULT_CHAIN)!, mint, { long: true });
-  if ("error" in report) return <span className="faint">Report unavailable right now</span>;
+  if ("error" in report) return <span className="faint">Report unavailable</span>;
   const tone = VERDICT_TONE[report.verdict.cls];
   return (
     <Link href={`/token/${mint}`} className="ob-cause" data-tone={tone === "neutral" ? undefined : tone}>
@@ -48,14 +48,18 @@ function Row({ e, rank, now, sharedTicker }: { e: ObituaryEntry; rank: number; n
         </Link>
         <span className="ob-sub faint">
           <span className="mono">{shortAddress(e.mint)}</span>, {e.dex ? (DEX[e.dex] ?? e.dex) : "unknown DEX"}
-          {sharedTicker ? <span className="ob-flag">, same ticker as another token here</span> : null}
-          {e.hiddenChars ? <span className="ob-flag">, hidden characters in its name</span> : null}
         </span>
+        {sharedTicker || e.hiddenChars ? (
+          <span className="ob-flags">
+            {sharedTicker ? <span className="ob-flag">Duplicate ticker</span> : null}
+            {e.hiddenChars ? <span className="ob-flag">Hidden characters in its name</span> : null}
+          </span>
+        ) : null}
       </td>
-      <td className="num" data-tone="bad">{Math.abs(e.change24h) >= 0.999 ? "over 99.9%" : pct(Math.abs(e.change24h), 1)}</td>
-      <td className="num">{usd(e.volume24hUsd)}</td>
-      <td className="num ob-hide-sm">{e.liquidityUsd == null ? "–" : e.liquidityUsd < 1 ? "under $1" : usd(e.liquidityUsd)}</td>
-      <td className="num ob-hide-sm">{ago(e.poolCreatedAt, now)}</td>
+      <td className="num" data-tone="bad" data-label="Fell in 24 h">{Math.abs(e.change24h) >= 0.999 ? "over 99.9%" : pct(Math.abs(e.change24h), 1)}</td>
+      <td className="num" data-label="Traded in 24 h">{usd(e.volume24hUsd)}</td>
+      <td className="num" data-label="Liquidity left">{e.liquidityUsd == null ? "–" : e.liquidityUsd < 1 ? "under $1" : usd(e.liquidityUsd)}</td>
+      <td className="num" data-label="Pool created">{ago(e.poolCreatedAt, now)}</td>
       <td className="ob-cause-cell">
         {rank < T.obituary.reportsShown ? (
           <Suspense fallback={<span className="faint ob-reading">Reading the evidence…</span>}>
@@ -90,8 +94,8 @@ export function ObituaryList({ data, limit }: { data: Obituary | null; limit?: n
             <th scope="col">Token</th>
             <th scope="col" className="num">Fell in 24 h</th>
             <th scope="col" className="num">Traded in 24 h</th>
-            <th scope="col" className="num ob-hide-sm">Liquidity left</th>
-            <th scope="col" className="num ob-hide-sm">Pool created</th>
+            <th scope="col" className="num">Liquidity left</th>
+            <th scope="col" className="num">Pool created</th>
             <th scope="col">Cause of death</th>
           </tr>
         </thead>
@@ -115,8 +119,8 @@ export function ObituarySkeleton({ rows = 5 }: { rows?: number }) {
               <td><span className="ph" /></td>
               <td className="num"><span className="ph short" /></td>
               <td className="num"><span className="ph short" /></td>
-              <td className="num ob-hide-sm"><span className="ph short" /></td>
-              <td className="num ob-hide-sm"><span className="ph short" /></td>
+              <td className="num"><span className="ph short" /></td>
+              <td className="num"><span className="ph short" /></td>
               <td><span className="ph" /></td>
             </tr>
           ))}

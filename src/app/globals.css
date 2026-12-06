@@ -145,6 +145,7 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 400; 
 /* ---------- search ---------- */
 .search { position: relative; display: flex; align-items: center; width: 100%; max-width: 640px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 6px 6px 20px; box-shadow: var(--shadow); transition: border-color 0.15s, box-shadow 0.15s; }
 .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.search-field { display: flex; align-items: center; flex: 1; min-width: 0; }
 .search svg { width: 17px; height: 17px; color: var(--faint); flex: none; }
 .search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text); font-family: var(--mono); font-size: var(--s-15); padding: 10px 12px; }
 .search input::placeholder { color: var(--faint); font-family: var(--sans); }
@@ -361,8 +362,14 @@ html { scroll-behavior: smooth; }
 
 /* Chart */
 .chart { padding: 20px 20px 14px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); margin: 0; }
-.chart-scroll { overflow-x: auto; }
-.chart svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .chart-narrow { display: none; }
+@media (max-width: 640px) {
+  .chart { padding: 14px 10px 12px; }
+  .chart .chart-wide { display: none; }
+  .chart .chart-narrow { display: block; }
+  .legend { gap: 6px 14px; padding: 0 6px; }
+}
 .chart .grid line { stroke: var(--line); }
 .chart .axis text { fill: var(--faint); font-family: var(--sans); font-size: 11px; }
 .chart .area { fill: var(--chart-fill); }
@@ -462,7 +469,8 @@ td.status[data-s="error"]::before { background: var(--death); }
 table.obituary td { vertical-align: middle; padding-top: 16px; padding-bottom: 16px; }
 .ob-token a { text-decoration: none; }
 .ob-sub { display: block; font-size: var(--s-13); margin-top: 3px; }
-.ob-flag { color: var(--caution); }
+.ob-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ob-flag { font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; background: var(--caution-soft); color: var(--caution); white-space: nowrap; }
 .ob-cause { font-weight: 500; text-decoration: none; }
 .ob-cause[data-tone] { color: var(--tone); }
 .ob-cause:hover { text-decoration: underline; }
@@ -472,7 +480,6 @@ table.obituary td { vertical-align: middle; padding-top: 16px; padding-bottom: 1
 .ob-meta { margin: 14px 0 0; font-size: var(--s-13); color: var(--faint); }
 .ob-more { text-align: center; margin: 28px 0 0; }
 .ob-more a { color: var(--text); }
-@media (max-width: 760px) { .ob-hide-sm { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ob-reading { animation: none; } }
 
 /* ---------- method page: same grammar as the homepage ---------- */
@@ -485,7 +492,13 @@ table.obituary td { vertical-align: middle; padding-top: 16px; padding-bottom: 1
 .steps li[data-stage="collapse"] .step-num { border-color: var(--death); color: var(--death); }
 .method-diagram { width: 100%; margin: 48px 0 0; padding: 28px 28px 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); text-align: left; }
 .method-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
-@media (max-width: 760px) { .method-diagram { padding: 18px 14px 12px; overflow-x: auto; } .method-diagram svg { min-width: 720px; } }
+/* Phones: the whole diagram fits; labels give way to bigger numbered badges, explained in the steps below */
+@media (max-width: 760px) {
+  .method-diagram { padding: 18px 12px 12px; margin-top: 36px; }
+  .md-label, .md-note { display: none; }
+  .md-badge { transform-box: fill-box; transform-origin: center; transform: scale(3); }
+  .md-price, .md-threshold, .md-death, .md-spike, .md-peak, .md-spike-dot { vector-effect: non-scaling-stroke; }
+}
 .method-diagram figcaption { margin-top: 10px; font-size: var(--s-13); color: var(--faint); }
 .md-area { fill: var(--text); opacity: 0.05; }
 .md-price { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
@@ -551,3 +564,72 @@ td[data-tone] { color: var(--tone); }
 .steps li[data-tone] .dot { border-color: var(--tone); }
 .steps li[data-stage="collapse"] .dot { background: var(--death); border-color: var(--death); }
 .steps li[data-stage="collapse"] .step-label { color: var(--death); }
+/* Spread the columns evenly so the numbers don't bunch up on the right. */
+@media (min-width: 761px) {
+  table.obituary { table-layout: fixed; }
+  table.obituary th:nth-child(1) { width: 30%; }
+  table.obituary th:nth-child(2),
+  table.obituary th:nth-child(5) { width: 13%; }
+  table.obituary th:nth-child(3),
+  table.obituary th:nth-child(4) { width: 14%; }
+  /* Last column ends flush with the right edge, as the token column starts flush with the left */
+  table.obituary th:nth-child(6), table.obituary td:nth-child(6) { padding-left: 40px; text-align: right; }
+}
+
+/* ---------- phones ---------- */
+.head-search { flex: 0 1 400px; margin-left: auto; }
+.site-nav a { white-space: nowrap; }
+@media (max-width: 640px) {
+  /* The mark alone; the name is still read out by the link's label */
+  .site-head { flex-wrap: wrap; gap: 12px 16px; padding: 16px 0; }
+  .wordmark span { display: none; }
+  .wordmark svg { width: 30px; height: auto; }
+  .site-nav { gap: 18px; font-size: 0.875rem; }
+  .theme-toggle { width: 32px; height: 32px; }
+  .head-search { order: 3; flex: 1 1 100%; margin-left: 0; }
+  .head-search .search.compact { max-width: none; }
+
+  .hero h1 { margin-bottom: 16px; }
+  .hero p.lede { font-size: var(--s-17); margin-bottom: 28px; }
+  .hero-field { opacity: 0.6; }
+  .hero .search { flex-direction: column; align-items: stretch; gap: 12px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .hero .search:focus-within { box-shadow: none; }
+  .hero .search-field { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 8px 4px 18px; transition: border-color 0.15s, box-shadow 0.15s; }
+  .hero .search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .hero .search input { padding: 12px 10px; }
+  .hero .search button { width: 100%; padding-top: 14px; padding-bottom: 14px; }
+
+  .home-section { margin-top: 96px; }
+  .method-hero { padding-top: 32px; }
+  .method-hero .lede { font-size: var(--s-17); }
+  .section { margin-top: 80px; }
+  .section-block { margin-top: 48px; }
+  .site-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* Obituary rows become cards on phones: name and cause on top, the numbers as label/value rows */
+@media (max-width: 760px) {
+  table.obituary, table.obituary tbody { display: block; }
+  table.obituary thead { display: none; }
+  table.obituary tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; margin-bottom: 12px; padding: 18px 18px 12px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+  table.obituary td { display: block; border: 0; padding: 0 !important; text-align: left; white-space: normal; }
+  table.obituary td.ob-token { grid-column: 1; grid-row: 1; font-size: var(--s-17); }
+  table.obituary td.ob-token .ob-sub { font-size: var(--s-13); }
+  table.obituary td.ob-cause-cell { grid-column: 2; grid-row: 1; text-align: right; max-width: 52vw; font-size: var(--s-15); line-height: 1.4; padding-top: 3px !important; }
+  table.obituary td.num { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 9px 0 !important; border-top: 1px solid var(--line); font-size: var(--s-15); }
+  table.obituary td.num:nth-child(2) { margin-top: 14px; }
+  table.obituary td.num::before { content: attr(data-label); color: var(--muted); }
+}
+
+/* Key moments: what happened and the amount on one line, the time under it */
+@media (max-width: 720px) {
+  table.moments, table.moments tbody { display: block; }
+  table.moments thead { display: none; }
+  table.moments tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.moments td { border: 0; padding: 0 !important; }
+  table.moments td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  table.moments td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+  table.moments td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; color: var(--faint); font-size: var(--s-13); }
+  table.moments td:nth-child(2)::after { content: " UTC"; }
+}
+.chart-narrow .axis text, .chart-narrow .evt text { font-size: 12.5px; }

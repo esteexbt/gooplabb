@@ -56,7 +56,18 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     coverage: d.coverage,
   };
 
-  if (daily.length + hourly.length < T.minCandles) {
+  // Hourly candles when there are enough. A token only a few hours old has too few,
+  // so its price is read from 5-minute candles covering its whole life instead.
+  const useHourly = hourly.length >= T.minCandles;
+  const lifeStart = Math.min(primaryPool?.createdAt ?? Infinity, hourly[0]?.t ?? Infinity);
+  const fineLife = removeSpikes(fine).candles;
+  const useFine = !useHourly && fineLife.length >= T.minCandles && fineLife[0]!.t <= lifeStart + HOUR;
+  const intraday = useHourly || useFine;
+  const detection = useHourly ? hourly : useFine ? fineLife : daily;
+  const detectionSource: SourceKey = useHourly ? "ohlcvHourly" : useFine ? "ohlcvFine" : "ohlcvDaily";
+
+  if (detection.length < T.minCandles) {
+    const most = Math.max(daily.length, hourly.length, fine.length);
     return {
       ...base,
       status: "insufficient",
@@ -65,9 +76,9 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
         confidence: null,
         headline: "Not enough price history to analyse",
         explanation:
-          daily.length + hourly.length === 0
+          most === 0
             ? "CoinGecko returned no price history for this token's pools, so there is nothing to reconstruct yet."
-            : `Only ${daily.length + hourly.length} price candles are available. Gooplabb needs at least ${T.minCandles} before it says anything.`,
+            : `Only ${most} price candles are available. Gooplabb needs at least ${T.minCandles} before it says anything.`,
         timeOfDeath: null,
         deathPrecision: null,
       },
@@ -82,14 +93,12 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
   }
 
   // ---- price shape ------------------------------------------------------
-  const useHourly = hourly.length >= T.minCandles;
-  const detection = useHourly ? hourly : daily;
-  const windowSec = useHourly ? T.collapseWindowHours * HOUR : DAY;
+  const windowSec = intraday ? T.collapseWindowHours * HOUR : DAY;
   const col = locateCollapse(detection, windowSec)!;
-  if (!useHourly) gaps.push({ source: "ohlcvHourly", message: "Hourly prices weren't available, so the collapse is measured per day and its exact hour is unknown." });
+  if (!intraday) gaps.push({ source: "ohlcvHourly", message: "Hourly prices weren't available, so the collapse is measured per day and its exact hour is unknown." });
 
   let deathT = col.deathT;
-  let deathPrecision: "minute" | "hour" | "day" = useHourly ? "hour" : "day";
+  let deathPrecision: "minute" | "hour" | "day" = useFine ? "minute" : useHourly ? "hour" : "day";
   if (deathT && col.windowStart && fine.length && useHourly) {
     const refined = refineDeath(fine, col.windowStart, col.windowStart + windowSec + HOUR);
     if (refined) {
@@ -189,7 +198,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     cls = "rug_pull";
     supports.add("removal_share").add("removers").add("collapse_drop");
     confidence =
-      removalShare! >= T.rug.strongRemovalShare && d.liquidity?.complete && useHourly ? "high" : removalShare! >= T.rug.removalShare ? "medium" : "low";
+      removalShare! >= T.rug.strongRemovalShare && d.liquidity?.complete && intraday ? "high" : removalShare! >= T.rug.removalShare ? "medium" : "low";
     if (removalEstimated) confidence = capAt(confidence, devRemoved ? "high" : "medium");
     headline = "Liquidity pull";
     explanation = removalEstimated
@@ -204,7 +213,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     cls = "insider_dump";
     supports.add("top3_share").add("collapse_sells").add("collapse_drop");
     const overlap = sellers!.slice(0, 3).some((w) => w.wallet === dev || d.topHolders?.some((x) => x.address === w.wallet));
-    confidence = top3Share! >= T.insider.strongTop3Share && d.collapseTrades?.complete && useHourly ? "high" : "medium";
+    confidence = top3Share! >= T.insider.strongTop3Share && d.collapseTrades?.complete && intraday ? "high" : "medium";
     if (!liqSeen) confidence = capAt(confidence, "medium");
     headline = "Insider dump";
     explanation = `Three wallets sold ${pct(top3Share)} of everything sold in the ${h * 2} hours around the collapse (${usd(top3Usd)} of ${usd(totalSellUsd)}), and price fell ${pct(col.drop)}.${overlap ? " At least one of them is the developer address or a top holder." : ""}`;
@@ -215,7 +224,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     confidence = drawdown >= 0.97 && daysToNinety! >= 14 ? "high" : "medium";
     if (!tradesSeen && !liqSeen) confidence = capAt(confidence, "medium");
     headline = "Slow bleed";
-    explanation = `Price took ${Math.round(daysToNinety!)} days to fall 90% from its peak, and no single ${useHourly ? `${T.collapseWindowHours}-hour` : "one-day"} window lost more than ${pct(col.drop)}. It is now ${pct(drawdown)} below its high.`;
+    explanation = `Price took ${Math.round(daysToNinety!)} days to fall 90% from its peak, and no single ${intraday ? `${T.collapseWindowHours}-hour` : "one-day"} window lost more than ${pct(col.drop)}. It is now ${pct(drawdown)} below its high.`;
   } else if (fadeMatch) {
     cls = "organic_fade";
     supports.add("volume_ratio").add("collapse_drop").add("drawdown");
@@ -227,7 +236,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     confidence = null;
     if (col.drop >= T.sharpDrop && !tradesSeen && !liqSeen) {
       headline = "Sharp collapse, cause not visible";
-      explanation = `Price fell ${pct(col.drop)} within ${useHourly ? `${T.collapseWindowHours} hours` : "a day"} around ${deathPrecision === "day" ? date(deathT) : dateTime(deathT)}, but no trades or liquidity changes were found for that window, so there's nothing to say why.`;
+      explanation = `Price fell ${pct(col.drop)} within ${intraday ? `${T.collapseWindowHours} hours` : "a day"} around ${deathPrecision === "day" ? date(deathT) : dateTime(deathT)}, but no trades or liquidity changes were found for that window, so there's nothing to say why.`;
     } else if (col.drop >= T.sharpDrop && (totalSellUsd ?? 0) < T.insider.minSellUsd) {
       headline = "Sharp collapse on thin trading";
       explanation = `Price fell ${pct(col.drop)} around ${deathPrecision === "day" ? date(deathT) : dateTime(deathT)}, but only ${usd(totalSellUsd)} of selling was recorded then. That is too little to point at anyone; the pool was likely too thin for prices to hold.`;
@@ -246,14 +255,14 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
   add({ id: "drawdown", label: "Below peak price", value: drawdown, display: pct(drawdown, 1), kind: "derived", sources: ["ohlcvHourly", "token"] });
   add({
     id: "collapse_drop",
-    label: useHourly ? `Largest ${T.collapseWindowHours}-hour fall after peak` : "Largest one-day fall after peak",
+    label: intraday ? `Largest ${T.collapseWindowHours}-hour fall after peak` : "Largest one-day fall after peak",
     value: col.drop,
     display: pct(col.drop, 1),
     kind: "derived",
-    sources: [useHourly ? "ohlcvHourly" : "ohlcvDaily"],
+    sources: [detectionSource],
     rule: `A sharp collapse is ${pct(T.sharpDrop)} or more`,
   });
-  add({ id: "days_to_ninety", label: "Time from peak to 90% down", value: daysToNinety, display: daysToNinety === null ? "Never reached" : duration(daysToNinety * DAY), kind: "derived", sources: [useHourly ? "ohlcvHourly" : "ohlcvDaily"], rule: `Slow bleed: ${T.bleed.minDaysToNinety} days or more` });
+  add({ id: "days_to_ninety", label: "Time from peak to 90% down", value: daysToNinety, display: daysToNinety === null ? "Never reached" : duration(daysToNinety * DAY), kind: "derived", sources: [detectionSource], rule: `Slow bleed: ${T.bleed.minDaysToNinety} days or more` });
   add({ id: "volume_ratio", label: "Recent volume vs busiest day", value: volRatio, display: pct(volRatio, 1), kind: "derived", sources: [daily.length ? "ohlcvDaily" : "ohlcvHourly"], rule: `Activity gone at ${pct(T.status.deadVolumeRatio)} or less` });
   add({ id: "quiet_days", label: "Since last trade", value: quietDays, display: duration(quietDays * DAY), kind: "observed", sources: ["token"] });
   if (liqSeen) {
@@ -309,12 +318,12 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       pool: primaryPool?.address,
       source: primaryPool?.createdAt ? "pools" : "ohlcvDaily",
     });
-  events.push({ t: col.peakT, kind: "peak", label: "Peak", detail: `Closed at its highest price`, amount: price(col.peakClose), source: useHourly ? "ohlcvHourly" : "ohlcvDaily" });
+  events.push({ t: col.peakT, kind: "peak", label: "Peak", detail: `Closed at its highest price`, amount: price(col.peakClose), source: detectionSource });
   if (deathT && col.drop >= T.sharpDrop)
-    events.push({ t: deathT, kind: "death", label: "Time of death", detail: `Sharpest fall: ${pct(col.drop)} in the window`, amount: `Fell ${pct(col.drop)}`, source: fine.length ? "ohlcvFine" : useHourly ? "ohlcvHourly" : "ohlcvDaily" });
+    events.push({ t: deathT, kind: "death", label: "Time of death", detail: `Sharpest fall: ${pct(col.drop)} in the window`, amount: `Fell ${pct(col.drop)}`, source: fine.length && intraday ? "ohlcvFine" : detectionSource });
   if (ninetyT && !(deathT && col.drop >= T.sharpDrop && Math.abs(ninetyT - deathT) <= windowSec)) {
     const at = detection.find((c) => c.t === ninetyT);
-    events.push({ t: ninetyT, kind: "ninety", label: "90% below peak", amount: at ? price(at.c) : undefined, source: useHourly ? "ohlcvHourly" : "ohlcvDaily" });
+    events.push({ t: ninetyT, kind: "ninety", label: "90% below peak", amount: at ? price(at.c) : undefined, source: detectionSource });
   }
   if (liq) {
     [...liq].filter((e) => e.kind === "remove").sort((a, b) => b.usd - a.usd).slice(0, 3).forEach((e) =>
@@ -331,8 +340,9 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
   // ---- wallets ------------------------------------------------------------
   const wallets = buildWallets(d, { sellers, removalsNear: removalsNear ?? [], dev });
 
-  const seriesOut =
-    useHourly && (!daily.length || hourly[0]!.t <= (launchedAt ?? 0) + 2 * DAY)
+  const seriesOut = useFine
+    ? { resolution: "minute" as const, candles: fineLife }
+    : useHourly && (!daily.length || hourly[0]!.t <= (launchedAt ?? 0) + 2 * DAY)
       ? { resolution: "hour" as const, candles: hourly }
       : { resolution: daily.length ? ("day" as const) : ("hour" as const), candles: daily.length ? daily : hourly };
 
@@ -356,7 +366,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       deathT: col.drop >= T.sharpDrop ? deathT : null,
       deathPrecision,
       drop: col.drop,
-      useHourly,
+      useHourly: intraday,
       cls,
       removedNear,
       removers,
