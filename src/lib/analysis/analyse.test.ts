@@ -1,0 +1,179 @@
+import { describe, expect, it } from "vitest";
+import { analyse } from "./analyse";
+import { locateCollapse } from "./series";
+import { syntheticDossier } from "@/lib/demo/synthetic";
+import type { Dossier } from "./types";
+
+describe("analyse (synthetic scenarios)", () => {
+  it("names a liquidity pull when most liquidity leaves right before the crash", () => {
+    const r = analyse(syntheticDossier("rug_pull"));
+    expect(r.status).toBe("dead");
+    expect(r.verdict.cls).toBe("rug_pull");
+    expect(r.verdict.confidence).toBe("high");
+    expect(r.verdict.timeOfDeath).not.toBeNull();
+    expect(r.wallets[0]?.roles).toContain("liquidity_remover");
+    expect(r.signals.find((s) => s.id === "removal_share")?.supportsVerdict).toBe(true);
+  });
+
+  it("names an insider dump when three wallets dominate collapse selling", () => {
+    const r = analyse(syntheticDossier("insider_dump"));
+    expect(r.verdict.cls).toBe("insider_dump");
+    expect(r.signals.find((s) => s.id === "top3_share")!.value!).toBeGreaterThan(0.5);
+    expect(r.wallets.some((w) => w.roles.includes("developer") && w.roles.includes("collapse_seller"))).toBe(true);
+  });
+
+  it("names a slow bleed for a long, steady decline", () => {
+    const r = analyse(syntheticDossier("slow_bleed"));
+    expect(r.verdict.cls).toBe("slow_bleed");
+    expect(r.verdict.timeOfDeath).toBeNull();
+  });
+
+  it("names a fade when activity disappears without a crash", () => {
+    const r = analyse(syntheticDossier("organic_fade"));
+    expect(r.status).not.toBe("alive");
+    expect(r.verdict.cls).toBe("organic_fade");
+  });
+
+  it("does not name a cause for a token that is still trading near its high", () => {
+    const r = analyse(syntheticDossier("still_alive"));
+    expect(r.status).toBe("alive");
+    expect(r.verdict.cls).toBe("still_alive");
+    expect(r.verdict.confidence).toBeNull();
+  });
+
+  it("refuses to analyse when there is too little history", () => {
+    const r = analyse(syntheticDossier("thin"));
+    expect(r.status).toBe("insufficient");
+    expect(r.verdict.cls).toBe("inconclusive");
+    expect(r.signals).toHaveLength(0);
+  });
+});
+
+describe("honesty rules", () => {
+  it("returns inconclusive for a sharp crash when trades and liquidity are unavailable", () => {
+    const d: Dossier = { ...syntheticDossier("rug_pull"), liquidity: null, collapseTrades: null };
+    d.coverage = { ...d.coverage, liquidity: { status: "unsupported", endpoint: "x" }, trades: { status: "plan", endpoint: "x" } };
+    const r = analyse(d);
+    expect(r.verdict.cls).toBe("inconclusive");
+    expect(r.verdict.headline).toMatch(/cause not visible/i);
+    expect(r.gaps.map((g) => g.source)).toEqual(expect.arrayContaining(["liquidity", "trades"]));
+  });
+
+  it("caps confidence when liquidity data is partial", () => {
+    const d = syntheticDossier("rug_pull");
+    d.liquidity = { ...d.liquidity!, complete: false };
+    expect(analyse(d).verdict.confidence).toBe("medium");
+  });
+
+  it("gives every signal at least one source", () => {
+    for (const s of ["rug_pull", "insider_dump", "slow_bleed", "organic_fade", "still_alive"] as const) {
+      for (const sig of analyse(syntheticDossier(s)).signals) expect(sig.sources.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("gives every key moment a value to show", () => {
+    for (const k of ["rug_pull", "insider_dump", "slow_bleed"] as const) {
+      const r = analyse(syntheticDossier(k));
+      for (const e of r.events) expect(e.amount, `${k} ${e.kind}`).toBeTruthy();
+      expect(r.events.find((e) => e.kind === "launch")?.pool).toBeTruthy();
+    }
+  });
+
+  it("is deterministic", () => {
+    const d = syntheticDossier("insider_dump");
+    expect(JSON.stringify(analyse(d))).toBe(JSON.stringify(analyse(d)));
+  });
+
+  it("describes wallet behaviour without accusing anyone", () => {
+    for (const s of ["rug_pull", "insider_dump"] as const) {
+      const text = JSON.stringify(analyse(syntheticDossier(s)).wallets);
+      expect(text).not.toMatch(/scam|fraud|criminal|thief|stole/i);
+    }
+  });
+});
+
+describe("real-data cases", () => {
+  it("catches a liquidity pull when the pool's starting liquidity was never recorded as an add", () => {
+    // Shape seen on a real Meteora DAMM v2 token: one remove event, no adds, a few dollars left in the pool.
+    const d = syntheticDossier("rug_pull");
+    d.liquidity = { events: d.liquidity!.events.filter((e) => e.kind === "remove").map((e) => ({ ...e, wallet: d.info!.developerAddress! })), complete: true };
+    d.pools = d.pools.map((p) => ({ ...p, reserveUsd: 6.25 }));
+    const r = analyse(d);
+    expect(r.verdict.cls).toBe("rug_pull");
+    expect(r.verdict.explanation).toMatch(/(Nearly all|About \d+%) of the pool's liquidity/);
+    expect(r.verdict.explanation).toMatch(/developer address/);
+    expect(r.signals.find((s) => s.id === "dev_removed")?.tone).toBe("bad");
+  });
+
+  it("does not blame 'spread selling' when almost nothing was sold", () => {
+    const d = syntheticDossier("rug_pull");
+    d.liquidity = null;
+    d.collapseTrades = { ...d.collapseTrades!, trades: [{ t: d.collapseTrades!.from + 3600, txHash: "x", wallet: "W1", side: "sell", usd: 705 }] };
+    const r = analyse(d);
+    expect(r.verdict.headline).toBe("Sharp collapse on thin trading");
+    expect(r.verdict.explanation).not.toMatch(/spread across 1 wallets/);
+  });
+
+  it("flags tickers that use look-alike letters", () => {
+    const d = syntheticDossier("slow_bleed");
+    d.token = { ...d.token, name: "Tether", symbol: "U\u0405DT" };
+    expect(analyse(d).signals.find((s) => s.id === "lookalike")?.display).toMatch(/U\+0405/);
+  });
+});
+
+describe("price spikes", () => {
+  it("ignores a one-day spike on thin volume instead of calling it a peak and a collapse", () => {
+    const c = (i: number, close: number, v = 1000) => ({ t: 1_700_000_000 + i * 86_400, o: close, h: close, l: close, c: close, v });
+    const daily = Array.from({ length: 40 }, (_, i) => c(i, 1 + (i % 3) * 0.001));
+    daily[20] = c(20, 4.8, 50); // stablecoin prints $4.80 for one day on almost nothing
+    const d = syntheticDossier("still_alive");
+    d.candles = { daily, hourly: [], fine: [] };
+    d.token = { ...d.token, priceUsd: 1 };
+    const r = analyse(d);
+    expect(r.status).toBe("alive");
+    expect(r.stats.peakPrice!).toBeLessThan(1.01);
+    expect(r.gaps.some((g) => /price spike/.test(g.message))).toBe(true);
+  });
+
+  it("keeps a real pump that came with volume", () => {
+    const c = (i: number, close: number, v = 1000) => ({ t: 1_700_000_000 + i * 3600, o: close, h: close, l: close, c: close, v });
+    const hourly = Array.from({ length: 40 }, (_, i) => c(i, 1));
+    hourly[20] = c(20, 6, 90_000);
+    const d = syntheticDossier("rug_pull");
+    d.candles = { daily: [], hourly, fine: [] };
+    expect(analyse(d).stats.peakPrice).toBe(6);
+  });
+});
+
+describe("story", () => {
+  it("tells launch, peak, collapse and today for a rug, without repeating dates", () => {
+    const r = analyse(syntheticDossier("rug_pull"));
+    expect(r.story.map((s) => s.stage)).toEqual(["launch", "peak", "collapse", "today"]);
+    expect(r.story.find((s) => s.stage === "collapse")!.text).toMatch(/liquidity was pulled by one wallet/);
+    expect(r.story.some((s) => /\b(19|20)\d{2}\b/.test(s.text))).toBe(false);
+  });
+
+  it("describes a decline instead of a collapse for a slow bleed", () => {
+    expect(analyse(syntheticDossier("slow_bleed")).story.map((s) => s.stage)).toContain("decline");
+  });
+
+  it("does not claim selling evidence when no trades were found", () => {
+    const d = syntheticDossier("rug_pull");
+    d.liquidity = null;
+    d.collapseTrades = { ...d.collapseTrades!, trades: [] };
+    const r = analyse(d);
+    expect(r.verdict.cls).toBe("inconclusive");
+    expect(r.signals.find((s) => s.id === "collapse_sells")).toBeUndefined();
+    expect(r.verdict.explanation).not.toMatch(/0 wallets/);
+  });
+});
+
+describe("locateCollapse", () => {
+  it("ignores a one-candle wick when finding the peak", () => {
+    const c = (t: number, close: number, high = close) => ({ t, o: close, h: high, l: close, c: close, v: 1 });
+    const found = locateCollapse([c(0, 1), c(3600, 2, 50), c(7200, 3), c(10800, 0.5), c(14400, 0.4)], 6 * 3600)!;
+    expect(found.peakClose).toBe(3);
+    expect(found.drop).toBeCloseTo(1 - 0.4 / 3, 5);
+    expect(found.deathT).toBe(10800);
+  });
+});

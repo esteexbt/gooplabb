@@ -1,0 +1,579 @@
+{
+  "method": "method v0.3",
+  "chain": "solana",
+  "generatedAt": "2026-12-06T18:55:06.227Z",
+  "collectedAt": "2026-12-06T18:55:01.202Z",
+  "synthetic": false,
+  "token": {
+    "address": "B8CL6tkBioh2k1P7SUgY9FXAV4SfFAvtiDvbEb5JWopL",
+    "name": "MoonBoy",
+    "symbol": "MoonBoy",
+    "imageUrl": null,
+    "priceUsd": 6.130626299e-9,
+    "reserveUsd": 3.00183912869406,
+    "volume24hUsd": 0.355096154,
+    "lastTradeAt": 1796268145
+  },
+  "primaryPool": {
+    "address": "F1MZpaZfVwkALKhYJhtX5Yqa1mrwceuAy7YP5NcqrGQB",
+    "name": "MoonBoy / SOL",
+    "dex": "meteora-damm-v2",
+    "createdAt": 1796103612,
+    "reserveUsd": 6.2452
+  },
+  "coverage": {
+    "token": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
+      "fetchedAt": "2026-12-06T18:55:01.219Z"
+    },
+    "pools": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
+      "fetchedAt": "2026-12-06T18:55:01.219Z",
+      "count": 2
+    },
+    "info": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/info",
+      "fetchedAt": "2026-12-06T18:55:01.228Z"
+    },
+    "topHolders": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
+      "fetchedAt": "2026-12-06T18:55:01.231Z",
+      "count": 40
+    },
+    "topTraders": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
+      "fetchedAt": "2026-12-06T18:55:01.234Z",
+      "count": 50
+    },
+    "holdersChart": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
+      "fetchedAt": "2026-12-06T18:55:01.236Z",
+      "count": 1
+    },
+    "ohlcvDaily": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
+      "fetchedAt": "2026-12-06T18:55:01.244Z",
+      "count": 3
+    },
+    "ohlcvHourly": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
+      "fetchedAt": "2026-12-06T18:55:01.259Z",
+      "count": 11
+    },
+    "ohlcvFine": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
+      "fetchedAt": "2026-12-06T18:55:01.266Z",
+      "count": 28
+    },
+    "trades": {
+      "status": "partial",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-06T18:55:01.275Z",
+      "count": 1200,
+      "note": "Stopped after 4 pages of trades over $50."
+    },
+    "liquidity": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
+      "fetchedAt": "2026-12-06T18:55:01.313Z",
+      "count": 1
+    }
+  },
+  "status": "dead",
+  "verdict": {
+    "cls": "rug_pull",
+    "confidence": "high",
+    "headline": "Liquidity pull",
+    "explanation": "Nearly all of the pool's liquidity ($13.6K) was removed within 6 hours of the collapse, by a single wallet. Price fell over 99% in the same window. That wallet is the developer address listed by CoinGecko.",
+    "timeOfDeath": 1796105100,
+    "deathPrecision": "minute"
+  },
+  "story": [
+    {
+      "stage": "launch",
+      "label": "Launch",
+      "t": 1796101200,
+      "text": "MoonBoy started trading on Meteora DAMM v2."
+    },
+    {
+      "stage": "peak",
+      "label": "Peak",
+      "t": 1796101200,
+      "text": "It peaked almost straight away, at $0.001976."
+    },
+    {
+      "stage": "collapse",
+      "label": "Collapse",
+      "t": 1796105100,
+      "text": "The price fell over 99% within 6 hours. In the same hours, $13.6K of liquidity was pulled by one wallet."
+    },
+    {
+      "stage": "today",
+      "label": "Today",
+      "t": null,
+      "text": "It now trades over 99% below its peak."
+    }
+  ],
+  "stats": {
+    "peakPrice": 0.001976307247834005,
+    "peakAt": 1796101200,
+    "currentPrice": 6.130626299e-9,
+    "drawdown": 0.9999968979386653,
+    "launchedAt": 1796101200,
+    "lifespanDays": 1.9322337962962963
+  },
+  "series": {
+    "resolution": "hour",
+    "candles": [
+      {
+        "t": 1796101200,
+        "o": 0.00013197655395907863,
+        "h": 0.0025444812281654548,
+        "l": 0.00011672590849052932,
+        "c": 0.001976307247834005,
+        "v": 149379.53165512302
+      },
+      {
+        "t": 1796104800,
+        "o": 0.001976307247834005,
+        "h": 0.0034416119936285924,
+        "l": 2.851646750755689e-9,
+        "c": 2.965835211763324e-9,
+        "v": 165291.6469694512
+      },
+      {
+        "t": 1796108400,
+        "o": 2.965835211763324e-9,
+        "h": 0.000005564865421155751,
+        "l": 2.4221780601812986e-9,
+        "c": 4.479104169920307e-9,
+        "v": 458.2522742783438
+      },
+      {
+        "t": 1796112000,
+        "o": 4.479104169920307e-9,
+        "h": 0.000005903115202274941,
+        "l": 4.289144388689145e-9,
+        "c": 6.969185367700513e-9,
+        "v": 212.63268148506228
+      },
+      {
+        "t": 1796115600,
+        "o": 6.969185367700513e-9,
+        "h": 3.38258532283014e-8,
+        "l": 5.640568704383904e-9,
+        "c": 2.976539170755109e-8,
+        "v": 8.46257088781175
+      },
+      {
+        "t": 1796122800,
+        "o": 2.976539170755109e-8,
+        "h": 2.976539170755109e-8,
+        "l": 2.0666032651997362e-8,
+        "c": 2.0666032651997362e-8,
+        "v": 3.422930088177593
+      },
+      {
+        "t": 1796137200,
+        "o": 2.0666032651997362e-8,
+        "h": 2.165347276732432e-8,
+        "l": 2.0666032651997362e-8,
+        "c": 2.165347276732432e-8,
+        "v": 0.9526486846603582
+      },
+      {
+        "t": 1796173200,
+        "o": 2.165347276732432e-8,
+        "h": 2.165347276732432e-8,
+        "l": 1.401079015116211e-8,
+        "c": 1.401079015116211e-8,
+        "v": 0.9330853391308398
+      },
+      {
+        "t": 1796216400,
+        "o": 1.401079015116211e-8,
+        "h": 1.401079015116211e-8,
+        "l": 9.104583416994764e-9,
+        "c": 9.104583416994764e-9,
+        "v": 1.4219097802485692
+      },
+      {
+        "t": 1796220000,
+        "o": 9.104583416994764e-9,
+        "h": 9.104583416994764e-9,
+        "l": 5.9615729412493144e-9,
+        "c": 5.9615729412493144e-9,
+        "v": 0.22217722865498368
+      },
+      {
+        "t": 1796266800,
+        "o": 5.9615729412493144e-9,
+        "h": 6.1306262988346345e-9,
+        "l": 5.9615729412493144e-9,
+        "c": 6.1306262988346345e-9,
+        "v": 0.35509615398250033
+      }
+    ]
+  },
+  "events": [
+    {
+      "t": 1796101200,
+      "kind": "launch",
+      "label": "Pool created on Meteora DAMM v2",
+      "amount": "Opened at $0.0₃132",
+      "pool": "F1MZpaZfVwkALKhYJhtX5Yqa1mrwceuAy7YP5NcqrGQB",
+      "source": "pools"
+    },
+    {
+      "t": 1796101200,
+      "kind": "peak",
+      "label": "Peak",
+      "detail": "Closed at its highest price",
+      "amount": "$0.001976",
+      "source": "ohlcvHourly"
+    },
+    {
+      "t": 1796104715,
+      "kind": "big_sell",
+      "label": "Large sell",
+      "detail": "$369",
+      "amount": "$369",
+      "wallet": "APRu3AZ2iYvb15ZU5r3YiUjQRVKqaM9WwLDx88CW7VT8",
+      "txHash": "3ppHuWyJupx2pbG9yGANQr99AnYFCDoch9sqma5ALcyCazE4QpDjP3GLwKTQriyuuoWySFMSVpzVJPrfgqNJGDBH",
+      "usd": 369.0673078930531,
+      "source": "trades"
+    },
+    {
+      "t": 1796105100,
+      "kind": "death",
+      "label": "Time of death",
+      "detail": "Sharpest fall: over 99% in the window",
+      "amount": "Fell over 99%",
+      "source": "ohlcvFine"
+    },
+    {
+      "t": 1796105105,
+      "kind": "big_sell",
+      "label": "Large sell",
+      "detail": "$353",
+      "amount": "$353",
+      "wallet": "DwLtiyPUz5WhXynSyuseajMa6S4t7HHKvxsYXAZHfq54",
+      "txHash": "RYhGfpYwZPHzg1vD7M1jEjXruFqKpyyWn3EpC3gTprbbScymU746ggoLggR3ZAhUCC7M3EdhYGbGpVsRBrWaRxW",
+      "usd": 352.5686088689513,
+      "source": "trades"
+    },
+    {
+      "t": 1796105323,
+      "kind": "removal",
+      "label": "Liquidity removed",
+      "detail": "$13.6K",
+      "amount": "$13.6K",
+      "wallet": "HLkXUQN1Gv9NKNPdCBQyaLM5qqbngKVxjBPto5xMAqhE",
+      "txHash": "2LDkVS5ruXEMYefoSj4xeMFnosjb3iew7sWWd1bQWDg1PZj1TByY4VrwiDNZnZf9iq9mAqH8YyGKN4CJCyHXkff3",
+      "usd": 13580.410115000957,
+      "source": "liquidity"
+    },
+    {
+      "t": 1796105323,
+      "kind": "big_sell",
+      "label": "Large sell",
+      "detail": "$603",
+      "amount": "$603",
+      "wallet": "HLkXUQN1Gv9NKNPdCBQyaLM5qqbngKVxjBPto5xMAqhE",
+      "txHash": "iM8THMGejdRTZcgowKNQZiRHskEGqVojXb5HVY7aMMk2AS6WXNztA34B7HDtX233qVq1gpgpLkAqmknvF1mdr8f",
+      "usd": 603.0966747376665,
+      "source": "trades"
+    }
+  ],
+  "signals": [
+    {
+      "id": "drawdown",
+      "label": "Below peak price",
+      "value": 0.9999968979386653,
+      "display": "over 99.9%",
+      "kind": "derived",
+      "sources": [
+        "ohlcvHourly",
+        "token"
+      ],
+      "supportsVerdict": false,
+      "tone": "bad"
+    },
+    {
+      "id": "collapse_drop",
+      "label": "Largest 6-hour fall after peak",
+      "value": 0.999998499304592,
+      "display": "over 99.9%",
+      "kind": "derived",
+      "sources": [
+        "ohlcvHourly"
+      ],
+      "rule": "A sharp collapse is 50% or more",
+      "supportsVerdict": true,
+      "tone": "bad"
+    },
+    {
+      "id": "days_to_ninety",
+      "label": "Time from peak to 90% down",
+      "value": 0.041666666666666664,
+      "display": "1 h",
+      "kind": "derived",
+      "sources": [
+        "ohlcvHourly"
+      ],
+      "rule": "Slow bleed: 7 days or more",
+      "supportsVerdict": false,
+      "tone": "neutral"
+    },
+    {
+      "id": "volume_ratio",
+      "label": "Recent volume vs busiest day",
+      "value": 0.14285847118753503,
+      "display": "14.3%",
+      "kind": "derived",
+      "sources": [
+        "ohlcvDaily"
+      ],
+      "rule": "Activity gone at 2% or less",
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "quiet_days",
+      "label": "Since last trade",
+      "value": 3.6476967592592593,
+      "display": "4 days",
+      "kind": "observed",
+      "sources": [
+        "token"
+      ],
+      "supportsVerdict": false,
+      "tone": "warn"
+    },
+    {
+      "id": "liquidity_added",
+      "label": "Liquidity ever added",
+      "value": 0,
+      "display": "Not recorded",
+      "kind": "observed",
+      "sources": [
+        "liquidity"
+      ],
+      "supportsVerdict": false,
+      "tone": "neutral"
+    },
+    {
+      "id": "removal_share",
+      "label": "Share of pool liquidity removed around the collapse (estimated)",
+      "value": 0.9995403430899507,
+      "display": "over 99% ($13.6K)",
+      "kind": "derived",
+      "sources": [
+        "liquidity",
+        "pools"
+      ],
+      "rule": "Liquidity pull: 50% or more",
+      "supportsVerdict": true,
+      "tone": "bad"
+    },
+    {
+      "id": "dev_removed",
+      "label": "Developer address removed liquidity",
+      "value": 1,
+      "display": "Yes",
+      "kind": "observed",
+      "sources": [
+        "liquidity",
+        "info"
+      ],
+      "tone": "bad",
+      "supportsVerdict": false
+    },
+    {
+      "id": "removers",
+      "label": "Wallets that removed it",
+      "value": 1,
+      "display": "1",
+      "kind": "observed",
+      "sources": [
+        "liquidity"
+      ],
+      "rule": "Liquidity pull: 2 or fewer",
+      "supportsVerdict": true,
+      "tone": "neutral"
+    },
+    {
+      "id": "collapse_sells",
+      "label": "Sold around the collapse",
+      "value": 105898.29077669972,
+      "display": "$105.9K by 188 wallets",
+      "kind": "observed",
+      "sources": [
+        "trades"
+      ],
+      "supportsVerdict": false,
+      "tone": "neutral"
+    },
+    {
+      "id": "top3_share",
+      "label": "Share sold by top 3 sellers",
+      "value": 0.0616008662840637,
+      "display": "6%",
+      "kind": "derived",
+      "sources": [
+        "trades"
+      ],
+      "rule": "Insider dump: 50% or more, with at least $1,000 sold",
+      "tone": "good",
+      "supportsVerdict": false
+    },
+    {
+      "id": "dev_sold",
+      "label": "Developer address sold around the collapse",
+      "value": 603.0966747376665,
+      "display": "$603",
+      "kind": "observed",
+      "sources": [
+        "trades",
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "bad"
+    },
+    {
+      "id": "top10",
+      "label": "Supply held by top 10 wallets",
+      "value": 0.991083,
+      "display": "99.1%",
+      "kind": "observed",
+      "sources": [
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "bad"
+    },
+    {
+      "id": "mint_authority",
+      "label": "Mint authority",
+      "value": null,
+      "display": "Revoked",
+      "kind": "observed",
+      "sources": [
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "freeze_authority",
+      "label": "Freeze authority",
+      "value": null,
+      "display": "Revoked",
+      "kind": "observed",
+      "sources": [
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "good"
+    }
+  ],
+  "wallets": [
+    {
+      "address": "AXWYgCEeiNMDHKaWcCyW1ZM1ziHJD2XAXEWCnyzBjrN5",
+      "roles": [
+        "collapse_seller",
+        "top_seller_lifetime",
+        "top_holder"
+      ],
+      "facts": [
+        "Sold $2,543 in 11 trades around the collapse",
+        "Sold $3,130 over the token's life, realised PnL $748",
+        "Holds 0.07% of supply now"
+      ],
+      "label": null
+    },
+    {
+      "address": "HLkXUQN1Gv9NKNPdCBQyaLM5qqbngKVxjBPto5xMAqhE",
+      "roles": [
+        "developer",
+        "liquidity_remover"
+      ],
+      "facts": [
+        "Listed by CoinGecko as the developer address, holding 8.38% of supply now",
+        "Removed $13.6K of liquidity at 1 Dec 2026, 06:08 UTC"
+      ],
+      "label": null
+    },
+    {
+      "address": "ErQogbvo41FBEtje1ST5APakdsePSzo7VLwizdoPr146",
+      "roles": [
+        "collapse_seller",
+        "top_seller_lifetime"
+      ],
+      "facts": [
+        "Sold $2,036 in 7 trades around the collapse",
+        "Sold $2,416 over the token's life, realised PnL $197"
+      ],
+      "label": null
+    },
+    {
+      "address": "3B15btmnf2rAdPVYAVGedMDzUKYg7uwJVgbPvt8PYpT6",
+      "roles": [
+        "collapse_seller",
+        "top_seller_lifetime"
+      ],
+      "facts": [
+        "Sold $1,944 in 7 trades around the collapse",
+        "Sold $2,338 over the token's life, realised PnL $369"
+      ],
+      "label": null
+    },
+    {
+      "address": "APRu3AZ2iYvb15ZU5r3YiUjQRVKqaM9WwLDx88CW7VT8",
+      "roles": [
+        "collapse_seller",
+        "top_seller_lifetime"
+      ],
+      "facts": [
+        "Sold $1,825 in 7 trades around the collapse",
+        "Sold $2,563 over the token's life, realised PnL $207"
+      ],
+      "label": null
+    },
+    {
+      "address": "7GsjWFSMu3u5V36numuY5XAZ5FuJQxqjFnoiLqPX85Ss",
+      "roles": [
+        "collapse_seller"
+      ],
+      "facts": [
+        "Sold $1,809 in 8 trades around the collapse"
+      ],
+      "label": null
+    },
+    {
+      "address": "DkAX7PuFQZrVrf3jQmXJTsFbuVWX6n2k8N6j2ufvgU4h",
+      "roles": [
+        "top_seller_lifetime"
+      ],
+      "facts": [
+        "Sold $2,170 over the token's life, realised PnL $68"
+      ],
+      "label": null
+    }
+  ],
+  "gaps": [
+    {
+      "source": "trades",
+      "message": "Trades around the collapse: only part of the data was retrieved. Stopped after 4 pages of trades over $50."
+    }
+  ]
+}
