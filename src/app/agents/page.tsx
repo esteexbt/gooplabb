@@ -51,41 +51,47 @@ const FLAGS = [
   { flag: "unknown", tone: undefined, label: "No data", text: "There was nothing to measure, so it says nothing either way. Never read it as clear." },
 ] as const;
 
-const GROUPS: { title: string; fields: [string, string][] }[] = [
+type Field = { name: string; type: string; text: string; values?: string[]; example?: string };
+
+const GROUPS: { title: string; note: string; fields: Field[] }[] = [
   {
     title: "The token",
+    note: "What was checked, and the state it's in.",
     fields: [
-      ["schema", "Always gooplabb.token.v1 for this format."],
-      ["token", "Chain, address, name and symbol."],
-      ["state", "dead, dying, alive, or too_new when there isn't enough price history to judge a life."],
-      ["price", "Price now, the peak and when it was, and how far below the peak (0 to 1)."],
+      { name: "schema", type: "string", text: "The format. Changes only with a new version.", example: "gooplabb.token.v1" },
+      { name: "token", type: "object", text: "Chain, address, name and symbol.", example: '{ "symbol": "BONK", … }' },
+      { name: "state", type: "enum", text: "Where the token is in its life. too_new means not enough price history yet.", values: ["dead", "dying", "alive", "too_new"] },
+      { name: "price", type: "object", text: "Price now, the peak and when it was, and how far below the peak, from 0 to 1.", example: '{ "drawdown": 0.9998, … }' },
     ],
   },
   {
     title: "The verdict",
+    note: "How it died, or that it hasn't.",
     fields: [
-      ["verdict.cause", "rug_pull, insider_dump, slow_bleed, organic_fade, still_alive or inconclusive."],
-      ["verdict.confidence", "high, medium or low. Null when no cause is named."],
-      ["verdict.explanation", "The finding in plain words, with the numbers it rests on."],
-      ["verdict.time_of_death", "When it collapsed, as ISO 8601 in UTC, or null."],
+      { name: "verdict.cause", type: "enum", text: "The first rule the token meets.", values: ["rug_pull", "insider_dump", "slow_bleed", "organic_fade", "still_alive", "inconclusive"] },
+      { name: "verdict.confidence", type: "enum or null", text: "Null when no cause is named.", values: ["high", "medium", "low"] },
+      { name: "verdict.explanation", type: "string", text: "The finding in plain words, with the numbers it rests on.", example: '"Three wallets sold 86% of everything sold…"' },
+      { name: "verdict.time_of_death", type: "ISO 8601 or null", text: "When it collapsed, in UTC.", example: '"2025-12-30T10:45:00Z"' },
     ],
   },
   {
     title: "The health check",
+    note: "Null for dead tokens.",
     fields: [
-      ["health.watch", "How many checks found a condition from a documented collapse."],
-      ["health.known", "How many checks had data to measure."],
-      ["health.checks[]", "id, label, flag, finding, and a precedent with its source when flagged."],
-      ["health", "Null for dead tokens."],
+      { name: "health.watch", type: "number", text: "How many checks found a condition seen in a documented collapse.", example: "3" },
+      { name: "health.known", type: "number", text: "How many of the seven checks had data to measure.", example: "6" },
+      { name: "health.checks[].flag", type: "enum", text: "The result of one check. unknown means no data.", values: ["watch", "clear", "unknown"] },
+      { name: "health.checks[].precedent", type: "object or null", text: "The past collapse with the same condition, and its source. Only on watch.", example: '{ "text": "…", "source": "https://…" }' },
     ],
   },
   {
     title: "The evidence",
+    note: "What the answer rests on, and what it couldn't see.",
     fields: [
-      ["evidence[]", "Every measurement, with used_in_verdict on the ones the verdict rests on."],
-      ["gaps[]", "What the report couldn't see. Read these before trusting a clear."],
-      ["report_url", "The same report on the website, to show a person."],
-      ["data_source", "Data by Coingecko API. Show it wherever you show this data."],
+      { name: "evidence[]", type: "array", text: "Every measurement. used_in_verdict marks the ones the verdict rests on." },
+      { name: "gaps[]", type: "array", text: "What the report couldn't see. Read these before trusting a clear." },
+      { name: "report_url", type: "string", text: "The same report on the website, to show a person." },
+      { name: "data_source", type: "string", text: "Show it wherever you show this data.", example: '"Data by Coingecko API"' },
     ],
   },
 ];
@@ -228,18 +234,34 @@ export default function AgentsPage() {
         <section className="section home-section" aria-labelledby="fields">
           <h2 id="fields">Every field</h2>
           <p className="section-lede">Names only change with a new schema version, so an agent built on this keeps working.</p>
-          <div className="ag-groups">
+          <div className="ag-ref">
             {GROUPS.map((g) => (
               <section key={g.title} aria-label={g.title}>
-                <h3>{g.title}</h3>
-                <dl>
-                  {g.fields.map(([f, m]) => (
-                    <div key={f}>
-                      <dt>{f}</dt>
-                      <dd>{m}</dd>
-                    </div>
+                <header>
+                  <h3>{g.title}</h3>
+                  <p>{g.note}</p>
+                </header>
+                <ul>
+                  {g.fields.map((f) => (
+                    <li key={f.name}>
+                      <div className="ag-ref-name">
+                        <code>{f.name}</code>
+                      </div>
+                      <div className="ag-ref-body">
+                        <p>{f.text}</p>
+                        {f.values ? (
+                          <div className="ag-ref-values">
+                            {f.values.map((v) => (
+                              <code key={v}>{v}</code>
+                            ))}
+                          </div>
+                        ) : f.example ? (
+                          <p className="ag-ref-example"><span>e.g.</span> <code>{f.example}</code></p>
+                        ) : null}
+                      </div>
+                    </li>
                   ))}
-                </dl>
+                </ul>
               </section>
             ))}
           </div>

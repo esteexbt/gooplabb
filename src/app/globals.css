@@ -1004,3 +1004,30 @@ td[data-tone] { color: var(--tone); }
 @media (max-width: 560px) {
   .method-health { margin-left: -8px; margin-right: -8px; padding: 14px 16px 2px; }
 }
+
+/* Agents: field reference. Name first, then what it means, then quiet example values. */
+.ag-ref { max-width: 1080px; margin: 0 auto; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); text-align: left; overflow: hidden; }
+.ag-ref > section + section { border-top: 1px solid var(--line-strong); }
+.ag-ref header { display: flex; flex-direction: column; gap: 4px; padding: 30px 36px 6px; }
+.ag-ref h3 { margin: 0; font-size: var(--s-20); font-weight: 500; letter-spacing: -0.015em; }
+.ag-ref header p { margin: 0; font-size: var(--s-15); color: var(--faint); }
+.ag-ref ul { list-style: none; margin: 0; padding: 8px 0 18px; }
+.ag-ref li { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 18px 36px; }
+.ag-ref li + li { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.ag-ref-name code { font-family: var(--mono); font-size: var(--s-15); font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+.ag-ref-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.ag-ref-body > p:first-child { margin: 0; color: var(--muted); font-size: var(--s-15); line-height: 1.55; }
+.ag-ref-values { display: flex; flex-wrap: wrap; gap: 6px; }
+.ag-ref-values code { font-family: var(--mono); font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--faint); }
+.ag-ref-example { margin: 0; font-size: var(--s-13); color: var(--faint); overflow-wrap: anywhere; }
+.ag-ref-example code { font-family: var(--mono); font-size: 0.75rem; color: var(--faint); }
+@media (max-width: 760px) {
+  .ag-ref header { padding: 24px 20px 4px; }
+  .ag-ref h3 { font-size: var(--s-17); }
+  .ag-ref li { grid-template-columns: 1fr; gap: 6px; padding: 18px 20px; }
+  .ag-ref-body { gap: 10px; }
+}
+@media (max-width: 560px) {
+  .ag-ref { margin-left: -8px; margin-right: -8px; }
+  .ag-ref header, .ag-ref li { padding-left: 16px; padding-right: 16px; }
+}
