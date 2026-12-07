@@ -1,8 +1,6 @@
-import { budgetUsage, currentPlan, isConfigured } from "@/lib/coingecko/client";
-
 export const dynamic = "force-dynamic";
 
-/** Reports whether a key is configured (true/false only, never the value). */
+/** Public liveness check. Says nothing about keys, plan or usage. */
 export function GET() {
-  return Response.json({ ok: true, keyConfigured: isConfigured(), plan: currentPlan(), budget: budgetUsage() });
+  return Response.json({ ok: true });
 }
