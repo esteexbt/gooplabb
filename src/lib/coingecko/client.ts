@@ -8,7 +8,7 @@ import "server-only";
  *   The budget protects the hackathon key; it is not a way around rate limits.
  */
 
-export type CgPlan = "demo" | "pro";
+type CgPlan = "demo" | "pro";
 
 export type CgErrorKind =
   | "no_key" // key not configured
@@ -32,7 +32,7 @@ interface CgConfig {
   budgetPerHour: number;
 }
 
-export function getConfig(): CgConfig {
+function getConfig(): CgConfig {
   const plan: CgPlan = process.env.COINGECKO_PLAN === "demo" ? "demo" : "pro";
   const key = process.env.COINGECKO_API_KEY?.trim() || null;
   const budget = Number(process.env.COINGECKO_REQUEST_BUDGET);
@@ -86,7 +86,7 @@ function remember(key: string, value: CgResult<unknown>, ttlSeconds: number) {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export interface RequestOptions {
+interface RequestOptions {
   /** Human-readable endpoint template for provenance, e.g. "/onchain/networks/solana/pools/{pool}/ohlcv/hour". */
   endpoint: string;
   /** Seconds to cache a successful response. */

@@ -22,13 +22,18 @@ export interface ChainConfig {
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
+/** True when the text looks like a Solana address (base58, 32–44 characters). */
+export function isSolanaAddress(value: string): boolean {
+  return BASE58.test(value);
+}
+
 export const CHAINS: Record<ChainId, ChainConfig> = {
   solana: {
     id: "solana",
     name: "Solana",
     networkId: "solana",
     enabled: true,
-    isAddress: (value) => BASE58.test(value),
+    isAddress: isSolanaAddress,
     explorer: {
       address: (a) => `https://solscan.io/account/${a}`,
       tx: (h) => `https://solscan.io/tx/${h}`,

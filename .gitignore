@@ -19,5 +19,8 @@ Thumbs.db
 *.log
 .vercel
 
-# raw API responses can be large; commit only curated fixtures on purpose
-/data/fixtures/*/
+# preview images the Claude desktop app saves into this folder; not part of the app
+/Claude outputs/
+
+# raw API responses from early exploration; never commit
+/data/fixtures/

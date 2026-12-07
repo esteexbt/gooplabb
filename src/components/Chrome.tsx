@@ -5,7 +5,7 @@ import { GoopMark } from "./GoopMark";
 import { StickyHead } from "./StickyHead";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Wordmark() {
+function Wordmark() {
   return (
     <Link href="/" className="wordmark" aria-label="Gooplabb home">
       <GoopMark size={26} />
@@ -80,6 +80,7 @@ export function Footer() {
             <Link href="/method">Method</Link>
             <Link href="/#saved">Saved reports</Link>
             <Link href="/demo/rug_pull">Example report</Link>
+            <Link href="/brand">Brand kit</Link>
           </div>
           <div>
             <h3>Data</h3>

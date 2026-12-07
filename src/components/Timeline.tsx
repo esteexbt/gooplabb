@@ -1,5 +1,6 @@
 import { date, price, usd } from "@/lib/format";
 import type { Candle, TimelineEvent } from "@/lib/analysis/types";
+import { zoomToDeath } from "@/lib/analysis/series";
 
 type Dims = { W: number; H: number; PAD: { l: number; r: number; t: number; priceBottom: number; volTop: number; volBottom: number }; xTickCount: number; charW: number };
 /** Wide chart for desktop, and a narrower one drawn for phones so its text stays readable. */
@@ -120,18 +121,8 @@ export function Timeline(props: Props) {
 
 /** A small, label-free version for previews. */
 export function MiniTimeline({ candles: all, deathT }: { candles: Candle[]; deathT: number | null }) {
-  let candles = all;
-  if (candles.length < 2) return null;
-  // Zoom to the part of the life that matters: launch to a little after death.
-  // Without this, a token that died within hours and then sat flat for days
-  // becomes a thin spike against the left edge.
-  if (deathT) {
-    const start = candles[0]!.t;
-    const life = Math.max(deathT - start, 6 * 3600);
-    const end = deathT + life * 1.4;
-    const zoomed = candles.filter((c) => c.t <= end);
-    if (zoomed.length >= 4) candles = zoomed;
-  }
+  if (all.length < 2) return null;
+  const candles = zoomToDeath(all, deathT);
   const w = 520;
   const h = 180;
   const t0 = candles[0]!.t;
@@ -151,12 +142,7 @@ export function MiniTimeline({ candles: all, deathT }: { candles: Candle[]; deat
       <path d={area} style={{ fill: "var(--chart-fill)" }} />
       <path d={line(before)} style={{ fill: "none", stroke: "var(--accent)", strokeWidth: 1.8 }} />
       {after.length > 1 ? <path d={line(after)} style={{ fill: "none", stroke: "var(--faint)", strokeWidth: 1.5, strokeLinejoin: "round" }} /> : null}
-      {deathT ? (
-        <>
-          <line x1={x(deathT)} x2={x(deathT)} y1={14} y2={h - 12} style={{ stroke: "var(--death)", strokeWidth: 1.2 }} />
-          <text x={x(deathT) + 8} y={22} style={{ fill: "var(--death)", fontFamily: "var(--display)", fontSize: 14 }}>†</text>
-        </>
-      ) : null}
+      {deathT ? <line x1={x(deathT)} x2={x(deathT)} y1={14} y2={h - 12} style={{ stroke: "var(--death)", strokeWidth: 1.2 }} /> : null}
     </svg>
   );
 }

@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { Icon } from "./Icon";
+import { isSolanaAddress } from "@/lib/chains";
 import { getShared, setShared, subscribeShared } from "@/lib/dock";
 
 const noop = () => () => {};
-const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 export function AddressForm({
   compact = false,
@@ -73,8 +73,8 @@ export function AddressForm({
       return;
     }
     // Accept a bare address or a pasted link that ends in one (DexScreener, Solscan, etc.).
-    const address = value.trim().split(/[/?#]/).filter(Boolean).find((part) => BASE58.test(part)) ?? value.trim();
-    if (!BASE58.test(address)) {
+    const address = value.trim().split(/[/?#]/).filter(Boolean).find((part) => isSolanaAddress(part)) ?? value.trim();
+    if (!isSolanaAddress(address)) {
       setError({ text: "That doesn't look like a Solana token address. Paste the token's mint address or a link to it." });
       return;
     }

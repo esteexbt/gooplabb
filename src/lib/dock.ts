@@ -4,7 +4,7 @@
  * its own search box should take over, and when it may hide.
  */
 export type DockPhase = "idle" | "morph" | "docked";
-export interface DockState {
+interface DockState {
   /** False on phones and with reduced motion: the header then behaves as on other pages. */
   active: boolean;
   phase: DockPhase;

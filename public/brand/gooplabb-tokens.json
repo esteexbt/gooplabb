@@ -1,0 +1,55 @@
+{
+  "core": {
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "paper": "#F6F6F3",
+    "ink": "#EDEDED"
+  },
+  "grey": {
+    "carbon": "#0B0B0B",
+    "graphite": "#161616",
+    "fog": "#A1A1A1",
+    "ash": "#6B6B6B",
+    "soot": "#1A1D1C",
+    "slate": "#5D6560",
+    "stone": "#8B928D"
+  },
+  "signal": {
+    "death": {
+      "on_light": "#C2402F",
+      "on_dark": "#F0806F"
+    },
+    "caution": {
+      "on_light": "#A8690C",
+      "on_dark": "#E8B860"
+    },
+    "alive": {
+      "on_light": "#1F8A4C",
+      "on_dark": "#6FD39A"
+    },
+    "info": {
+      "on_light": "#2F62C2",
+      "on_dark": "#86AEF7"
+    }
+  },
+  "font": {
+    "sans": "Manrope",
+    "mono": "Geist Mono"
+  },
+  "type_scale_px": {
+    "caption": 13,
+    "small": 15,
+    "body": 17,
+    "lead": 20,
+    "h4": 26,
+    "h3": 34,
+    "h2": 48,
+    "h1": 64
+  },
+  "radius_px": {
+    "sm": 10,
+    "md": 16,
+    "lg": 24,
+    "pill": 999
+  }
+}

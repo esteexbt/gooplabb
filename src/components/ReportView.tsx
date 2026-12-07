@@ -83,7 +83,7 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
             <Link className="method-link" href="/method">How this was decided</Link>
             {sharePath ? (
               <span className="share-actions">
-                <a className="share-x" href={`${sharePath}/opengraph-image`} download={cardFileName(report)}>
+                <a className="share-x" href={`${sharePath}/card`} download={cardFileName(report)}>
                   Download card
                 </a>
                 <a className="share-x" href={shareOnXUrl(report, sharePath)} target="_blank" rel="noopener noreferrer">

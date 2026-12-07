@@ -8,7 +8,7 @@
 | Q2. Trades with sender wallet? | Yes. `trades/range` returns `tx_from_address`, up to 300 per page, any 30-day window, cursor pagination. Analyst plan. | Collapse-window sellers come from here. |
 | Q3. How far back does OHLCV go? | Analyst plan: from Sept 2021 depending on tracking. Max 6 months per call; page with `before_timestamp`. Empty intervals skipped unless `include_empty_intervals=true`. | Daily history fetched in up to two 6-month pages. |
 | Q4. Top traders on dead tokens? | Supported for tokens created after 1 Sept 2023. Up to 50, sortable by total sell USD. Beta. Not for wSOL or stablecoins. | Used for lifetime sellers. |
-| Q5. Wallet PnL on Solana? | Not confirmed. Launch list was EVM chains. | Not used in v0.1; `verify:api` tests it. |
+| Q5. Wallet PnL on Solana? | Not confirmed. Launch list was EVM chains. | Not used. |
 | Q6. Rate limits | Not stated on the endpoint pages. | Request budget defaults to 600 calls per hour per server instance. |
 
 Also confirmed: top holders max 40 on Solana; holders chart supports `days=max` (weekly points); token data accepts `include_inactive_source=true`, which matters for dead tokens.

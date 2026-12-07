@@ -29,13 +29,6 @@ export function getToken(network: string, token: string): Promise<CgResult<Token
   });
 }
 
-export function getTokenPools(network: string, token: string): Promise<CgResult<PoolsResponse>> {
-  return cgGet(`${n(network)}/tokens/${e(token)}/pools`, { include: "dex", include_inactive_source: true }, {
-    endpoint: `/onchain/networks/${network}/tokens/{token}/pools`,
-    ttl: 600,
-  });
-}
-
 export function getTokenInfo(network: string, token: string): Promise<CgResult<TokenInfoResponse>> {
   return cgGet(`${n(network)}/tokens/${e(token)}/info`, {}, {
     endpoint: `/onchain/networks/${network}/tokens/{token}/info`,
@@ -123,7 +116,7 @@ export function getHoldersChart(network: string, token: string): Promise<CgResul
 
 /**
  * Pools across a network, sorted server-side. Used by the Obituary to find
- * tokens that collapsed in the last 24 hours. Checked with the probe script on
+ * tokens that collapsed in the last 24 hours. Checked against the live API on
  * 6 Dec 2026: sort works; price-change filter parameters are ignored.
  */
 export function getMegafilterPools(

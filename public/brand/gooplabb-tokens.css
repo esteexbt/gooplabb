@@ -1,0 +1,25 @@
+:root {
+  /* core */
+  --gl-black: #000000;
+  --gl-white: #FFFFFF;
+  --gl-paper: #F6F6F3;
+  --gl-ink: #EDEDED;
+  --gl-carbon: #0B0B0B;
+  --gl-graphite: #161616;
+  --gl-fog: #A1A1A1;
+  --gl-ash: #6B6B6B;
+  --gl-soot: #1A1D1C;
+  --gl-slate: #5D6560;
+  --gl-stone: #8B928D;
+  /* signal: use only for data */
+  --gl-death-on-light: #C2402F;
+  --gl-death-on-dark: #F0806F;
+  --gl-caution-on-light: #A8690C;
+  --gl-caution-on-dark: #E8B860;
+  --gl-alive-on-light: #1F8A4C;
+  --gl-alive-on-dark: #6FD39A;
+  --gl-info-on-light: #2F62C2;
+  --gl-info-on-dark: #86AEF7;
+  --gl-font-sans: 'Manrope', system-ui, sans-serif;
+  --gl-font-mono: 'Geist Mono', ui-monospace, monospace;
+}

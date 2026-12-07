@@ -6,7 +6,7 @@ import { getChain, type ChainConfig, type ChainId } from "@/lib/chains";
 import { collect, type CollectError } from "@/lib/collect";
 
 /** How long a finished report is reused before it is rebuilt from fresh data. */
-export const REPORT_TTL_SECONDS = 15 * 60;
+const REPORT_TTL_SECONDS = 15 * 60;
 
 class CollectFailure extends Error {
   constructor(readonly result: CollectError) {
@@ -25,19 +25,13 @@ async function build(chainId: ChainId, address: string): Promise<Report> {
   return analyse(result, new Date());
 }
 
-const cachedReport = unstable_cache(
-  async (chainId: ChainId, address: string): Promise<Report> => build(chainId, address),
-  ["gooplabb-report-v2"],
-  { revalidate: REPORT_TTL_SECONDS, tags: ["reports"] },
-);
+const cachedFor = (key: string, seconds: number) =>
+  unstable_cache(async (chainId: ChainId, address: string): Promise<Report> => build(chainId, address), [key], { revalidate: seconds, tags: ["reports"] });
 
+const cachedReport = cachedFor("gooplabb-report-v2", REPORT_TTL_SECONDS);
 // Reports shown in the Obituary are about tokens that already died; their story
 // doesn't change by the minute, so they are kept longer to save CoinGecko calls.
-const cachedLongReport = unstable_cache(
-  async (chainId: ChainId, address: string): Promise<Report> => build(chainId, address),
-  ["gooplabb-report-long-v2"],
-  { revalidate: 6 * 3600, tags: ["reports"] },
-);
+const cachedLongReport = cachedFor("gooplabb-report-long-v2", 6 * 3600);
 
 export async function getReport(chain: ChainConfig, address: string, opts: { long?: boolean } = {}): Promise<Report | CollectError> {
   try {

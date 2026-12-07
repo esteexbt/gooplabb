@@ -17,3 +17,15 @@ One line each, newest last.
 - 2026-12-04: Method v0.2 after testing real tokens: estimated liquidity share, developer-removal and look-alike checks, total-loss status, thin-trading wording.
 - 2026-12-04: Report left column gets a sticky compact summary and section links.
 - 2026-12-04: Report rebuilt on one full-width structure: summary card, section bar, then full-width sections with tables. Method v0.3 ignores thin one-candle price spikes.
+- 2026-12-05: Brand is black and white with the goop mark; red, amber and green appear only in data. Manrope plus Geist Mono for numbers.
+- 2026-12-05: Reports are cached (15 minutes, 6 hours for Obituary entries) so repeat visits cost no API calls.
+- 2026-12-06: The Obituary lists Solana tokens that fell 90%+ in 24 hours after $20K+ of trading, rebuilt hourly.
+- 2026-12-06: Names are cleaned of hidden text-direction characters and flagged; duplicate tickers are flagged.
+- 2026-12-06: Method v0.4: tokens only hours old are read from 5-minute candles; under 6 candles means "not enough history".
+- 2026-12-06: Method version is kept in the data and METHODOLOGY.md, not shown in the interface.
+- 2026-12-06: Every report has a generated share card, a Share on X button and a download; case files renamed "Saved reports".
+- 2026-12-07: Footer uses ST's black-and-white hill photos with the logo standing behind the hills.
+- 2026-12-07: Header stays on desktop with a search box; on phones it hides while scrolling down. On the homepage the hero search travels into it.
+- 2026-12-07: Code cleanup: shared parsers and address check, one sample list, old handoff doc and exploration scripts removed.
+- 2026-12-07: On reports the header also hides while scrolling down, since the section bar is already at the top. Section links land each heading just below the bar.
+- 2026-12-07: The dagger mark next to the time-of-death line is gone; the red line alone marks it.

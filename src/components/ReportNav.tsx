@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface NavSection {
   id: string;
   label: string;
 }
 
-export interface MiniSummary {
+interface MiniSummary {
   name: string;
   symbol: string;
   headline: string;
@@ -22,6 +22,8 @@ export interface MiniSummary {
 export function ReportNav({ sections, mini, watchId }: { sections: NavSection[]; mini: MiniSummary; watchId: string }) {
   const [showMini, setShowMini] = useState(false);
   const [active, setActive] = useState<string | null>(sections[0]?.id ?? null);
+  const bar = useRef<HTMLDivElement>(null);
+  const jumping = useRef(false);
 
   useEffect(() => {
     const watched = document.getElementById(watchId);
@@ -31,22 +33,89 @@ export function ReportNav({ sections, mini, watchId }: { sections: NavSection[];
     return () => io.disconnect();
   }, [watchId]);
 
+  // Which section you're reading: the last one whose heading has passed under the bar.
+  // After a click, the clicked section stays lit until the scroll it started is over.
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
     const els = sections.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-15% 0px -70% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (jumping.current) return;
+      const line = (bar.current?.getBoundingClientRect().bottom ?? 0) + 40;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = els[0]?.id ?? null;
+      for (const el of els) {
+        const top = el.getBoundingClientRect().top;
+        if (top <= line || (atBottom && top < window.innerHeight * 0.6)) current = el.id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [sections]);
 
+  // The bar's height, so jumps to a section (and the browser's own #links) land below it.
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty("--bar-h", `${el.offsetHeight}px`);
+    set();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(set);
+    ro.observe(el, { box: "border-box" });
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--bar-h");
+    };
+  }, []);
+
+  // Jump so the section's heading sits just under the bar. Going down, the site header
+  // tucks away; going up, it comes back, so leave room for it.
+  const jump = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    const el = document.getElementById(id);
+    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const up = el.getBoundingClientRect().top < 0;
+    // Tell the header which way it's going, so the room we leave for it is right.
+    window.dispatchEvent(new CustomEvent("gooplabb:head", { detail: { hidden: !up } }));
+    const target = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const head = up ? (document.querySelector(".site-head") as HTMLElement | null)?.offsetHeight ?? 0 : 0;
+      return Math.max(0, top - head - (bar.current?.offsetHeight ?? 0) - 20);
+    };
+    jumping.current = true;
+    setActive(id);
+    history.replaceState(null, "", `#${id}`);
+    window.scrollTo({ top: target(), behavior: smooth ? "smooth" : "auto" });
+    // Once it settles, nudge if the bar changed height on the way, then hand back to the scroll tracking.
+    let done = false;
+    const settle = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scrollend", settle);
+      const fix = target();
+      if (Math.abs(fix - window.scrollY) > 4) window.scrollTo({ top: fix });
+      requestAnimationFrame(() => {
+        jumping.current = false;
+      });
+    };
+    window.addEventListener("scrollend", settle);
+    window.setTimeout(settle, 1200);
+  };
+
   return (
-    <div className="report-bar" data-stuck={showMini ? "true" : "false"}>
+    <div ref={bar} className="report-bar" data-stuck={showMini ? "true" : "false"}>
       <div className="bar-mini" aria-hidden={!showMini}>
         <span className="bar-name">
           {mini.name} <span>{mini.symbol}</span>
@@ -62,7 +131,7 @@ export function ReportNav({ sections, mini, watchId }: { sections: NavSection[];
       </div>
       <nav className="bar-links" aria-label="On this page">
         {sections.map((s) => (
-          <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? "location" : undefined}>
+          <a key={s.id} href={`#${s.id}`} onClick={(e) => jump(e, s.id)} aria-current={active === s.id ? "location" : undefined}>
             {s.label}
           </a>
         ))}

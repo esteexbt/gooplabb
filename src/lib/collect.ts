@@ -5,8 +5,9 @@ import * as cg from "@/lib/coingecko/endpoints";
 import type { OhlcvResponse, PoolResource } from "@/lib/coingecko/types";
 import { THRESHOLDS as T } from "@/lib/analysis/config";
 import { cleanText, hasHiddenChars } from "@/lib/format";
+import { idAddress, num } from "@/lib/parse";
 import { clean, evidenceWindow, locateCollapse, removeSpikes } from "@/lib/analysis/series";
-import type { Candle, Coverage, CoverageStatus, Dossier, LiquidityEvent, PoolSummary, SourceKey, Trade } from "@/lib/analysis/types";
+import type { Candle, Coverage, CoverageStatus, Dossier, LiquidityEvent, PoolSummary, Trade } from "@/lib/analysis/types";
 
 const HOUR = 3600;
 const DAY = 86_400;
@@ -14,11 +15,6 @@ const SIX_MONTHS = 182 * DAY;
 
 export type CollectError = { error: "no_key" | "not_found" | "upstream" | "rate_limited" | "budget"; message: string };
 
-const num = (v: unknown): number | null => {
-  if (v === null || v === undefined || v === "") return null;
-  const n = typeof v === "number" ? v : Number(v);
-  return Number.isFinite(n) ? n : null;
-};
 const toUnix = (v: unknown): number | null => {
   if (typeof v === "number") return v > 1e12 ? Math.floor(v / 1000) : v;
   if (typeof v === "string" && v) {
@@ -29,7 +25,6 @@ const toUnix = (v: unknown): number | null => {
   }
   return null;
 };
-const poolAddress = (id: string) => id.replace(/^[^_]+_/, "");
 
 function cov<T>(r: CgResult<T>, count?: number, okStatus: CoverageStatus = "ok"): Coverage {
   if (r.ok) return { status: count === 0 ? "empty" : okStatus, endpoint: r.endpoint, fetchedAt: r.fetchedAt, count };
@@ -89,7 +84,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   coverage.pools = { status: included.length ? "ok" : "empty", endpoint: tokenRes.endpoint, fetchedAt: tokenRes.fetchedAt, count: included.length };
 
   const pools: PoolSummary[] = included.map((p) => ({
-    address: p.attributes.address ?? poolAddress(p.id),
+    address: p.attributes.address ?? idAddress(p.id),
     name: cleanText(p.attributes.name ?? "Pool"),
     dex: p.relationships?.dex?.data?.id ?? null,
     createdAt: toUnix(p.attributes.pool_created_at),
@@ -357,8 +352,4 @@ async function attachLiquidity(d: Dossier, net: string, pools: PoolSummary[], wi
     count: events.length,
     note: allComplete ? undefined : "Older liquidity events were not fetched; totals may undercount early liquidity.",
   };
-}
-
-export function sourceKeys(): SourceKey[] {
-  return ["token", "pools", "info", "ohlcvDaily", "ohlcvHourly", "ohlcvFine", "trades", "liquidity", "topHolders", "topTraders", "holdersChart"];
 }

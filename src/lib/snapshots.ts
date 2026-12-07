@@ -2,6 +2,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Report } from "@/lib/analysis/types";
+import { isSolanaAddress } from "@/lib/chains";
 
 /**
  * Saved reports in data/snapshots/<address>.json, made with `npm run snapshot`.
@@ -9,7 +10,6 @@ import type { Report } from "@/lib/analysis/types";
  * and are always shown with the date they were collected.
  */
 const DIR = path.join(process.cwd(), "data", "snapshots");
-const SAFE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 export async function listSnapshots(): Promise<Report[]> {
   let files: string[] = [];
@@ -23,7 +23,7 @@ export async function listSnapshots(): Promise<Report[]> {
 }
 
 export async function getSnapshot(address: string): Promise<Report | null> {
-  if (!SAFE.test(address)) return null;
+  if (!isSolanaAddress(address)) return null;
   return readFile(path.join(DIR, `${address}.json`));
 }
 

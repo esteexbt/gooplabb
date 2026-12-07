@@ -3,28 +3,37 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { GOOP_PATH } from "@/components/GoopMark";
+import { LOCKUP_H, LOCKUP_W, WORDMARK_PATH } from "@/components/Lockup";
+import { zoomToDeath } from "@/lib/analysis/series";
 import type { Candle, Report, VerdictClass } from "@/lib/analysis/types";
 import { cardPct, cardPrice } from "@/lib/share";
 
 /*
- * The image shown when a report link is posted on X, Telegram, Discord and the like.
- * Same layout as the brand pack's data card: who, how it died, the chart, four numbers.
+ * Report cards, drawn to the brand kit's data-card design (08 Data cards):
+ *   wide   1200 × 630   link previews on X, Telegram, Discord
+ *   square 1080 × 1080  the "Download card" image, for posting
+ * Positions below are the brand kit's, so the live cards match the designed ones.
  */
 
-export const CARD_SIZE = { width: 1200, height: 630 };
+export type CardSize = "wide" | "square";
+export const CARD_SIZES: Record<CardSize, { width: number; height: number }> = {
+  wide: { width: 1200, height: 630 },
+  square: { width: 1080, height: 1080 },
+};
 
 const C = {
   bg: "#000000",
-  surface: "#161616",
-  line: "rgba(255,255,255,0.12)",
-  text: "#ededed",
-  muted: "#a1a1a1",
-  faint: "#6b6b6b",
-  death: "#f0806f",
-  caution: "#e8b860",
-  alive: "#6fd39a",
+  pill: "#161616",
+  rule: "#1F1F1F",
+  text: "#EDEDED",
+  muted: "#A1A1A1",
+  faint: "#6B6B6B",
+  death: "#F0806F",
+  caution: "#E8B860",
+  alive: "#6FD39A",
 };
 
+/** Colour of the headline and the death line, by verdict. */
 const TONE: Record<VerdictClass, string> = {
   rug_pull: C.death,
   insider_dump: C.death,
@@ -34,16 +43,19 @@ const TONE: Record<VerdictClass, string> = {
   inconclusive: C.text,
 };
 
-let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 500; style: "normal" }[]> | null = null;
+type Font = { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" };
+let fonts: Promise<Font[]> | null = null;
 function loadFonts() {
+  const font = (file: string, name: string, weight: Font["weight"]) =>
+    readFile(join(process.cwd(), "assets/fonts", file)).then((data): Font => ({ name, data, weight, style: "normal" }));
   fonts ??= Promise.all([
-    readFile(join(process.cwd(), "assets/fonts/Manrope-Regular.ttf")).then((data) => ({ name: "Manrope", data, weight: 400 as const, style: "normal" as const })),
-    readFile(join(process.cwd(), "assets/fonts/Manrope-Medium.ttf")).then((data) => ({ name: "Manrope", data, weight: 500 as const, style: "normal" as const })),
-    readFile(join(process.cwd(), "assets/fonts/GeistMono-Regular.ttf")).then((data) => ({ name: "Geist Mono", data, weight: 400 as const, style: "normal" as const })),
+    font("Manrope-Regular.ttf", "Manrope", 400),
+    font("Manrope-SemiBold.ttf", "Manrope", 600),
+    font("GeistMono-Medium.ttf", "Geist Mono", 500),
     // Fallbacks so look-alike letters (Cyrillic, Greek, accented Latin) show as themselves, not as empty boxes.
-    ...["Cyrillic", "Greek", "LatinExt"].map((sub) =>
-      readFile(join(process.cwd(), `assets/fonts/Manrope-${sub}.ttf`)).then((data) => ({ name: `Manrope ${sub}`, data, weight: 400 as const, style: "normal" as const })),
-    ),
+    font("Manrope-Cyrillic.ttf", "Manrope Cyrillic", 400),
+    font("Manrope-Greek.ttf", "Manrope Greek", 400),
+    font("Manrope-LatinExt.ttf", "Manrope LatinExt", 400),
   ]);
   return fonts;
 }
@@ -54,139 +66,228 @@ function cardDate(t: number | null): string {
 }
 
 /** First sentence of the explanation, short enough for two lines: cut at a clause, not mid-thought. */
-function shortLine(text: string): string {
+function shortLine(text: string, max: number): string {
   const first = text.match(/^.*?[.!?](\s|$)/)?.[0]?.trim() ?? text;
-  if (first.length <= 104) return first;
-  const comma = first.lastIndexOf(", ", 104);
-  if (comma > 50) return `${first.slice(0, comma)}.`;
-  return `${first.slice(0, 101).replace(/\s+\S*$/, "")}…`;
+  if (first.length <= max) return first;
+  const comma = first.lastIndexOf(", ", max);
+  if (comma > max / 2) return `${first.slice(0, comma)}.`;
+  return `${first.slice(0, max - 3).replace(/\s+\S*$/, "")}…`;
 }
 
-/** Price line for the card: launch to a little after death, same zoom as the homepage preview. */
-function spark(all: Candle[], deathT: number | null, w: number, h: number) {
-  let candles = all.filter((c) => c.c > 0);
-  if (candles.length < 2) return null;
-  if (deathT) {
-    const life = Math.max(deathT - candles[0]!.t, 6 * 3600);
-    const zoomed = candles.filter((c) => c.t <= deathT + life * 1.4);
-    if (zoomed.length >= 4) candles = zoomed;
-  }
-  const t0 = candles[0]!.t;
-  const span = Math.max(1, candles.at(-1)!.t - t0);
-  const logs = candles.map((c) => Math.log10(c.c));
-  const lo = Math.min(...logs);
-  const range = Math.max(Math.max(...logs) - lo, 0.3);
-  const x = (t: number) => ((t - t0) / span) * w;
-  const y = (p: number) => h - 4 - ((Math.log10(p) - lo) / range) * (h - 14);
-  const line = (list: Candle[]) => list.map((c, i) => `${i ? "L" : "M"}${x(c.t).toFixed(1)},${y(c.c).toFixed(1)}`).join("");
-  const before = deathT ? candles.filter((c) => c.t <= deathT) : candles;
-  const after = deathT ? [...before.slice(-1), ...candles.filter((c) => c.t > deathT)] : [];
-  const area = before.length > 1 ? `${line(before)}L${x(before.at(-1)!.t).toFixed(1)},${h}L${x(before[0]!.t).toFixed(1)},${h}Z` : "";
-  return { before: line(before), after: after.length > 1 ? line(after) : "", area, deathX: deathT ? x(deathT) : null };
+/** The candle closest in time to t. */
+const nearest = (list: Candle[], t: number) => list.reduce((best, c) => (Math.abs(c.t - t) < Math.abs(best.t - t) ? c : best), list[0]!);
+
+/** About `n` evenly spaced points from a candle list, always keeping its highest close. */
+function resample(list: Candle[], from: number, to: number, n: number): Candle[] {
+  if (list.length <= n) return list;
+  const out = Array.from({ length: n }, (_, i) => nearest(list, from + ((to - from) * i) / (n - 1)));
+  const top = list.reduce((m, c) => (c.c > m.c ? c : m), list[0]!);
+  if (!out.includes(top)) out[out.reduce((bi, c, i) => (Math.abs(c.t - top.t) < Math.abs(out[bi]!.t - top.t) ? i : bi), 0)] = top;
+  return [...new Set(out)].sort((a, b) => a.t - b.t);
 }
 
-function Mark({ size }: { size: number }) {
+/**
+ * The card's price line, drawn the way the brand kit's data cards draw it: a simple line on
+ * a linear scale from zero to the peak, so the rise and the cliff read at a glance. Like the
+ * brand cards it is a picture of the story, not a measured chart: the life before death takes
+ * the left 62% of the width and the time after it the rest, and the line ends at today's price.
+ */
+function cardSeries(report: Report, w: number, h: number) {
+  const deathT = report.verdict.timeOfDeath;
+  const nowT = Math.floor(Date.parse(report.collectedAt) / 1000);
+  let all: Candle[] = zoomToDeath(report.series.candles.filter((c) => c.c > 0), deathT);
+  if (all.length < 2) return null;
+  const now = report.stats.currentPrice;
+  if (now && nowT > all.at(-1)!.t) all = [...all, { ...all.at(-1)!, t: nowT, c: now }];
+
+  const t0 = all[0]!.t;
+  const tEnd = all.at(-1)!.t;
+  const hasDeath = !!deathT && deathT > t0 && deathT < tEnd;
+  const pts = hasDeath
+    ? [...resample(all.filter((c) => c.t <= deathT), t0, deathT, 14), ...resample(all.filter((c) => c.t > deathT), deathT, tEnd, 7)]
+    : resample(all, t0, tEnd, 20);
+
+  const peak = Math.max(...pts.map((c) => c.c));
+  const y = (p: number) => h - (p / peak) * (h - 6);
+  const split = 0.62 * w;
+  const x = (t: number) => {
+    if (!hasDeath) return ((t - t0) / Math.max(1, tEnd - t0)) * w;
+    return t <= deathT ? ((t - t0) / Math.max(1, deathT - t0)) * split : split + ((t - deathT) / Math.max(1, tEnd - deathT)) * (w - split);
+  };
+  const line = pts.map((c, i) => `${i ? "L" : "M"}${x(c.t).toFixed(1)},${y(c.c).toFixed(1)}`).join(" ");
+  const area = `${line} L${w},${h} L0,${h} Z`;
+  return { line, area, deathX: hasDeath ? split : null };
+}
+
+/** Value colours, as in the brand kit: red for deaths, amber for slow ones, green for alive. */
+function valueTone(cls: VerdictClass): string | undefined {
+  if (cls === "rug_pull" || cls === "insider_dump") return C.death;
+  if (cls === "slow_bleed" || cls === "organic_fade") return C.caution;
+  return undefined;
+}
+
+/** A line of text placed by its baseline, like the brand kit's SVG. */
+function T({ x, base, size, children, color, weight = 400, mono = false, track = 0, anchor = "start", width }: {
+  x: number;
+  base: number;
+  size: number;
+  children: React.ReactNode;
+  color: string;
+  weight?: 400 | 500 | 600;
+  mono?: boolean;
+  track?: number;
+  anchor?: "start" | "end";
+  width?: number;
+}) {
+  const top = base - size * 0.94;
+  const style: React.CSSProperties = {
+    position: "absolute",
+    top,
+    display: "flex",
+    fontSize: size,
+    lineHeight: `${size * 1.25}px`,
+    fontFamily: mono ? "Geist Mono" : "Manrope",
+    fontWeight: weight,
+    letterSpacing: track,
+    color,
+    whiteSpace: width ? "normal" : "nowrap",
+    ...(anchor === "end" ? { right: x } : { left: x }),
+    ...(width ? { width } : {}),
+  };
+  return <div style={style}>{children}</div>;
+}
+
+function Pill({ right, top, label }: { right: number; top: number; label: string }) {
   return (
-    <svg width={Math.round(size * 1.0592)} height={size} viewBox="0 0 1059.2 1000.0">
-      <path fill={C.text} fillRule="evenodd" d={GOOP_PATH} />
+    <div style={{ position: "absolute", right, top, height: 43, borderRadius: 22, background: C.pill, color: C.muted, fontFamily: "Manrope", fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", padding: "0 22px" }}>
+      {label}
+    </div>
+  );
+}
+
+function Logo({ x, y }: { x: number; y: number }) {
+  // The brand kit's lockup at 24px cap height: the mark is 37.2px tall.
+  const scale = 0.12;
+  return (
+    <svg style={{ position: "absolute", left: x, top: y }} width={LOCKUP_W * scale} height={LOCKUP_H * scale} viewBox={`0 0 ${LOCKUP_W} ${LOCKUP_H}`}>
+      {/* Paths written out here: the image renderer only accepts plain SVG elements. */}
+      <path transform="scale(0.31)" fill={C.text} fillRule="evenodd" d={GOOP_PATH} />
+      <path transform="translate(404.02 255) scale(0.13889)" fill={C.text} d={WORDMARK_PATH} />
     </svg>
   );
 }
 
-function Frame({ children, pill }: { children: React.ReactNode; pill?: string }) {
-  return (
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.bg, color: C.text, fontFamily: "Manrope", padding: "56px 72px 48px" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <Mark size={38} />
-          <span style={{ fontSize: 34, fontWeight: 500, letterSpacing: -1.2 }}>Gooplabb</span>
-        </div>
-        {pill ? <span style={{ fontSize: 20, color: C.muted, background: C.surface, borderRadius: 999, padding: "8px 20px" }}>{pill}</span> : null}
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function Footer() {
-  return (
-    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, color: C.faint, marginTop: 30 }}>
-      <span>Data by Coingecko API</span>
-      <span>Describes on-chain activity, not intent. Not financial advice.</span>
-    </div>
-  );
-}
-
-function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", width: 264 }}>
-      <span style={{ fontSize: 18, color: C.faint }}>{label}</span>
-      <span style={{ fontFamily: "Geist Mono", fontSize: 27, color: tone ?? C.text, marginTop: 6 }}>{value}</span>
-    </div>
-  );
-}
-
-/** The card for one report. */
-export async function reportCard(report: Report, opts: { sample?: boolean } = {}): Promise<ImageResponse> {
+/** The card for one report, in either size. */
+export async function reportCard(report: Report, opts: { sample?: boolean; size?: CardSize } = {}): Promise<ImageResponse> {
+  const size = opts.size ?? "wide";
+  const { width: W, height: H } = CARD_SIZES[size];
+  const sq = size === "square";
+  const pad = sq ? 80 : 72;
   const { verdict, stats, token } = report;
   const tone = TONE[verdict.cls];
+  const vt = valueTone(verdict.cls);
   const dying = report.status === "dead" || report.status === "dying";
-  const chartW = 440;
-  const chartH = 220;
-  const s = spark(report.series.candles, verdict.timeOfDeath, chartW, chartH);
-  const headSize = verdict.headline.length > 22 ? 58 : verdict.headline.length > 15 ? 72 : 84;
-  const name = token.name.length > 28 ? `${token.name.slice(0, 27)}…` : token.name;
-  const rawSymbol = token.symbol.toLowerCase() === token.name.toLowerCase() ? "" : token.symbol;
-  const symbol = rawSymbol.length > 12 ? `${rawSymbol.slice(0, 11)}…` : rawSymbol;
+
+  // Layout from the brand kit's card(): everything hangs off the logo row.
+  const y0 = pad + 120;
+  const chart = sq ? { x: pad, y: y0 + 290, w: W - 2 * pad, h: 260 } : { x: W - pad - 440, y: y0 - 40, w: 440, h: 230 };
+  const textW = sq ? W - 2 * pad : chart.x - pad - 40;
+  const series = cardSeries(report, chart.w, chart.h);
+  const statsBase = H - pad - 96;
+
+  const name = token.name.length > 26 ? `${token.name.slice(0, 25)}…` : token.name;
+  const sameName = token.symbol.toLowerCase() === token.name.toLowerCase();
+  const symbol = sameName ? "" : token.symbol.length > 12 ? `${token.symbol.slice(0, 11)}…` : token.symbol;
+  const headSize = (sq ? 84 : 76) * (verdict.headline.length > 24 ? 0.68 : verdict.headline.length > 16 ? 0.84 : 1);
+
+  const died = verdict.timeOfDeath
+    ? { v: cardDate(verdict.timeOfDeath), c: vt ?? C.text }
+    : verdict.cls === "still_alive"
+      ? { v: "Still trading", c: C.alive }
+      : verdict.cls === "slow_bleed" || verdict.cls === "organic_fade"
+        ? { v: "No single moment", c: undefined }
+        : { v: "Unclear", c: undefined };
+  const cells = [
+    { k: "Peak", v: cardPrice(stats.peakPrice), c: undefined },
+    { k: "Now", v: cardPrice(stats.currentPrice), c: verdict.cls === "still_alive" ? C.alive : vt },
+    { k: "Below peak", v: cardPct(stats.drawdown), c: dying ? vt : undefined },
+    { k: "Died", v: died.v, c: died.c },
+  ];
 
   return new ImageResponse(
     (
-      <Frame pill={opts.sample ? "Sample" : "Solana token report"}>
-        <div style={{ display: "flex", marginTop: 40, gap: 40 }}>
-          <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", fontSize: 30, gap: 12 }}>
-              <span>{name}</span>
-              {symbol ? <span style={{ color: C.muted }}>{symbol}</span> : null}
+      <div style={{ width: W, height: H, display: "flex", position: "relative", background: C.bg }}>
+        <Logo x={pad} y={pad - 6} />
+        <Pill right={pad} top={pad - 10} label={opts.sample ? "Sample" : "Solana token report"} />
+
+        <T x={pad} base={y0} size={30} weight={600} color={C.text} track={-0.3}>
+          {symbol ? `${name}  ${symbol}` : name}
+        </T>
+        <T x={pad} base={y0 + 56} size={20} color={C.faint}>
+          {dying ? "Cause of death" : "Status"}
+        </T>
+        <T x={pad} base={y0 + 136} size={headSize} color={tone} track={-headSize * 0.02}>
+          {verdict.headline}
+        </T>
+        <T x={pad} base={y0 + 190} size={23} color={C.muted} width={textW}>
+          {shortLine(verdict.explanation, sq ? 110 : 96)}
+        </T>
+
+        {series ? (
+          <svg style={{ position: "absolute", left: chart.x, top: chart.y - 6 }} width={chart.w} height={chart.h + 6} viewBox={`0 -6 ${chart.w} ${chart.h + 6}`}>
+            <path d={series.area} fill={C.text} fillOpacity={0.08} />
+            <path d={series.line} fill="none" stroke={C.text} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+            {series.deathX !== null ? <line x1={series.deathX} x2={series.deathX} y1={-6} y2={chart.h} stroke={verdict.cls === "inconclusive" ? C.muted : tone} strokeWidth={2} strokeDasharray="6 6" /> : null}
+          </svg>
+        ) : null}
+
+        <div style={{ position: "absolute", left: pad, top: statsBase - 31, width: W - 2 * pad, height: 2, background: C.rule }} />
+        {cells.map((cell, i) => {
+          const x = pad + (i * (W - 2 * pad)) / 4;
+          const mono = /^[$0-9]/.test(cell.v) || cell.v.startsWith("over");
+          return (
+            <div key={cell.k} style={{ display: "flex" }}>
+              <T x={x} base={statsBase + 4} size={17} color={C.faint}>
+                {cell.k}
+              </T>
+              <T x={x} base={statsBase + 42} size={cell.v.length < 12 ? 26 : 21} weight={mono ? 500 : 600} mono={mono} color={cell.c ?? C.text}>
+                {cell.v}
+              </T>
             </div>
-            <span style={{ fontSize: 20, color: C.faint, marginTop: 22 }}>{dying ? "Cause of death" : "Status"}</span>
-            <span style={{ fontSize: headSize, color: tone, letterSpacing: -2.5, lineHeight: 1.05, marginTop: 4 }}>{verdict.headline}</span>
-            <span style={{ fontSize: 22, color: C.muted, lineHeight: 1.45, marginTop: 16, maxWidth: 580 }}>{shortLine(verdict.explanation)}</span>
-          </div>
-          {s ? (
-            <svg width={chartW} height={chartH} viewBox={`0 0 ${chartW} ${chartH}`} style={{ marginTop: 18 }}>
-              {s.area ? <path d={s.area} fill="#141414" /> : null}
-              {s.deathX !== null ? <line x1={s.deathX} x2={s.deathX} y1={0} y2={chartH} stroke={C.death} strokeWidth={2} strokeDasharray="5 6" /> : null}
-              {s.after ? <path d={s.after} fill="none" stroke={C.text} strokeWidth={3} strokeLinejoin="round" /> : null}
-              <path d={s.before} fill="none" stroke={C.text} strokeWidth={3} strokeLinejoin="round" />
-            </svg>
-          ) : null}
-        </div>
-        <div style={{ display: "flex", borderTop: `1px solid ${C.line}`, marginTop: "auto", paddingTop: 22 }}>
-          <Stat label="Peak" value={cardPrice(stats.peakPrice)} />
-          <Stat label="Now" value={cardPrice(stats.currentPrice)} tone={dying ? C.death : undefined} />
-          <Stat label="Below peak" value={cardPct(stats.drawdown)} tone={dying ? C.death : undefined} />
-          {verdict.timeOfDeath ? <Stat label="Died" value={cardDate(verdict.timeOfDeath)} tone={C.death} /> : <Stat label="Peaked on" value={cardDate(stats.peakAt)} />}
-        </div>
-        <Footer />
-      </Frame>
+          );
+        })}
+
+        <T x={pad} base={H - pad + 20} size={17} color={C.faint}>
+          Data by Coingecko API
+        </T>
+        <T x={pad} base={H - pad + 20} size={17} color={C.faint} anchor="end">
+          Describes on-chain activity, not intent. Not financial advice.
+        </T>
+      </div>
     ),
-    { ...CARD_SIZE, fonts: await loadFonts() },
+    { width: W, height: H, fonts: await loadFonts() },
   );
 }
 
 /** When there's no report to show (bad address, API down): a plain branded card. */
-export async function fallbackCard(line: string): Promise<ImageResponse> {
+export async function fallbackCard(line: string, size: CardSize = "wide"): Promise<ImageResponse> {
+  const { width: W, height: H } = CARD_SIZES[size];
+  const pad = size === "square" ? 80 : 72;
   return new ImageResponse(
     (
-      <Frame>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 90 }}>
-          <span style={{ fontSize: 84, letterSpacing: -3, lineHeight: 1.05 }}>How did this token die?</span>
-          <span style={{ fontSize: 28, color: C.muted, marginTop: 24 }}>{line}</span>
-        </div>
-        <div style={{ display: "flex", marginTop: "auto" }} />
-        <Footer />
-      </Frame>
+      <div style={{ width: W, height: H, display: "flex", position: "relative", background: C.bg }}>
+        <Logo x={pad} y={pad - 6} />
+        <T x={pad} base={H / 2} size={size === "square" ? 76 : 84} color={C.text} track={-2} width={W - 2 * pad}>
+          How did this token die?
+        </T>
+        <T x={pad} base={H / 2 + 70} size={26} color={C.muted} width={W - 2 * pad}>
+          {line}
+        </T>
+        <T x={pad} base={H - pad + 20} size={17} color={C.faint}>
+          Data by Coingecko API
+        </T>
+      </div>
     ),
-    { ...CARD_SIZE, fonts: await loadFonts() },
+    { width: W, height: H, fonts: await loadFonts() },
   );
 }

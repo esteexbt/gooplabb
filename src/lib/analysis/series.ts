@@ -8,7 +8,7 @@ export function clean(candles: Candle[]): Candle[] {
     .sort((a, b) => a.t - b.t);
 }
 
-export interface CollapseFinding {
+interface CollapseFinding {
   peakIdx: number;
   peakT: Unix;
   peakClose: number;
@@ -111,7 +111,7 @@ export function dailyVolumes(candles: Candle[]): Map<number, number> {
   return out;
 }
 
-export type Resolution = "minute" | "hour" | "day";
+type Resolution = "minute" | "hour" | "day";
 
 /**
  * The window searched for trades and liquidity changes around the time of death.
@@ -152,4 +152,16 @@ export function removeSpikes(series: Candle[], factor = 3, k = 3): { candles: Ca
     return c;
   });
   return { candles: out, spikes };
+}
+
+/**
+ * The part of a life worth drawing in a small chart: launch to a little after death.
+ * Without this, a token that died within hours and then sat flat for days becomes a
+ * thin spike against the left edge.
+ */
+export function zoomToDeath(candles: Candle[], deathT: number | null): Candle[] {
+  if (!deathT || candles.length < 2) return candles;
+  const life = Math.max(deathT - candles[0]!.t, 6 * 3600);
+  const zoomed = candles.filter((c) => c.t <= deathT + life * 1.4);
+  return zoomed.length >= 4 ? zoomed : candles;
 }

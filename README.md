@@ -49,8 +49,8 @@ Open http://localhost:3000. Without a key, the sample reports at `/demo/rug_pull
 | `npm run dev` | Start the app |
 | `npm run check` | Lint, typecheck, tests and the secret scan |
 | `npm run build` | Production build |
-| `npm run verify:api -- <token> ...` | Check what the API returns for real tokens; saves raw responses to `data/fixtures/` |
-| `npm run snapshot -- <token> ...` | Save live reports to `data/snapshots/` for the case-file gallery (needs `npm run dev` running) |
+| `npm run accuracy` | Run Gooplabb on tokens with a documented cause of death and score it (needs `npm run dev`) |
+| `npm run snapshot -- <token> ...` | Save live reports to `data/snapshots/` for the Saved reports section (needs `npm run dev` running) |
 | `npm run scan:secrets` | Fail if anything that looks like a key would be committed |
 
 ## Honest limits

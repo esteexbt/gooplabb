@@ -1,6 +1,7 @@
 import { THRESHOLDS as T } from "@/lib/analysis/config";
 import type { PoolResource } from "@/lib/coingecko/types";
 import { cleanText, hasHiddenChars } from "@/lib/format";
+import { idAddress, num } from "@/lib/parse";
 
 /** A token that collapsed in the last 24 hours after real trading. */
 export interface ObituaryEntry {
@@ -25,16 +26,7 @@ const NOT_SUBJECTS = new Set([
   "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", // USDT
 ]);
 
-const num = (v: unknown): number | null => {
-  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
-  return Number.isFinite(n) ? n : null;
-};
-
-const mintOf = (id: string | undefined): string | null => {
-  if (!id) return null;
-  const i = id.indexOf("_");
-  return i >= 0 ? id.slice(i + 1) : id;
-};
+const mintOf = (id: string | undefined): string | null => (id ? idAddress(id) : null);
 
 /**
  * Picks tokens that lost at least 90% in 24 hours while still trading at least

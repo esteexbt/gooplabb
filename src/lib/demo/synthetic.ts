@@ -8,6 +8,16 @@ import type { Candle, Dossier, LiquidityEvent, Trade } from "@/lib/analysis/type
 
 export type Scenario = "rug_pull" | "insider_dump" | "slow_bleed" | "organic_fade" | "still_alive" | "thin";
 
+/** The sample reports shown at /demo/<id>. ("thin" exists for tests only.) */
+export const DEMO_SCENARIOS: { id: Scenario; name: string }[] = [
+  { id: "rug_pull", name: "Liquidity pull" },
+  { id: "insider_dump", name: "Insider dump" },
+  { id: "slow_bleed", name: "Slow bleed" },
+  { id: "organic_fade", name: "Faded out" },
+  { id: "still_alive", name: "Still alive" },
+];
+export const isDemoScenario = (id: string): id is Scenario => DEMO_SCENARIOS.some((s) => s.id === id);
+
 /** Made-up names so samples read naturally. None of these are real tokens. */
 const SAMPLE_NAMES: Record<Scenario, string> = {
   rug_pull: "Moonwick",
