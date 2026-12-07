@@ -1031,3 +1031,10 @@ td[data-tone] { color: var(--tone); }
   .ag-ref { margin-left: -8px; margin-right: -8px; }
   .ag-ref header, .ag-ref li { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Phones: supporting text one step smaller, so headings lead. */
+@media (max-width: 560px) {
+  .hero p.lede, .method-hero .lede, .ag-hero .lede, .bk-lede { font-size: 1rem; line-height: 1.55; }
+  .section > .section-lede, .home-section > .section-lede { font-size: var(--s-15); line-height: 1.55; }
+  .bk-big { font-size: var(--s-17); }
+}

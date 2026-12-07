@@ -148,8 +148,7 @@ export default function AgentsPage() {
         <section className="ag-hero">
           <h1>Gooplabb for agents</h1>
           <p className="lede">
-            One request tells an agent what happened to a Solana token, or whether a live one shows the conditions found in tokens that collapsed. The same rules as the
-            website, as JSON, with every number traceable to CoinGecko data.
+            One request tells an agent how a Solana token died, or whether a live one shows the signs of tokens that collapsed. Same rules as the website, as JSON.
           </p>
           <div className="ag-actions">
             <a className="bk-btn primary" href={`/api/v1/token/${BONK}`} target="_blank" rel="noopener noreferrer">
