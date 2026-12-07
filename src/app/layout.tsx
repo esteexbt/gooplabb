@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/geist-mono/index.css";
 import "./globals.css";
+import { SITE_URL } from "@/lib/share";
 
 export const metadata: Metadata = {
+  // Preview images must point at the public domain; Vercel deployment URLs can sit behind a login.
+  metadataBase: new URL(SITE_URL),
   title: { default: "Gooplabb: how did this token die?", template: "%s · Gooplabb" },
   description: "Paste a Solana token address. Gooplabb reconstructs its life from launch to collapse and shows the evidence for what ended it.",
   applicationName: "Gooplabb",

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AddressForm } from "@/components/AddressForm";
 import { Footer, Header } from "@/components/Chrome";
 import { ReportView } from "@/components/ReportView";
 import { GoopMark } from "@/components/GoopMark";
@@ -9,13 +8,24 @@ import { ReportSkeleton, type QuickToken } from "@/components/ReportSkeleton";
 import { DEFAULT_CHAIN, getChain } from "@/lib/chains";
 import { getReport } from "@/lib/reportCache";
 import { getToken } from "@/lib/coingecko/endpoints";
+import { cleanText } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export async function generateMetadata(props: PageProps<"/token/[address]">): Promise<Metadata> {
   const { address } = await props.params;
-  return { title: `Report ${address.slice(0, 4)}…${address.slice(-4)}` };
+  const short = `${address.slice(0, 4)}…${address.slice(-4)}`;
+  const chain = getChain(DEFAULT_CHAIN)!;
+  if (!chain.isAddress(address)) return { title: "Not a token address" };
+  // One quick, cached request for the name; the preview image carries the verdict.
+  const res = await getToken(chain.networkId, address);
+  const a = res.ok ? res.data.data.attributes : null;
+  const label = a?.name ? `${cleanText(a.name)} (${cleanText(a.symbol ?? "?")})` : short;
+  return {
+    title: `${label} report`,
+    description: `How ${label} lived and died: price history, time of death, cause and the wallets involved. Data by Coingecko API.`,
+  };
 }
 
 export default async function TokenPage(props: PageProps<"/token/[address]">) {
@@ -81,17 +91,13 @@ async function Report({ address }: { address: string }) {
     const [title, body] = copy[result.error];
     return <State title={title} body={body} />;
   }
-  return <ReportView report={result} />;
+  return <ReportView report={result} sharePath={`/token/${address}`} />;
 }
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Header>
-        <div className="head-search">
-          <AddressForm compact />
-        </div>
-      </Header>
+      <Header search="always" />
       <main>{children}</main>
       <Footer />
     </>

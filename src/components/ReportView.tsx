@@ -3,6 +3,7 @@ import { CHAINS } from "@/lib/chains";
 import { date, dateTime, duration, pct, price, shortAddress } from "@/lib/format";
 import { dexName, sourceName } from "@/lib/analysis/analyse";
 import type { Report, SourceKey, Tone, VerdictClass, WalletRole } from "@/lib/analysis/types";
+import { cardFileName, shareOnXUrl } from "@/lib/share";
 import { Attribution } from "./Chrome";
 import { ReportNav, type NavSection } from "./ReportNav";
 import { Timeline } from "./Timeline";
@@ -34,7 +35,7 @@ const dropTone = (d: number | null): Tone | undefined => (d === null ? undefined
 
 const COVERAGE_TEXT = { ok: "Loaded", partial: "Partial", empty: "No records", unsupported: "Not available", plan: "Needs Analyst plan", missing: "Not fetched", error: "Failed" } as const;
 
-export function ReportView({ report, notice }: { report: Report; notice?: string }) {
+export function ReportView({ report, notice, sharePath }: { report: Report; notice?: string; sharePath?: string }) {
   const chain = CHAINS[report.chain];
   const { verdict, stats, token } = report;
   const ext = (href: string, label: React.ReactNode, className?: string) =>
@@ -80,6 +81,16 @@ export function ReportView({ report, notice }: { report: Report; notice?: string
             <span className="pill" data-tone={STATUS_TONE[report.status]}>{STATUS_TEXT[report.status]}</span>
             {verdict.confidence ? <span className="pill" data-c={verdict.confidence}>{CONFIDENCE_TEXT[verdict.confidence]}</span> : null}
             <Link className="method-link" href="/method">How this was decided</Link>
+            {sharePath ? (
+              <span className="share-actions">
+                <a className="share-x" href={`${sharePath}/opengraph-image`} download={cardFileName(report)}>
+                  Download card
+                </a>
+                <a className="share-x" href={shareOnXUrl(report, sharePath)} target="_blank" rel="noopener noreferrer">
+                  Share on X
+                </a>
+              </span>
+            ) : null}
           </div>
         </div>
 

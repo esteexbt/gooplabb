@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AddressForm } from "@/components/AddressForm";
+import { HeroDock } from "@/components/HeroDock";
 import { CauseStack } from "@/components/CauseStack";
 import { GoopMark } from "@/components/GoopMark";
 import { HeroStage } from "@/components/HeroStage";
@@ -19,13 +20,13 @@ export const maxDuration = 60;
 
 export default async function Home() {
   const snapshots = await listSnapshots();
-  // Feature a real case file when one is saved; otherwise a clearly labelled example.
+  // Feature a real saved report when there is one; otherwise a clearly labelled example.
   const featured = snapshots[0] ?? analyse(syntheticDossier("rug_pull"));
   const featuredHref = featured.synthetic ? "/demo/rug_pull" : `/snapshot/${featured.token.address}`;
 
   return (
     <>
-      <Header />
+      <Header search="dock" />
       <main>
         <div className="home-top">
         <HeroStage>
@@ -33,13 +34,15 @@ export default async function Home() {
             <GoopMark size={68} className="hero-mark" />
             <h1>How did this token die?</h1>
             <p className="lede">Paste a Solana token address. Gooplabb reconstructs its life from launch to collapse and lays out the evidence for what ended it.</p>
-            <AddressForm />
+            <HeroDock>
+              <AddressForm shareKey="home" />
+            </HeroDock>
           </section>
         </HeroStage>
 
-        <Link href={featuredHref} className="preview" aria-label={featured.synthetic ? "Open the example report" : `Open the case file for ${featured.token.name}`}>
+        <Link href={featuredHref} className="preview" aria-label={featured.synthetic ? "Open the example report" : `Open the saved report for ${featured.token.name}`}>
           <div>
-            <span className="kicker">{featured.synthetic ? "Example report, built from generated data" : `Case file: ${featured.token.name} (${featured.token.symbol})`}</span>
+            <span className="kicker">{featured.synthetic ? "Example report, built from generated data" : `Saved report: ${featured.token.name} (${featured.token.symbol})`}</span>
             <h2>{featured.verdict.headline}</h2>
             <p>{featured.verdict.explanation}</p>
             <span className="open">Read the full report</span>
@@ -65,9 +68,9 @@ export default async function Home() {
           <CauseStack />
         </section>
 
-        <section className="section home-section" id="case-files" aria-labelledby="cases">
-          <h2 id="cases">Case files</h2>
-          <p className="section-lede">Reports saved from real tokens. Each one shows the date its data was collected.</p>
+        <section className="section home-section" id="saved" aria-labelledby="saved-h">
+          <h2 id="saved-h">Saved reports</h2>
+          <p className="section-lede">Reports on real tokens, kept as they were on the day we ran them. They open instantly and never change.</p>
           {snapshots.length ? (
             <ul className="casefiles">
               {snapshots.map((r) => (
@@ -81,7 +84,7 @@ export default async function Home() {
               ))}
             </ul>
           ) : (
-            <p className="empty">No case files yet. They&apos;ll appear here once reports on real tokens are saved.</p>
+            <p className="empty">No saved reports yet.</p>
           )}
         </section>
       </main>

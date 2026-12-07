@@ -1,77 +1,78 @@
 {
-  "method": "method v0.3",
+  "method": "method v0.4",
   "chain": "solana",
-  "generatedAt": "2026-12-06T18:55:06.227Z",
-  "collectedAt": "2026-12-06T18:55:01.202Z",
+  "generatedAt": "2026-12-06T22:32:26.389Z",
+  "collectedAt": "2026-12-06T22:32:12.537Z",
   "synthetic": false,
   "token": {
     "address": "B8CL6tkBioh2k1P7SUgY9FXAV4SfFAvtiDvbEb5JWopL",
     "name": "MoonBoy",
     "symbol": "MoonBoy",
+    "hiddenChars": false,
     "imageUrl": null,
-    "priceUsd": 6.130626299e-9,
-    "reserveUsd": 3.00183912869406,
-    "volume24hUsd": 0.355096154,
-    "lastTradeAt": 1796268145
+    "priceUsd": 0.0001240355992,
+    "reserveUsd": 3.1136347742718176,
+    "volume24hUsd": 0,
+    "lastTradeAt": 1796399275
   },
   "primaryPool": {
     "address": "F1MZpaZfVwkALKhYJhtX5Yqa1mrwceuAy7YP5NcqrGQB",
     "name": "MoonBoy / SOL",
     "dex": "meteora-damm-v2",
     "createdAt": 1796103612,
-    "reserveUsd": 6.2452
+    "reserveUsd": 5.2803
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-06T18:55:01.219Z"
+      "fetchedAt": "2026-12-06T22:32:17.415Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-06T18:55:01.219Z",
+      "fetchedAt": "2026-12-06T22:32:17.415Z",
       "count": 2
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-06T18:55:01.228Z"
+      "fetchedAt": "2026-12-06T22:32:17.902Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-06T18:55:01.231Z",
+      "fetchedAt": "2026-12-06T22:32:19.368Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-06T18:55:01.234Z",
+      "fetchedAt": "2026-12-06T22:32:21.121Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-06T18:55:01.236Z",
+      "fetchedAt": "2026-12-06T22:32:18.907Z",
       "count": 1
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-06T18:55:01.244Z",
-      "count": 3
+      "fetchedAt": "2026-12-06T22:32:21.803Z",
+      "count": 4
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-06T18:55:01.259Z",
-      "count": 11
+      "fetchedAt": "2026-12-06T22:32:24.789Z",
+      "count": 12
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-06T18:55:01.266Z",
+      "fetchedAt": "2026-12-06T22:32:25.273Z",
       "count": 28
     },
     "trades": {
@@ -84,11 +85,11 @@
     "liquidity": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-06T18:55:01.313Z",
+      "fetchedAt": "2026-12-06T22:32:26.002Z",
       "count": 1
     }
   },
-  "status": "dead",
+  "status": "dying",
   "verdict": {
     "cls": "rug_pull",
     "confidence": "high",
@@ -120,16 +121,16 @@
       "stage": "today",
       "label": "Today",
       "t": null,
-      "text": "It now trades over 99% below its peak."
+      "text": "It now trades 94% below its peak."
     }
   ],
   "stats": {
     "peakPrice": 0.001976307247834005,
     "peakAt": 1796101200,
-    "currentPrice": 6.130626299e-9,
-    "drawdown": 0.9999968979386653,
+    "currentPrice": 0.0001240355992,
+    "drawdown": 0.9372387065139084,
     "launchedAt": 1796101200,
-    "lifespanDays": 1.9322337962962963
+    "lifespanDays": 3.4499421296296298
   },
   "series": {
     "resolution": "hour",
@@ -221,6 +222,14 @@
         "l": 5.9615729412493144e-9,
         "c": 6.1306262988346345e-9,
         "v": 0.35509615398250033
+      },
+      {
+        "t": 1796396400,
+        "o": 6.1306262988346345e-9,
+        "h": 6.1306262988346345e-9,
+        "l": 5.562172683298094e-9,
+        "c": 5.562172683298094e-9,
+        "v": 0.30088991775573537
       }
     ]
   },
@@ -298,8 +307,8 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9999968979386653,
-      "display": "over 99.9%",
+      "value": 0.9372387065139084,
+      "display": "93.7%",
       "kind": "derived",
       "sources": [
         "ohlcvHourly",
@@ -337,7 +346,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.14285847118753503,
+      "value": 0.1428586074919772,
       "display": "14.3%",
       "kind": "derived",
       "sources": [
@@ -350,8 +359,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 3.6476967592592593,
-      "display": "4 days",
+      "value": 2.2809143518518518,
+      "display": "2 days",
       "kind": "observed",
       "sources": [
         "token"
@@ -374,7 +383,7 @@
     {
       "id": "removal_share",
       "label": "Share of pool liquidity removed around the collapse (estimated)",
-      "value": 0.9995403430899507,
+      "value": 0.9996113337019538,
       "display": "over 99% ($13.6K)",
       "kind": "derived",
       "sources": [
@@ -452,7 +461,7 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.991083,
+      "value": 0.99126,
       "display": "99.1%",
       "kind": "observed",
       "sources": [

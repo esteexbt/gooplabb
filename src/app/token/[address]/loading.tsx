@@ -1,4 +1,3 @@
-import { AddressForm } from "@/components/AddressForm";
 import { Header } from "@/components/Chrome";
 import { ReportSkeleton } from "@/components/ReportSkeleton";
 
@@ -6,11 +5,7 @@ import { ReportSkeleton } from "@/components/ReportSkeleton";
 export default function Loading() {
   return (
     <>
-      <Header>
-        <div className="head-search">
-          <AddressForm compact />
-        </div>
-      </Header>
+      <Header search="always" />
       <main>
         <ReportSkeleton />
       </main>
