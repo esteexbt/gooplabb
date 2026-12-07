@@ -1,34 +1,46 @@
-# Gooplabb
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
+  <img alt="Gooplabb. Every token leaves a trail. Follow it. Below, the real price history of Holly The Squirrel (HNUT), marked where it died on 30 Dec 2025 in an insider dump." src="assets/readme/banner-light.png">
+</picture>
 
-**Every token leaves a trail. Follow it.**
+<p align="center">
+  <a href="https://www.gooplabb.com"><b>Open Gooplabb</b></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://www.gooplabb.com/agents">API for agents</a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://www.gooplabb.com/method">How it decides</a>
+</p>
 
-Paste a Solana token address. If the token is dead, Gooplabb finds when it died and names the cause, with the on-chain evidence behind every claim. If it is still trading, Gooplabb runs a health check against the conditions found in tokens that collapsed. Trading agents get the same answer as JSON from one API call.
+<p align="center">
+  Built for <b>Long Tail</b>, the Solana hackathon by CoinGecko API and Superteam (1 to 15 Dec 2026).<br>
+  Track: Analytics, Data & Media. Data by Coingecko API.
+</p>
 
-**Live:** [gooplabb.com](https://www.gooplabb.com) · **For agents:** [gooplabb.com/agents](https://www.gooplabb.com/agents) · **Method:** [gooplabb.com/method](https://www.gooplabb.com/method)
+<br>
 
-Built for **Long Tail**, the Solana hackathon by CoinGecko API and Superteam (1 to 15 Dec 2026). Track: Analytics, Data & Media.
-
-Data by Coingecko API.
-
-## What it does
-
-| You paste | You get |
-|---|---|
-| A dead token | When it died, the cause (liquidity pull, insider dump, slow bleed or fade), a confidence level, an annotated timeline, the wallets involved and what the data couldn't show |
-| A live or dying token | Seven checks, each marked Watch, Clear or No data. Each Watch is paired with a documented collapse where the same condition appeared |
-| Either, from a bot | `GET /api/v1/token/{address}` returns state, verdict, health checks, evidence and gaps as JSON |
+Paste a Solana token address. If the token is dead, Gooplabb finds when it died and names the cause, with the on-chain evidence behind every claim. If it is still trading, Gooplabb checks it for the conditions found in tokens that collapsed. Trading agents get the same answer as JSON from one API call.
 
 When the evidence doesn't fit a rule, Gooplabb says "inconclusive" instead of guessing. It describes what addresses did on-chain, never intent. Not financial advice.
 
-## How accurate is it
+<br>
 
-We ran Gooplabb on 10 Solana tokens whose fate is documented in public reporting (LIBRA, Hawk Tuah, Wolf of Wall Street, Doraemon, Holly The Squirrel, Official Trump, DJT, Ralph Wiggum, plus USDC and cbBTC as live controls).
+## If it's dead: how it died
 
-**4 correct, 0 wrong, 6 inconclusive.** Every time it named a cause, the cause matched the reporting. The six it declined are cases where the CoinGecko data can't prove the cause: insiders selling from fresh wallets, liquidity pulled from pool types without liquidity events, or collapses too busy to page through.
+<img alt="Gooplabb report for Holly The Squirrel: insider dump, medium confidence. Three wallets sold 86% of everything sold in the 8 hours of the fall, and price fell over 99%." src="assets/readme/report.png">
 
-The rules are the same for every token. The test tokens are an answer key, not something the rules were tuned to. Full table with sources: [data/accuracy/RESULTS.md](data/accuracy/RESULTS.md). Run it yourself with `npm run accuracy`.
+The cause is one of four: **liquidity pull**, **insider dump**, **slow bleed** or **fade**. Each report shows the time of death, a confidence level, the price over the token's whole life, the wallets that sold, and what the data couldn't show.
 
-## The health check
+<img alt="Price of HNUT over its life on a log scale, with the peak, two large sells and the time of death marked." src="assets/readme/life.png">
+
+<br>
+
+## If it's still trading: a health check
+
+<img alt="Example health check: seven conditions, each marked Watch, Clear or No data, with the documented collapse where each Watch condition appeared." src="assets/readme/health.png">
+
+<details>
+<summary><b>The seven rules, and where each was seen before</b></summary>
+<br>
 
 | Check | Marked Watch when | Seen before in |
 |---|---|---|
@@ -40,21 +52,41 @@ The rules are the same for every token. The test tokens are an answer key, not s
 | Liquidity leaving | 25%+ of liquidity pulled in 7 days | LIBRA |
 | Holders coming or going | Holders down 10%+ in 30 days | |
 
+</details>
+
+<br>
+
 ## For trading agents
+
+<img alt="The agent API: GET /api/v1/token/{address} returns state, health checks and the data source as JSON." src="assets/readme/api.png">
 
 ```bash
 curl https://www.gooplabb.com/api/v1/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 ```
 
-Returns schema `gooplabb.token.v1`: `state` (dead, dying, alive or too_new), `verdict`, `health`, `evidence`, `gaps`, `method` and `report_url`. Public, no key needed, CORS open, 20 requests per 10 minutes per IP. Field guide at [gooplabb.com/agents](https://www.gooplabb.com/agents).
+Returns schema `gooplabb.token.v1`: `state` (dead, dying, alive or too_new), `verdict`, `health`, `evidence`, `gaps`, `method` and `report_url`. Public, no key, CORS open, 20 requests per 10 minutes per IP. Field guide at [gooplabb.com/agents](https://www.gooplabb.com/agents).
+
+<br>
+
+## How accurate is it
+
+<img alt="Accuracy test: 4 correct, 0 wrong, 6 inconclusive, on 10 Solana tokens with a documented fate." src="assets/readme/accuracy.png">
+
+The test set: LIBRA, Hawk Tuah, Wolf of Wall Street, Doraemon, Holly The Squirrel, Official Trump, DJT and Ralph Wiggum, plus USDC and cbBTC as live controls. Every time Gooplabb named a cause, it matched the public reporting. The six it declined are cases the data can't prove: insiders selling from fresh wallets, liquidity pulled from pools without liquidity events, or collapses too busy to page through.
+
+The rules are the same for every token. The test tokens are an answer key, not something the rules were tuned to. Full table with sources in [data/accuracy/RESULTS.md](data/accuracy/RESULTS.md). Run it yourself with `npm run accuracy`.
+
+<br>
 
 ## How it works
 
-1. **Collect** (`src/lib/collect.ts`): bounded calls to CoinGecko's onchain API. Prices are read from pools paired with SOL, USDC or USDT, measured in the token's own terms.
-2. **Analyse** (`src/lib/analysis/analyse.ts`, `health.ts`): pure, tested functions. They find the peak and the sharpest fall, measure who sold and who pulled liquidity in the hours around it, and apply the written rules in [METHODOLOGY.md](METHODOLOGY.md). Live tokens go through the seven health checks.
-3. **Report** (`src/components/ReportView.tsx`, `src/lib/agentView.ts`): the page for people, the JSON for agents. Both show the source of every number.
+1. **Collect** (`src/lib/collect.ts`): bounded calls to CoinGecko's onchain API. Prices come from pools paired with SOL, USDC or USDT, measured in the token's own terms.
+2. **Analyse** (`src/lib/analysis/analyse.ts`, `health.ts`): pure, tested functions. They find the peak and the sharpest fall, measure who sold and who pulled liquidity around it, and apply the written rules in [METHODOLOGY.md](METHODOLOGY.md). Live tokens go through the seven health checks.
+3. **Report** (`src/components/ReportView.tsx`, `src/lib/agentView.ts`): the page for people and the JSON for agents. Both show the source of every number.
 
-### CoinGecko endpoints used
+<details>
+<summary><b>CoinGecko endpoints used</b></summary>
+<br>
 
 | Endpoint | Used for |
 |---|---|
@@ -70,11 +102,11 @@ Returns schema `gooplabb.token.v1`: `state` (dead, dying, alive or too_new), `ve
 
 The API key is read on the server only and never reaches the browser.
 
-## What is new
+</details>
 
-All code and design in this repository were made from 1 December 2026 for this hackathon. The Gooplabb name comes from the owner's earlier design work; no code from any earlier Gooplabb project was reused.
-
-## Run it locally
+<details>
+<summary><b>Run it locally</b></summary>
+<br>
 
 Requires Node 20.9 or newer.
 
@@ -96,6 +128,10 @@ Open http://localhost:3000. Without a key, the sample reports at `/demo/rug_pull
 | `npm run snapshot -- <token> ...` | Save live reports to `data/snapshots/` for the Saved reports section (needs `npm run dev`) |
 | `npm run scan:secrets` | Fail if anything that looks like a key would be committed |
 
+</details>
+
+<br>
+
 ## Honest limits
 
 - Liquidity events exist only for PumpSwap and Meteora DAMM v2 pools. Elsewhere Gooplabb can't see liquidity pulls and says so.
@@ -104,6 +140,16 @@ Open http://localhost:3000. Without a key, the sample reports at `/demo/rug_pull
 - Holder and trader data from CoinGecko is in beta.
 - A wallet is an address, not a person.
 
+## What is new
+
+All code and design in this repository were made from 1 December 2026 for this hackathon. The Gooplabb name comes from the owner's earlier design work; no code from any earlier Gooplabb project was reused.
+
 ## Roadmap
 
 An MCP server so agents can call Gooplabb as a tool, more chains (the chain is already a parameter), wallet histories across many dead tokens, and alerts when a token you hold starts showing Watch flags.
+
+<br>
+
+<p align="center">
+  <sub>Design by Estee. Data by Coingecko API.</sub>
+</p>
