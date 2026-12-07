@@ -11,45 +11,45 @@ export const metadata: Metadata = { title: "Method" };
 const STEPS: { title: string; body: string; stage?: string }[] = [
   {
     title: "Find the real peak",
-    body: "The highest closing price, so one odd trade can't fake a top. A one-candle spike on almost no volume is ignored, and the report says so.",
+    body: "The highest closing price. A one-candle spike on almost no volume is ignored.",
   },
   {
     title: "Find the time of death",
     stage: "collapse",
-    body: `The ${T.collapseWindowHours}-hour window with the biggest fall after the peak. Its steepest drop is the time of death, refined to five-minute candles where possible. Only given when the fall is ${pct(T.sharpDrop)} or more.`,
+    body: `The steepest fall after the peak, down to the five minutes where possible. It only counts if the price fell ${pct(T.sharpDrop)} or more.`,
   },
   {
     title: "Decide if it's dead",
-    body: `Dead at ${pct(T.status.totalLossDrawdown)} below peak, or ${pct(T.status.deadDrawdown)} below with trading nearly stopped: volume at ${pct(T.status.deadVolumeRatio)} of its busiest day or less, or no trades for ${T.status.deadQuietDays} days. Dying from ${pct(T.status.dyingDrawdown)} below.`,
+    body: `Dead at ${pct(T.status.totalLossDrawdown)} below its peak, or ${pct(T.status.deadDrawdown)} below with trading almost stopped. Dying from ${pct(T.status.dyingDrawdown)} below.`,
   },
   {
     title: "Trace the wallets",
-    body: `Every trade and liquidity change in the ${T.evidenceWindowHours} hours either side of the time of death is traced to the wallet behind it.`,
+    body: "Every trade and liquidity change during the fall is traced to the wallet behind it.",
   },
 ];
 
 const EXTRA: { icon: IconName; title: string; text: string }[] = [
-  { icon: "liquidity", title: "Estimated liquidity", text: "When a pool's starting liquidity was never recorded, often after a launchpad migration, the share removed is estimated, and the report says so." },
-  { icon: "wallet", title: "Developer wallet", text: "If the wallet that pulled liquidity is the developer address CoinGecko lists, the report says that too." },
-  { icon: "warning", title: "Look-alike names", text: "Tickers or names that use look-alike letters from other alphabets, or hidden characters that flip how text displays, are flagged. Both are common ways to imitate real tokens." },
-  { icon: "evidence", title: "Thin trading", text: "If very little was sold around a crash, the report says the price fell on thin trading instead of blaming the few sellers it can see." },
+  { icon: "liquidity", title: "Estimated liquidity", text: "If a pool's starting liquidity was never recorded, the share removed is estimated and labelled." },
+  { icon: "wallet", title: "Developer wallet", text: "If the developer address pulled liquidity or sold during the fall, the report says so." },
+  { icon: "warning", title: "Look-alike names", text: "Names using look-alike letters or hidden characters, a common copycat trick, are flagged." },
+  { icon: "evidence", title: "Thin trading", text: "If little was sold around a crash, the report says so instead of blaming the few sellers it sees." },
 ];
 
 const CONFIDENCE: { level: string; text: string }[] = [
-  { level: "High", text: "A clear margin over the rule, complete data for the evidence it rests on, and hourly prices." },
-  { level: "Medium", text: "The rule is met, but liquidity or trade data is missing, or part of it had to be estimated." },
-  { level: "Low", text: "A faded-out verdict with only the price and volume chart behind it, and no trade or liquidity data." },
+  { level: "High", text: "Clear margin over the rule, complete data, hourly prices." },
+  { level: "Medium", text: "The rule is met, but some data is missing or estimated." },
+  { level: "Low", text: "Only the price and volume chart to go on." },
 ];
 
 const H = T.health;
 const HEALTH: [string, string][] = [
-  ["Who holds it", `The top 10 wallets hold ${pct(H.top10)} or more of supply. These can include pools and exchange wallets.`],
-  ["The developer's share", `The developer address, as CoinGecko lists it, holds ${H.developerPct}% or more.`],
-  ["What the code allows", "Mint or freeze authority is still active."],
-  ["How deep the pools are", `Liquidity is under ${pct(H.depthRatio)} of market cap.`],
-  ["Who is selling now", `Three wallets made ${pct(H.sellingTop3)} or more of the last 24 hours' selling, with at least $${H.sellingMinUsd.toLocaleString("en-US")} sold.`],
-  ["Liquidity leaving", `${pct(H.liquidityOut)} or more of liquidity removed in the last ${H.liquidityOutDays} days. Only PumpSwap and Meteora DAMM v2 pools have this data.`],
-  ["Holders coming or going", `Holders fell ${pct(Math.abs(H.holderDrop))} or more over 30 days.`],
+  ["Who holds it", `Top 10 wallets hold ${pct(H.top10)} or more`],
+  ["The developer's share", `Developer address holds ${H.developerPct}% or more`],
+  ["What the code allows", "Mint or freeze authority is active"],
+  ["How deep the pools are", `Liquidity under ${pct(H.depthRatio)} of market cap`],
+  ["Who is selling now", `Three wallets made ${pct(H.sellingTop3)}+ of the last day's selling`],
+  ["Liquidity leaving", `${pct(H.liquidityOut)}+ of liquidity pulled in ${H.liquidityOutDays} days`],
+  ["Holders coming or going", `Holders down ${pct(Math.abs(H.holderDrop))}+ in 30 days`],
 ];
 
 const WONT: { title: string; text: string }[] = [
@@ -67,8 +67,7 @@ export default function MethodPage() {
         <section className="method-hero">
           <h1>How Gooplabb decides</h1>
           <p className="lede">
-            Every report follows the same written rules, using only data from the CoinGecko API. A dead token gets a cause of death; a live one gets a health check.
-            Every number links back to where it came from, and when the evidence doesn&apos;t fit a rule, the answer is &ldquo;inconclusive&rdquo;.
+            The same written rules for every token, using only CoinGecko data. When the evidence doesn&apos;t fit a rule, the answer is &ldquo;inconclusive&rdquo;.
           </p>
           <MethodDiagram />
         </section>
@@ -98,7 +97,7 @@ export default function MethodPage() {
 
         <section className="section home-section" aria-labelledby="health">
           <h2 id="health">Checking a token that&apos;s still trading</h2>
-          <p className="section-lede">Seven checks, each a condition that was present in a documented collapse. A check is marked Watch when the condition is there, Clear when it isn&apos;t, and No data when there&apos;s nothing to measure.</p>
+          <p className="section-lede">Seven conditions found in tokens that collapsed, measured on this one.</p>
           <div className="table-wrap">
             <table className="data">
               <thead>
@@ -129,7 +128,7 @@ export default function MethodPage() {
 
         <section className="section home-section" aria-labelledby="confidence">
           <h2 id="confidence">How sure a report is</h2>
-          <p className="section-lede">Every verdict carries a confidence level. Anything missing is listed under &ldquo;What we couldn&apos;t see&rdquo;.</p>
+          <p className="section-lede">Every verdict carries a confidence level.</p>
           <dl className="method-confidence">
             {CONFIDENCE.map((c) => (
               <div key={c.level}>
@@ -153,7 +152,7 @@ export default function MethodPage() {
             ))}
           </ul>
           <p className="method-limits">
-            Known limits: liquidity history is only available for PumpSwap and Meteora DAMM v2 pools on Solana, and holder and trader data from CoinGecko is in beta.
+            Known limits: liquidity history only covers PumpSwap and Meteora DAMM v2 pools, and CoinGecko&apos;s holder data is in beta.
           </p>
         </section>
       </main>

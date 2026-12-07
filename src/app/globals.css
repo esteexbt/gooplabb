@@ -982,3 +982,15 @@ td[data-tone] { color: var(--tone); }
   .hc-demo-panel li { padding: 18px 20px; gap: 14px; }
   .hc-demo-key { grid-template-columns: 1fr; }
 }
+
+/* Phones: cards run closer to the screen edges, and the cause cards scroll normally
+   instead of stacking (their text is too long to read while the next card slides over). */
+@media (max-width: 760px) {
+  .cause-card { position: relative; top: auto; margin-bottom: 14px; }
+}
+@media (max-width: 560px) {
+  :root { --gutter: 10px; }
+  .cause-card { padding-left: 16px; padding-right: 16px; }
+  .preview, .home-agent, .hc-demo-key li, .ag-states li, .ag-groups > section, .ag-rules li, .ag-req, .ag-res { padding-left: 18px; padding-right: 18px; }
+  .hc-demo-panel li { padding-left: 16px; padding-right: 16px; }
+}
