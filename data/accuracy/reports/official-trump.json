@@ -1,8 +1,8 @@
 {
-  "method": "method v0.6",
+  "method": "method v0.8",
   "chain": "solana",
-  "generatedAt": "2026-12-07T01:41:41.835Z",
-  "collectedAt": "2026-12-07T01:41:36.108Z",
+  "generatedAt": "2026-12-07T05:10:23.729Z",
+  "collectedAt": "2026-12-07T05:10:14.195Z",
   "synthetic": false,
   "token": {
     "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
@@ -10,63 +10,64 @@
     "symbol": "TRUMP",
     "hiddenChars": false,
     "imageUrl": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
-    "priceUsd": 0.7244784407,
-    "reserveUsd": 4239452.561416597,
-    "volume24hUsd": 2759406.81773178,
-    "lastTradeAt": 1796607424
+    "priceUsd": 0.743197765,
+    "reserveUsd": 4268607.369077042,
+    "volume24hUsd": 2725428.01231661,
+    "lastTradeAt": 1796619973
   },
   "primaryPool": {
     "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
     "name": "TRUMP / USDC",
     "dex": "meteora",
     "createdAt": 1737183238,
-    "reserveUsd": 3091285.6385
+    "reserveUsd": 3141019.9371,
+    "pairedWith": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T01:41:36.576Z"
+      "fetchedAt": "2026-12-07T05:10:14.719Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T01:41:36.576Z",
-      "count": 3
+      "fetchedAt": "2026-12-07T05:10:14.719Z",
+      "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T01:41:36.992Z"
+      "fetchedAt": "2026-12-07T05:10:15.708Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T01:41:37.019Z",
+      "fetchedAt": "2026-12-07T05:10:15.728Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T01:41:38.188Z",
+      "fetchedAt": "2026-12-07T05:10:17.191Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T01:41:37.879Z",
+      "fetchedAt": "2026-12-07T05:10:16.730Z",
       "count": 100
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T01:41:38.649Z",
+      "fetchedAt": "2026-12-07T05:10:17.733Z",
       "count": 665
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T01:41:40.736Z",
+      "fetchedAt": "2026-12-07T05:10:20.806Z",
       "count": 720
     },
     "trades": {
@@ -77,11 +78,11 @@
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T01:41:40.741Z",
+      "fetchedAt": "2026-12-07T05:10:20.823Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
-  "status": "dead",
+  "status": "dying",
   "verdict": {
     "cls": "slow_bleed",
     "confidence": "medium",
@@ -119,10 +120,10 @@
   "stats": {
     "peakPrice": 73.19146229907909,
     "peakAt": 1737316800,
-    "currentPrice": 0.7244784407,
-    "drawdown": 0.9901015990397952,
+    "currentPrice": 0.743197765,
+    "drawdown": 0.9898458407353155,
     "launchedAt": 1737183238,
-    "lifespanDays": 687.7799305555556
+    "lifespanDays": 687.9251736111111
   },
   "series": {
     "resolution": "hour",
@@ -5918,7 +5919,7 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9901015990397952,
+      "value": 0.9898458407353155,
       "display": "99.0%",
       "kind": "derived",
       "sources": [
@@ -5957,7 +5958,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.04789659836775754,
+      "value": 0.048312972730012525,
       "display": "4.8%",
       "kind": "derived",
       "sources": [
@@ -5970,8 +5971,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.0032060185185185186,
-      "display": "5 min",
+      "value": 0.0028935185185185184,
+      "display": "4 min",
       "kind": "observed",
       "sources": [
         "token"
@@ -5994,8 +5995,8 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.880613,
-      "display": "88.1%",
+      "value": 0.8818309999999999,
+      "display": "88.2%",
       "kind": "observed",
       "sources": [
         "info"

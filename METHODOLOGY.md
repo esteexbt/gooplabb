@@ -1,4 +1,4 @@
-# Gooplabb methodology, v0.6
+# Gooplabb methodology, v0.8
 
 Every report records the method version it was made with. When a rule or threshold changes, the version changes. All thresholds live in `src/lib/analysis/config.ts`.
 
@@ -26,7 +26,7 @@ Every report records the method version it was made with. When a rule or thresho
 | Verdict | Rule | High confidence when |
 |---|---|---|
 | Liquidity pull | 50%+ of all liquidity ever added removed in the evidence window, by 1 or 2 wallets, and price fell 60%+ | 80%+ removed, liquidity history complete, hourly data |
-| Insider dump | Price fell 50%+ with at least $1,000 sold in the evidence window, and either the top 3 sellers made 50%+ of sell volume, or wallets that bought in the first 15 minutes after launch made 50%+ of it | Top 3 share 70%+, trades complete, hourly data. Capped at medium without liquidity data. When only the launch-buyer rule matches, never above medium: those wallets are linked by timing alone |
+| Insider dump | Price fell 50%+ with at least $1,000 sold during the fall (from an hour before the sharpest drop began to an hour after the time of death), and either the top 3 sellers made 50%+ of sell volume, or wallets that bought in the first 15 minutes after launch made 50%+ of it | Top 3 share 70%+, trades complete, hourly data. Capped at medium without liquidity data. When only the launch-buyer rule matches, never above medium: those wallets are linked by timing alone |
 | Slow bleed | 90%+ below peak, no collapse window fell 40% or more, and it took 7+ days to reach -90% | 97%+ below peak and 14+ days to -90% |
 | Faded out | 70%+ below peak, recent volume 10% or less of the busiest day, no sharp fall, no concentrated selling or liquidity pull | Never high in v0.1 |
 | Inconclusive | Nothing above fits, or a sharp collapse happened but trades and liquidity data were unavailable | n/a |
@@ -40,6 +40,8 @@ Every report records the method version it was made with. When a rule or thresho
 
 ## Changes
 
+- v0.8 (7 Dec 2026): who sold is measured over the fall itself, from an hour before the sharpest drop began to an hour after the time of death, instead of 6 hours either side. After a crash, hours of panic selling and bots buried the wallet that caused it. Pools now come from the token's full pool list, not just its top three, so an old pool where a token died is found. Found by the accuracy test: Doraemon's single big seller was lost in a 12-hour window, and DJT's crash pool wasn't in the top three.
+- v0.7 (7 Dec 2026): prices come from pools paired with SOL, USDC or USDT when the token has any; a pool paired with another small token can show a fake peak. When a crash window has more trades than the page limit, trades are fetched again counting only those over $1,000, so the list covers the whole window instead of one stretch of it. Found by the accuracy test: DJT's peak was read from a DJT / TrumpBucks pool five months after its real crash, and Ralph's crash window was cut off.
 - v0.6 (7 Dec 2026): daily prices are fetched back to the pool's launch (six months per call, up to 2.5 years) instead of one year, so a token that died long ago is judged on its death. Trades in the first 15 minutes after launch are fetched, and a dump counts as an insider dump when those early buyers did most of the collapse selling. Up to 8 pages of collapse trades instead of 4. Found by the accuracy test: LIBRA and Doraemon were read from their afterlife, and Hawk Tuah and WOLF were dumped through hundreds of wallets, which the top-3 rule can't see.
 - v0.5 (7 Dec 2026): prices and trades are read for the token itself, whichever side of a pool it's on. Before, Gooplabb always read the pool's first ("base") token, so in a pool listed as SOL / TOKEN it charted SOL's price and counted SOL trades. The 90%-down point is also looked for in daily candles when hourly ones end first, and an insider-dump verdict says so when CoinGecko has no liquidity records for that exchange. Found by the accuracy test: USDC was called an insider dump, and TRUMP's two-year decline was read as a fade.
 - v0.4 (6 Dec 2026): tokens only a few hours old are read from 5-minute candles, and a token with fewer than 6 candles at any resolution is reported as "not enough history". Found on the Obituary: a 4-hour-old token down 99.9% was reported "Still alive" because its single daily candle was both its peak and its current price.

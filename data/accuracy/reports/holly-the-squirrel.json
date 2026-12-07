@@ -1,8 +1,8 @@
 {
-  "method": "method v0.6",
+  "method": "method v0.8",
   "chain": "solana",
-  "generatedAt": "2026-12-07T01:41:34.517Z",
-  "collectedAt": "2026-12-07T01:41:10.664Z",
+  "generatedAt": "2026-12-07T05:10:12.509Z",
+  "collectedAt": "2026-12-07T05:09:44.207Z",
   "synthetic": false,
   "token": {
     "address": "J149HSkELP6ZYQ3vX9JVWpnXms15htJViEeNBjuCpump",
@@ -20,78 +20,79 @@
     "name": "HNUT / SOL",
     "dex": "pumpswap",
     "createdAt": 1766975932,
-    "reserveUsd": 3421.7035
+    "reserveUsd": 3421.7035,
+    "pairedWith": "So11111111111111111111111111111111111111112"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T01:41:11.203Z"
+      "fetchedAt": "2026-12-07T05:09:44.845Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T01:41:11.203Z",
+      "fetchedAt": "2026-12-07T05:09:44.845Z",
       "count": 3
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T01:41:11.846Z"
+      "fetchedAt": "2026-12-07T05:09:46.255Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T01:41:11.847Z",
+      "fetchedAt": "2026-12-07T05:09:46.366Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T01:41:12.265Z",
+      "fetchedAt": "2026-12-07T05:09:48.111Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T01:41:11.771Z",
+      "fetchedAt": "2026-12-07T05:09:47.237Z",
       "count": 50
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T01:41:12.679Z",
+      "fetchedAt": "2026-12-07T05:09:48.656Z",
       "count": 113
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T01:41:13.282Z",
+      "fetchedAt": "2026-12-07T05:09:49.416Z",
       "count": 354
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T01:41:13.758Z",
+      "fetchedAt": "2026-12-07T05:09:50.034Z",
       "count": 300
     },
     "trades": {
-      "status": "partial",
+      "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T01:41:20.456Z",
-      "count": 2400,
-      "note": "Stopped after 8 pages of trades over $50."
+      "fetchedAt": "2026-12-07T05:09:53.730Z",
+      "count": 41,
+      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 2 pools."
     },
     "launchTrades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T01:41:32.726Z",
+      "fetchedAt": "2026-12-07T05:10:10.525Z",
       "count": 9
     },
     "liquidity": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T01:41:33.496Z",
+      "fetchedAt": "2026-12-07T05:10:11.470Z",
       "count": 0
     }
   },
@@ -100,7 +101,7 @@
     "cls": "insider_dump",
     "confidence": "medium",
     "headline": "Insider dump",
-    "explanation": "Three wallets sold 64% of everything sold in the 12 hours around the collapse ($309.1K of $482.6K), and price fell over 99%.",
+    "explanation": "Three wallets sold 86% of everything sold in the 8 hours of the fall ($309.1K of $361.0K), and price fell over 99%.",
     "timeOfDeath": 1767091500,
     "deathPrecision": "minute"
   },
@@ -121,7 +122,7 @@
       "stage": "collapse",
       "label": "Collapse",
       "t": 1767091500,
-      "text": "The price fell over 99% within 6 hours. Three wallets made 64% of the selling."
+      "text": "The price fell over 99% within 6 hours. Three wallets made 86% of the selling."
     },
     {
       "stage": "today",
@@ -3090,7 +3091,7 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 26.29715277777778,
+      "value": 26.442037037037036,
       "display": "26 days",
       "kind": "observed",
       "sources": [
@@ -3102,8 +3103,8 @@
     {
       "id": "collapse_sells",
       "label": "Sold around the collapse",
-      "value": 482630.0428156805,
-      "display": "$482.6K by 789 wallets",
+      "value": 360976.83044773183,
+      "display": "$361.0K by 31 wallets",
       "kind": "observed",
       "sources": [
         "trades"
@@ -3114,8 +3115,8 @@
     {
       "id": "top3_share",
       "label": "Share sold by top 3 sellers",
-      "value": 0.6405019225083327,
-      "display": "64%",
+      "value": 0.8563582042102355,
+      "display": "86%",
       "kind": "derived",
       "sources": [
         "trades"
@@ -3255,7 +3256,7 @@
         "collapse_seller"
       ],
       "facts": [
-        "Sold $5,209 in 15 trades around the collapse"
+        "Sold $5,498 in 4 trades around the collapse"
       ],
       "label": null
     },
@@ -3281,10 +3282,6 @@
     }
   ],
   "gaps": [
-    {
-      "source": "trades",
-      "message": "Trades around the collapse: only part of the data was retrieved. Stopped after 8 pages of trades over $50."
-    },
     {
       "source": "liquidity",
       "message": "Liquidity events: CoinGecko returned no records."

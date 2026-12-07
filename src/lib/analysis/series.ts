@@ -124,6 +124,17 @@ export function evidenceWindow(deathT: Unix, resolution: Resolution, marginHours
   return { from: deathT - margin, to: deathT + candle + margin };
 }
 
+/**
+ * The fall itself: from just before the sharpest drop began to just after the time of death.
+ * Selling is measured here, not in a wide window, so the trades that caused the drop aren't
+ * buried under the panic selling and bots that follow it.
+ */
+export function fallWindow(windowStart: Unix, deathT: Unix, resolution: Resolution, marginHours: number): { from: Unix; to: Unix } {
+  const margin = marginHours * 3600;
+  const candle = resolution === "day" ? 86_400 : resolution === "hour" ? 3600 : 300;
+  return { from: Math.min(windowStart, deathT) - margin, to: deathT + candle + margin };
+}
+
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);

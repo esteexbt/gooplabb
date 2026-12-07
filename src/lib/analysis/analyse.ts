@@ -1,6 +1,6 @@
 import { date, dateTime, duration, pct, price, usd } from "@/lib/format";
 import { METHOD_VERSION, THRESHOLDS as T } from "./config";
-import { clean, dailyVolumes, evidenceWindow, firstBelow, locateCollapse, refineDeath, removeSpikes } from "./series";
+import { clean, dailyVolumes, evidenceWindow, fallWindow, firstBelow, locateCollapse, refineDeath, removeSpikes } from "./series";
 import type {
   StoryStep,
   Tone,
@@ -138,8 +138,11 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
   const winFrom = win?.from ?? null;
   const winTo = win?.to ?? null;
 
+  // Who sold is measured over the fall itself (see fallWindow), not the wider window.
+  const fall = deathT && col.windowStart && intraday ? fallWindow(col.windowStart, deathT, deathPrecision, T.fallMarginHours) : win;
+  const fallHours = fall ? Math.max(1, Math.round((fall.to - fall.from) / 3600)) : T.evidenceWindowHours * 2;
   const trades = d.collapseTrades?.trades ?? null;
-  const sells = trades ? trades.filter((t) => t.side === "sell" && inWindow(t.t, winFrom, winTo)) : null;
+  const sells = trades ? trades.filter((t) => t.side === "sell" && inWindow(t.t, fall?.from ?? winFrom, fall?.to ?? winTo)) : null;
   const sellers = sells ? groupByWallet(sells) : null;
   const totalSellUsd = sells ? sells.reduce((s, t) => s + t.usd, 0) : null;
   const top3Usd = sellers ? sellers.slice(0, 3).reduce((s, w) => s + w.usd, 0) : null;
@@ -229,7 +232,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       supports.add("top3_share");
       const overlap = sellers!.slice(0, 3).some((w) => w.wallet === dev || d.topHolders?.some((x) => x.address === w.wallet));
       confidence = top3Share! >= T.insider.strongTop3Share && d.collapseTrades?.complete && intraday ? "high" : "medium";
-      explanation = `Three wallets sold ${pct(top3Share)} of everything sold in the ${h * 2} hours around the collapse (${usd(top3Usd)} of ${usd(totalSellUsd)}), and price fell ${pct(col.drop)}.${overlap ? " At least one of them is the developer address or a top holder." : ""}`;
+      explanation = `Three wallets sold ${pct(top3Share)} of everything sold in the ${fallHours} hour${fallHours === 1 ? "" : "s"} of the fall (${usd(top3Usd)} of ${usd(totalSellUsd)}), and price fell ${pct(col.drop)}.${overlap ? " At least one of them is the developer address or a top holder." : ""}`;
       if (launchMatch) {
         supports.add("launch_buyer_share");
         explanation += ` ${launchSellers} ${early} sold ${pct(launchShare)} of it.`;
@@ -239,7 +242,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       // so this never goes above medium.
       supports.add("launch_buyer_share");
       confidence = launchShare! >= T.insider.strongLaunchBuyerShare && d.collapseTrades?.complete && d.launchTrades?.complete ? "medium" : "low";
-      explanation = `${launchSellers} ${early} sold ${pct(launchShare)} of everything sold in the ${h * 2} hours around the collapse (${usd(launchSellUsd)} of ${usd(totalSellUsd)}), and price fell ${pct(col.drop)}. No three wallets stand out on their own; the selling came from early buyers as a group.`;
+      explanation = `${launchSellers} ${early} sold ${pct(launchShare)} of everything sold in the ${fallHours} hour${fallHours === 1 ? "" : "s"} of the fall (${usd(launchSellUsd)} of ${usd(totalSellUsd)}), and price fell ${pct(col.drop)}. No three wallets stand out on their own; the selling came from early buyers as a group.`;
     }
     if (!liqSeen) confidence = capAt(confidence, "medium");
     if (removalShare) explanation += ` Liquidity removed in the same window: ${pct(removalShare)} of all liquidity added.`;

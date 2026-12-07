@@ -75,6 +75,8 @@ export interface PoolSummary {
   dex: string | null;
   createdAt: Unix | null;
   reserveUsd: number | null;
+  /** Address of the token on the other side of this pool, when known. */
+  pairedWith?: string | null;
 }
 
 /**

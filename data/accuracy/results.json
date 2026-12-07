@@ -1,11 +1,11 @@
 {
-  "ranAt": "2026-12-07T01:41:50.582Z",
+  "ranAt": "2026-12-07T05:11:49.577Z",
   "summary": {
-    "cases": 7,
-    "finished": 7,
+    "cases": 10,
+    "finished": 10,
     "correct": 4,
     "wrong": 0,
-    "noCall": 3,
+    "noCall": 6,
     "accuracyWhenCalled": 1
   },
   "rows": [
@@ -19,8 +19,8 @@
       "result": "no call",
       "why": "Chainalysis (via Reuters): eight wallets tied to the creator removed about $99M of liquidity from its Meteora pools within hours of launch, Feb 2025.",
       "source": "https://www.benzinga.com/25/02/43839293/entitied-tied-to-libra-token-creator-reportedly-removed-99-million-in-liquiditytraders-lost-over-250-million-in-scam",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:39:01.192Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:07:11.684Z"
     },
     {
       "name": "Hawk Tuah",
@@ -32,8 +32,8 @@
       "result": "no call",
       "why": "Fell 91% in under three hours after launch on 4 Dec 2024. Bubblemaps: insider wallets and snipers held 80–90% of supply at launch and sold into the rally.",
       "source": "https://cointelegraph.com/news/hawk-tuah-memecoin-dumps-90-percent-outrage-token-launch-insider",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:39:38.409Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:07:40.895Z"
     },
     {
       "name": "Wolf of Wall Street",
@@ -45,21 +45,21 @@
       "result": "no call",
       "why": "Launched 8 Mar 2025 and promoted by the wallstreetbets X account (address from that post). Bubblemaps: the creator sniped it with many wallets, 82% of supply was bundled, and it fell 99% within two days.",
       "source": "https://www.theblock.co/post/346504/libra-token-facilitator-hayden-davis-connected-to-40-million-crash-of-wolf-memecoin-bubblemaps",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:39:57.201Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:08:14.123Z"
     },
     {
       "name": "Doraemon",
       "address": "F6s6hxSW6yWF4h5YBbW28JHLFEGXKYbEmungaTPtpump",
       "expected": "insider_dump",
-      "got": "insider_dump",
-      "headline": "Insider dump",
-      "confidence": "medium",
-      "result": "correct",
+      "got": "inconclusive",
+      "headline": "Sharp collapse, no single culprit",
+      "confidence": null,
+      "result": "no call",
       "why": "Lookonchain, 26 Jun 2024: one wallet, likely the developer's, sold all 2.5M DORAE for 10,538 SOL ($1.45M) and the price fell over 99% within minutes.",
       "source": "https://cryptopotato.com/was-doraemon-dorae-the-latest-solana-based-meme-coin-to-be-rug-pulled/",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:40:36.897Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:08:42.682Z"
     },
     {
       "name": "Holly The Squirrel",
@@ -71,8 +71,8 @@
       "result": "correct",
       "why": "PeckShield, 30 Dec 2025: fell 99% shortly after launch on Pump.fun. About 78% of early trading came from bundled wallets that concentrated supply before a rapid sell-off.",
       "source": "https://beincrypto.com/solana-hnut-meme-coin-collapse",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:41:10.664Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:09:44.207Z"
     },
     {
       "name": "Official Trump",
@@ -84,8 +84,34 @@
       "result": "correct",
       "why": "Peaked at $73.43 in Jan 2025, then declined steadily over almost two years to about 99% below the peak, with no single crash. Its launch weekend was very volatile, which may count as a sharp drop.",
       "source": "https://stocktwits.com/news-articles/markets/cryptocurrency/trump-memecoin-hits-2026-low-as-price-slumps-ahead-of-president-s-vip-dinner/cNbm1CzR91N",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:41:36.108Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:10:14.195Z"
+    },
+    {
+      "name": "TrumpCoin (DJT)",
+      "address": "HRw8mqK8N3ASKFKJGMJpy4FodwR3GKvCFKPDQNqUNuEP",
+      "expected": "insider_dump",
+      "got": "inconclusive",
+      "headline": "Sharp collapse on thin trading",
+      "confidence": null,
+      "result": "no call",
+      "why": "6 Aug 2024: one wallet that got its tokens straight from the mint address, and was the largest holder, sold its whole stack in a single transaction. Market cap fell from $55M to about $3M in seconds (CoinDesk, Bubblemaps).",
+      "source": "https://coindesk.com/markets/2024/08/06/trump-themed-djt-token-issued-by-martin-shkreli-suddenly-dives-90",
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:10:25.423Z"
+    },
+    {
+      "name": "Ralph Wiggum",
+      "address": "CxWPdDBqxVo3fnTMRTvNuSrd4gkp78udSrFvkVDBAGS",
+      "expected": "insider_dump",
+      "got": "inconclusive",
+      "headline": "Sharp collapse, no single culprit",
+      "confidence": null,
+      "result": "no call",
+      "why": "22 Jan 2026: the token's fee earner sold 7.68M RALPH (about $245K–$300K) within an hour, and the price fell about 80% in four hours, later 97% (Lookonchain, Bubblemaps).",
+      "source": "https://ambcrypto.com/ralph-memecoin-collapses-by-97-after-developer-sale-sparks-backlash-details/",
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:10:42.234Z"
     },
     {
       "name": "USDC (control)",
@@ -97,8 +123,21 @@
       "result": "correct",
       "why": "Control case: a dollar stablecoin with deep, steady trading. Gooplabb should never call it dead.",
       "source": "https://www.coingecko.com/en/coins/usdc",
-      "method": "method v0.6",
-      "collectedAt": "2026-12-07T01:41:43.438Z"
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:11:30.311Z"
+    },
+    {
+      "name": "cbBTC (control)",
+      "address": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "expected": "still_alive",
+      "got": "still_alive",
+      "headline": "Still alive",
+      "confidence": null,
+      "result": "correct",
+      "why": "Control case: Coinbase's wrapped bitcoin, backed 1:1 and heavily traded. It moves with bitcoin, so it's down from its high but nowhere near dead.",
+      "source": "https://www.coindesk.com/price/cbbtc",
+      "method": "method v0.8",
+      "collectedAt": "2026-12-07T05:11:37.710Z"
     }
   ]
 }

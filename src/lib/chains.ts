@@ -13,6 +13,8 @@ export interface ChainConfig {
   enabled: boolean;
   /** Returns true when the string looks like a valid token address on this chain. */
   isAddress: (value: string) => boolean;
+  /** Tokens whose USD price is reliable (the native coin and dollar stablecoins). Prices are read from pools paired with these first. */
+  priceAnchors: string[];
   explorer: {
     address: (address: string) => string;
     tx: (hash: string) => string;
@@ -34,6 +36,11 @@ export const CHAINS: Record<ChainId, ChainConfig> = {
     networkId: "solana",
     enabled: true,
     isAddress: isSolanaAddress,
+    priceAnchors: [
+      "So11111111111111111111111111111111111111112", // wrapped SOL
+      "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", // USDC
+      "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", // USDT
+    ],
     explorer: {
       address: (a) => `https://solscan.io/account/${a}`,
       tx: (h) => `https://solscan.io/tx/${h}`,

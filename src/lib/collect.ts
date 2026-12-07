@@ -6,7 +6,7 @@ import type { OhlcvResponse, PoolResource, TradesResponse } from "@/lib/coingeck
 import { THRESHOLDS as T } from "@/lib/analysis/config";
 import { cleanText, hasHiddenChars } from "@/lib/format";
 import { idAddress, num } from "@/lib/parse";
-import { clean, evidenceWindow, locateCollapse, removeSpikes } from "@/lib/analysis/series";
+import { clean, evidenceWindow, fallWindow, locateCollapse, removeSpikes } from "@/lib/analysis/series";
 import type { Candle, Coverage, CoverageStatus, Dossier, LiquidityEvent, PoolSummary, Trade } from "@/lib/analysis/types";
 
 const HOUR = 3600;
@@ -51,6 +51,14 @@ function tradeSide(a: { kind?: string; from_token_address?: string; to_token_add
   if (a.from_token_address === token) return "sell";
   if (a.to_token_address === token) return "buy";
   return a.kind === "sell" ? "sell" : "buy";
+}
+
+/** The token on the other side of a pool from ours, from the pool's relationships. */
+function otherSide(p: PoolResource, token: string): string | null {
+  const base = p.relationships?.base_token?.data?.id;
+  const quote = p.relationships?.quote_token?.data?.id;
+  const other = base && idAddress(base) === token ? quote : quote && idAddress(quote) === token ? base : null;
+  return other ? idAddress(other) : null;
 }
 
 /** Trades from one page of results, with the side taken relative to this token. */
@@ -102,7 +110,12 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   }
   coverage.token = cov(tokenRes);
   const ta = tokenRes.data.data.attributes;
-  const included: PoolResource[] = (tokenRes.data.included ?? []).filter((p) => p.type === "pool");
+  // The token lookup only includes its top few pools. The full list also has old pools, which is
+  // often where a dead token actually died.
+  const poolsRes = await cg.getTokenPools(net, address);
+  const included: PoolResource[] = [...(tokenRes.data.included ?? []).filter((p) => p.type === "pool"), ...(poolsRes.ok ? poolsRes.data.data ?? [] : [])].filter(
+    (p, i, all) => all.findIndex((q) => (q.attributes.address ?? q.id) === (p.attributes.address ?? p.id)) === i,
+  );
   coverage.pools = { status: included.length ? "ok" : "empty", endpoint: tokenRes.endpoint, fetchedAt: tokenRes.fetchedAt, count: included.length };
 
   const pools: PoolSummary[] = included.map((p) => ({
@@ -111,6 +124,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     dex: p.relationships?.dex?.data?.id ?? null,
     createdAt: toUnix(p.attributes.pool_created_at),
     reserveUsd: num(p.attributes.reserve_in_usd),
+    pairedWith: otherSide(p, address),
   }));
   // Follow a launchpad migration (e.g. pump.fun bonding curve to PumpSwap) if the destination pool isn't listed.
   const migrated = ta.launchpad_details?.migrated_destination_pool_address ?? included.find((p) => p.attributes.launchpad_details?.migrated_destination_pool_address)?.attributes.launchpad_details?.migrated_destination_pool_address;
@@ -162,7 +176,12 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   coverage.holdersChart = cov(chartRes, chartRows?.length);
 
   // 3. Daily candles for up to 3 pools (two six-month pages each), merged into one life series
-  const candidates = [...pools].sort((a, b) => (b.reserveUsd ?? -1) - (a.reserveUsd ?? -1)).slice(0, 3);
+  // Price comes from pools paired with SOL or a dollar stablecoin when there are any. A pool
+  // paired with another small token gives a USD price that is only as good as that token's,
+  // and can show a fake peak long after the real one.
+  const byReserve = [...pools].sort((a, b) => (b.reserveUsd ?? -1) - (a.reserveUsd ?? -1));
+  const priced = byReserve.filter((p) => p.pairedWith && chain.priceAnchors.includes(p.pairedWith));
+  const candidates = (priced.length ? priced : byReserve).slice(0, 3);
   if (migrated && !candidates.some((p) => p.address === migrated)) candidates[candidates.length > 2 ? 2 : candidates.length] = pools.find((p) => p.address === migrated)!;
 
   // Each call covers at most six months, so page back until the pool's launch. Without this,
@@ -256,7 +275,8 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     return empty;
   }
 
-  const window = evidenceWindow(found.deathT, useHourly ? "hour" : useFine ? "minute" : "day", T.evidenceWindowHours);
+  const resolution = useHourly ? "hour" : useFine ? "minute" : "day";
+  const window = intraday ? fallWindow(found.windowStart, found.deathT, resolution, T.fallMarginHours) : evidenceWindow(found.deathT, resolution, T.evidenceWindowHours);
   const from = window.from;
   // CoinGecko rejects a "to" that is even slightly in the future (clock skew), so stay 5 minutes behind now.
   const to = Math.min(window.to, nowSec - 300);
@@ -279,27 +299,37 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     coverage.ohlcvFine = cov(fineRes, empty.candles.fine.length);
   }
 
-  // 6. Trades in the evidence window from every pool that traded then (paginated, bounded overall)
-  const trades: Trade[] = [];
-  let complete = true;
-  let pagesLeft = T.maxTradePages;
+  // 6. Trades in the evidence window from every pool that traded then (paginated, bounded overall).
+  //    A busy crash can have more small trades than the page limit allows, and a partial list
+  //    misses whole stretches of the window. Then fetch again counting only larger trades, which
+  //    is where concentrated selling shows up anyway.
+  let trades: Trade[] = [];
+  let complete = false;
+  let minUsd: number = T.minTradeUsd;
   let firstTradeRes: CgResult<unknown> | null = null;
-  for (const pool of tradePools) {
-    let cursor: string | undefined;
-    let poolDone = false;
-    while (pagesLeft > 0) {
-      pagesLeft--;
-      const r = await cg.getPoolTradesRange(net, pool.address, from, to, { minUsd: T.minTradeUsd, cursor, token: address });
-      if (!firstTradeRes || (!firstTradeRes.ok && r.ok)) firstTradeRes = r;
-      if (!r.ok) break;
-      trades.push(...tradesOf(r.data, address));
-      cursor = r.data.meta?.next_cursor ?? undefined;
-      if (!cursor) {
-        poolDone = true;
-        break;
+  for (const threshold of [T.minTradeUsd, T.busyWindowMinTradeUsd]) {
+    minUsd = threshold;
+    trades = [];
+    complete = true;
+    let pagesLeft = T.maxTradePages;
+    for (const pool of tradePools) {
+      let cursor: string | undefined;
+      let poolDone = false;
+      while (pagesLeft > 0) {
+        pagesLeft--;
+        const r = await cg.getPoolTradesRange(net, pool.address, from, to, { minUsd: threshold, cursor, token: address });
+        if (!firstTradeRes || (!firstTradeRes.ok && r.ok)) firstTradeRes = r;
+        if (!r.ok) break;
+        trades.push(...tradesOf(r.data, address));
+        cursor = r.data.meta?.next_cursor ?? undefined;
+        if (!cursor) {
+          poolDone = true;
+          break;
+        }
       }
+      if (!poolDone) complete = false;
     }
-    if (!poolDone) complete = false;
+    if (complete || !firstTradeRes?.ok) break;
   }
   if (firstTradeRes) {
     coverage.trades = firstTradeRes.ok
@@ -308,7 +338,10 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
           endpoint: firstTradeRes.endpoint,
           fetchedAt: firstTradeRes.fetchedAt,
           count: trades.length,
-          note: complete ? (tradePools.length > 1 ? `From ${tradePools.length} pools.` : undefined) : `Stopped after ${T.maxTradePages} pages of trades over $${T.minTradeUsd}.`,
+          note: [
+            minUsd > T.minTradeUsd ? `Trades over $${minUsd.toLocaleString("en-US")} only; the window was too busy to fetch every trade.` : null,
+            complete ? (tradePools.length > 1 ? `From ${tradePools.length} pools.` : null) : `Stopped after ${T.maxTradePages} pages of trades over $${minUsd.toLocaleString("en-US")}.`,
+          ].filter(Boolean).join(" ") || undefined,
         }
       : cov(firstTradeRes);
   }

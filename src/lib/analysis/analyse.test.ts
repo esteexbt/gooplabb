@@ -108,7 +108,9 @@ describe("real-data cases", () => {
   it("does not blame 'spread selling' when almost nothing was sold", () => {
     const d = syntheticDossier("rug_pull");
     d.liquidity = null;
-    d.collapseTrades = { ...d.collapseTrades!, trades: [{ t: d.collapseTrades!.from + 3600, txHash: "x", wallet: "W1", side: "sell", usd: 705 }] };
+    // One small sale right at the time of death, inside the fall.
+    const deathT = analyse(d).verdict.timeOfDeath!;
+    d.collapseTrades = { ...d.collapseTrades!, trades: [{ t: deathT, txHash: "x", wallet: "W1", side: "sell", usd: 705 }] };
     const r = analyse(d);
     expect(r.verdict.headline).toBe("Sharp collapse on thin trading");
     expect(r.verdict.explanation).not.toMatch(/spread across 1 wallets/);

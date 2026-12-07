@@ -29,6 +29,14 @@ export function getToken(network: string, token: string): Promise<CgResult<Token
   });
 }
 
+/** Every pool the token trades in (first page, up to 20), including old ones the token lookup leaves out. */
+export function getTokenPools(network: string, token: string): Promise<CgResult<PoolsResponse>> {
+  return cgGet(`${n(network)}/tokens/${e(token)}/pools`, { page: 1 }, {
+    endpoint: `/onchain/networks/${network}/tokens/{token}/pools`,
+    ttl: 300,
+  });
+}
+
 export function getTokenInfo(network: string, token: string): Promise<CgResult<TokenInfoResponse>> {
   return cgGet(`${n(network)}/tokens/${e(token)}/info`, {}, {
     endpoint: `/onchain/networks/${network}/tokens/{token}/info`,

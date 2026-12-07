@@ -3,7 +3,7 @@
  * These are starting values for method v0.1, to be tuned against real
  * tokens in the gallery. Change METHOD_VERSION whenever a rule changes.
  */
-export const METHOD_VERSION = "method v0.6";
+export const METHOD_VERSION = "method v0.8";
 
 export const THRESHOLDS = {
   /** The Obituary: tokens that collapsed in the last 24 hours after real trading. */
@@ -33,8 +33,10 @@ export const THRESHOLDS = {
   sharpDrop: 0.5,
   /** Length of the collapse window used to measure sharp drops, in hours. */
   collapseWindowHours: 6,
-  /** Hours either side of the time of death searched for trades and liquidity removals. */
+  /** Hours either side of the time of death searched for liquidity removals (and trades, when only daily prices exist). */
   evidenceWindowHours: 6,
+  /** Hours added before and after the fall when measuring who sold during it. */
+  fallMarginHours: 1,
 
   rug: {
     /** Share of all liquidity ever added that was removed near the collapse. */
@@ -87,6 +89,8 @@ export const THRESHOLDS = {
 
   /** Minimum trade size fetched in the collapse window (USD), to keep calls bounded. */
   minTradeUsd: 50,
+  /** When the window has more trades than the page limit, fetch again with only trades above this. */
+  busyWindowMinTradeUsd: 1_000,
   /** Pages of collapse-window trades to fetch at most (300 per page). */
   maxTradePages: 8,
   /** Pages of liquidity events to fetch at most (50 per page). */
