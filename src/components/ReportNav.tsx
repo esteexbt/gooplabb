@@ -63,6 +63,15 @@ export function ReportNav({ sections, mini, watchId }: { sections: NavSection[];
     };
   }, [sections]);
 
+  // Keep the lit tab in view when the tab row is wider than the screen.
+  useEffect(() => {
+    const row = bar.current?.querySelector<HTMLElement>(".bar-links");
+    const tab = row?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    row.scrollTo({ left, behavior: "smooth" });
+  }, [active]);
+
   // The bar's height, so jumps to a section (and the browser's own #links) land below it.
   useEffect(() => {
     const el = bar.current;

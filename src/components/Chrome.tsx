@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FootScene } from "./FootScene";
 import { AddressForm } from "./AddressForm";
 import { GoopMark } from "./GoopMark";
+import { HeadSearchToggle } from "./HeadSearchToggle";
 import { StickyHead } from "./StickyHead";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -15,11 +16,11 @@ function Wordmark() {
 }
 
 /**
- * Site header. `search="always"` shows the small address box all the time (report pages);
+ * Site header. `search="always"` (the default) shows the small address box all the time;
  * "scroll" shows it once you've scrolled down and brought the header back; "dock" (homepage)
  * lets the hero search travel up into it.
  */
-export function Header({ current, search = "scroll" }: { current?: "method" | "obituary"; search?: "always" | "scroll" | "dock" }) {
+export function Header({ current, search = "always" }: { current?: "method" | "obituary"; search?: "always" | "scroll" | "dock" }) {
   return (
     <StickyHead dock={search === "dock"}>
       <Wordmark />
@@ -29,6 +30,7 @@ export function Header({ current, search = "scroll" }: { current?: "method" | "o
       <nav className="site-nav" aria-label="Main">
         <Link href="/obituary" aria-current={current === "obituary" ? "page" : undefined}>Obituary</Link>
         <Link href="/method" aria-current={current === "method" ? "page" : undefined}>Method</Link>
+        <HeadSearchToggle dock={search === "dock"} />
         <ThemeToggle />
       </nav>
     </StickyHead>
@@ -79,8 +81,7 @@ export function Footer() {
             <Link href="/obituary">Obituary</Link>
             <Link href="/method">Method</Link>
             <Link href="/agents">For agents</Link>
-            <Link href="/#saved">Saved reports</Link>
-            <Link href="/demo/rug_pull">Example report</Link>
+            <Link href="/snapshot/J149HSkELP6ZYQ3vX9JVWpnXms15htJViEeNBjuCpump">Example report</Link>
             <Link href="/brand">Brand kit</Link>
           </div>
           <div>
@@ -90,11 +91,12 @@ export function Footer() {
           </div>
         </nav>
       </div>
+      <FootScene />
       <p className="foot-legal">
-        <span>Reports describe on-chain activity, not intent. Not financial advice.</span>
+        <span>Reports describe on-chain activity, not intent.</span>
+        <span>Not financial advice.</span>
         <span>© 2026 Gooplabb</span>
       </p>
-      <FootScene />
     </footer>
   );
 }

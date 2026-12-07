@@ -12,6 +12,8 @@ export function StickyHead({ children, dock = false }: { children: ReactNode; do
   const ref = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // Off the homepage the header gets its backdrop as soon as the page moves, so content never shows through it.
+  const [elevated, setElevated] = useState(false);
   // On the homepage the hero search travels into the header (see HeroDock).
   const dockState = useSyncExternalStore(subscribeDock, getDock, () => SERVER_DOCK);
   const docking = dock && dockState.active;
@@ -34,8 +36,10 @@ export function StickyHead({ children, dock = false }: { children: ReactNode; do
       // carries the search box. While the hero bar is travelling up, it stays put to receive it.
       const phone = window.matchMedia("(max-width: 760px)").matches;
       const report = !!document.querySelector(".report-bar");
-      const mayHide = (phone || report) && (docked ? d.phase === "docked" : true);
+      // Elsewhere the header stays put: it is one short line, and people expect it there.
+      const mayHide = (report || (phone && dock)) && (docked ? d.phase === "docked" : true);
       setScrolled(isScrolled);
+      setElevated(!dock && y > 4);
       if (jump && performance.now() > jump.until) jump = null;
       if (jump) {
         setHidden(isScrolled && mayHide && jump.hidden);
@@ -84,6 +88,7 @@ export function StickyHead({ children, dock = false }: { children: ReactNode; do
       ref={ref}
       className="site-head"
       data-scrolled={scrolled ? "true" : undefined}
+      data-elevated={elevated ? "true" : undefined}
       data-hidden={hidden ? "true" : undefined}
       data-search={(docking ? dockState.phase === "docked" : scrolled) ? "show" : undefined}
       data-docking={docking ? "true" : undefined}

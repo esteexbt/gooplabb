@@ -11,7 +11,6 @@ import { Footer, Header } from "@/components/Chrome";
 import { MiniTimeline } from "@/components/Timeline";
 import { analyse } from "@/lib/analysis/analyse";
 import { syntheticDossier } from "@/lib/demo/synthetic";
-import { date } from "@/lib/format";
 import { listSnapshots } from "@/lib/snapshots";
 
 
@@ -111,30 +110,32 @@ export default async function Home() {
         <section className="section home-section" aria-labelledby="agents-h">
           <h2 id="agents-h">For trading agents too</h2>
           <p className="section-lede">The same answer as JSON, one request per token, so an agent can check a token before it trades.</p>
-          <Link href="/agents" className="home-agent">
-            <code>GET /api/v1/token/&#123;address&#125;</code>
-            <span>Read the docs</span>
+          <Link href="/agents" className="home-agent" aria-label="Read the agent API docs">
+            <div className="ha-req">
+              <code>
+                <b>GET</b> /api/v1/token/<i>{"{address}"}</i>
+              </code>
+              <p>No key. One address in, one answer out.</p>
+              <span className="ha-cta">Read the docs</span>
+            </div>
+            <pre className="ha-res" aria-hidden="true">
+              <code>
+                {"{\n  "}
+                <span className="j-k">&quot;state&quot;</span>: <span className="j-s">&quot;dying&quot;</span>
+                {",\n  "}
+                <span className="j-k">&quot;health&quot;</span>
+                {": {\n    "}
+                <span className="j-k">&quot;watch&quot;</span>: <span className="j-n">2</span>
+                {",\n    "}
+                <span className="j-k">&quot;checks&quot;</span>
+                {": [\n      { "}
+                <span className="j-k">&quot;id&quot;</span>: <span className="j-s">&quot;holders&quot;</span>, <span className="j-k">&quot;flag&quot;</span>: <span className="j-s" data-flag="watch">&quot;watch&quot;</span>
+                {" },\n      { "}
+                <span className="j-k">&quot;id&quot;</span>: <span className="j-s">&quot;authority&quot;</span>, <span className="j-k">&quot;flag&quot;</span>: <span className="j-s" data-flag="clear">&quot;clear&quot;</span>
+                {" },\n      …\n    ]\n  }\n}"}
+              </code>
+            </pre>
           </Link>
-        </section>
-
-        <section className="section home-section" id="saved" aria-labelledby="saved-h">
-          <h2 id="saved-h">Saved reports</h2>
-          <p className="section-lede">Reports on real tokens, kept as they were on the day we ran them. They open instantly and never change.</p>
-          {snapshots.length ? (
-            <ul className="casefiles">
-              {snapshots.map((r) => (
-                <li key={r.token.address}>
-                  <Link href={`/snapshot/${r.token.address}`}>
-                    <span className="name">{r.token.name} <span className="muted">{r.token.symbol}</span></span>
-                    <span className="cause">{r.verdict.headline}</span>
-                    <span className="when">Collected {date(Math.floor(Date.parse(r.collectedAt) / 1000))}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="empty">No saved reports yet.</p>
-          )}
         </section>
       </main>
       <Footer />

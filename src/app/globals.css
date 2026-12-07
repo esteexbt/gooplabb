@@ -131,7 +131,7 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 400; 
 .site-head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 22px 0; transition: transform 0.28s ease, padding 0.2s ease; }
 .site-head[data-scrolled="true"] { padding: 12px 0; }
 /* Background drawn edge to edge behind the header, without clipping anything that hangs below it */
-.site-head[data-scrolled="true"]::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--bg); border-bottom: 1px solid var(--line); }
+.site-head[data-scrolled="true"]::before, .site-head[data-elevated="true"]::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--line); }
 .site-head[data-hidden="true"] { transform: translateY(-100%); }
 .site-head:not([data-scrolled="true"]) .head-search[data-mode="scroll"] { display: none; }
 @media (prefers-reduced-motion: reduce) { .site-head { transition: none; } }
@@ -892,8 +892,8 @@ td[data-tone] { color: var(--tone); }
 /* Home: health check preview and agents teaser */
 .home-agent { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 720px; margin: 0 auto; padding: 22px 26px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); text-decoration: none; transition: background 0.15s; }
 .home-agent:hover { background: var(--surface-2); }
-.home-agent code { font-family: var(--mono); font-size: var(--s-15); overflow-wrap: anywhere; }
-.home-agent span { color: var(--muted); white-space: nowrap; }
+.home-agent > code { font-family: var(--mono); font-size: var(--s-15); overflow-wrap: anywhere; }
+.home-agent > span { color: var(--muted); white-space: nowrap; }
 @media (max-width: 760px) { .home-agent { border-radius: var(--r-md); flex-direction: column; align-items: flex-start; } }
 
 /* For agents page */
@@ -1037,4 +1037,66 @@ td[data-tone] { color: var(--tone); }
   .hero p.lede, .method-hero .lede, .ag-hero .lede, .bk-lede { font-size: 1rem; line-height: 1.55; }
   .section > .section-lede, .home-section > .section-lede { font-size: var(--s-15); line-height: 1.55; }
   .bk-big { font-size: var(--s-17); }
+}
+
+/* Header search on phones: an icon away from the homepage, opening into its own row. */
+.head-search-toggle { display: none; }
+@media (max-width: 760px) {
+  .head-search-toggle { display: grid; }
+  .site-head .head-search { display: none; }
+  .site-head[data-search-open="true"] .head-search:not([data-mode="dock"]),
+  .site-head[data-search="show"][data-search-open="true"] .head-search[data-mode="dock"] { display: block; }
+  .site-head:not([data-search="show"]) .head-search-toggle[data-dock] { display: none; }
+}
+
+/* Report section bar: same frosted backdrop as the header. On phones, one tidy line for the
+   token, then a tab row that fades at the edge so it reads as scrollable. */
+.report-bar { background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+@media (max-width: 720px) {
+  .report-bar[data-stuck="true"] .bar-mini { flex-wrap: nowrap; justify-content: space-between; align-items: center; width: 100%; gap: 12px; padding: 2px 0 4px; }
+  .bar-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--s-15); font-weight: 500; }
+  .bar-headline { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: var(--s-13); padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--tone, var(--text)) 12%, transparent); }
+  .bar-headline::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .report-bar[data-stuck] .bar-links { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); width: auto; padding: 0 var(--gutter); scroll-padding: 0 var(--gutter);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  .bar-links a { padding: 6px 12px; }
+}
+
+/* Footer: the scene's dark top runs under the links, so the text sits close to the big mark. */
+.foot-scene { margin-top: max(-15vw, -390px); }
+/* Footer: the legal line is the very last thing, laid over the bottom of the scene. */
+.site-foot { position: relative; }
+.foot-legal { position: absolute; left: 0; right: 0; bottom: clamp(14px, 2vw, 28px); margin: 0; z-index: 2; color: rgba(255, 255, 255, 0.62); display: grid; grid-template-columns: auto 1fr auto; column-gap: 0.3em; }
+@media (max-width: 760px) {
+  /* Phones: name and socials on one line, the tagline, then every link in one even two-column grid. */
+  .foot-top { display: block; }
+  .foot-about { display: grid; grid-template-columns: 1fr auto; align-items: center; max-width: none; }
+  .site-foot .wordmark span { display: inline; }
+  .foot-about p { grid-column: 1 / -1; margin-top: 14px; max-width: 36ch; font-size: var(--s-15); }
+  .foot-social { grid-row: 1; grid-column: 2; margin: 0; gap: 16px; }
+  .foot-cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--s-15); }
+  .foot-cols div { display: contents; }
+  .foot-cols h3 { display: none; }
+  .foot-legal { display: flex; flex-wrap: wrap; justify-content: flex-start; text-align: left; gap: 2px 0.35em; bottom: 12px; padding: 0; font-size: 0.6875rem; }
+  .foot-legal > span:first-child { flex-basis: 100%; }
+}
+
+/* Homepage: the agent teaser is a small request/response pair, not a bare link. */
+.home-agent { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; justify-content: initial; gap: 0; max-width: 980px; padding: 0; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.home-agent:hover { background: var(--surface); border-color: var(--text); }
+.ha-req { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border-right: 1px solid var(--line); }
+.ha-req code { font-family: var(--mono); font-size: var(--s-15); line-height: 1.5; overflow-wrap: anywhere; }
+.ha-req code b { font-weight: 500; color: var(--bg); background: var(--text); padding: 2px 8px; border-radius: 6px; margin-right: 8px; font-size: var(--s-13); }
+.ha-req code i { font-style: normal; color: var(--muted); }
+.ha-req p { margin: 0; color: var(--muted); font-size: var(--s-15); white-space: normal; }
+.home-agent .ha-cta { margin-top: auto; display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: var(--s-15); font-weight: 500; white-space: nowrap; }
+.ha-res { margin: 0; padding: 32px; background: var(--bg); font-family: var(--mono); font-size: var(--s-13); line-height: 1.75; color: var(--muted); overflow-x: auto; }
+.ha-res code { font-family: inherit; }
+.home-agent span.j-k, .home-agent span.j-s, .home-agent span.j-n { white-space: pre; }
+.home-agent span.j-k { color: var(--faint); }
+@media (max-width: 760px) {
+  .home-agent { grid-template-columns: 1fr; flex-direction: initial; }
+  .ha-req { padding: 24px 20px 22px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .home-agent .ha-cta { margin-top: 6px; }
+  .ha-res { padding: 20px; font-size: 0.75rem; }
 }
