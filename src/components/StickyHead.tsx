@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { getDock, SERVER_DOCK, subscribeDock } from "@/lib/dock";
 
 /**
- * The header follows you, but only when you want it: scrolling down tucks it away,
- * scrolling up brings it back with a search box. It never hides while you're typing in it.
+ * The header stays at the top once you scroll, with a search box. On phones it tucks away
+ * while you scroll down and comes back when you scroll up. It never hides while you're typing in it.
  * Its height is shared as --head-offset so the report's section bar can sit just below it.
  */
 export function StickyHead({ children, dock = false }: { children: ReactNode; dock?: boolean }) {
@@ -27,8 +27,11 @@ export function StickyHead({ children, dock = false }: { children: ReactNode; do
       const d = getDock();
       const docked = dock && d.active;
       const isScrolled = docked ? d.phase !== "idle" : y > 320;
-      // While the bar is travelling up, the header has to stay put to receive it.
-      const mayHide = docked ? d.phase === "docked" : true;
+      // It only tucks away on phones, where screen height is scarce. On larger screens it
+      // stays, because it carries the search box. And while the hero bar is travelling up,
+      // it has to stay put to receive it.
+      const phone = window.matchMedia("(max-width: 760px)").matches;
+      const mayHide = phone && (docked ? d.phase === "docked" : true);
       setScrolled(isScrolled);
       if (!isScrolled || typing || !mayHide) setHidden(false);
       else if (y > last + 6) setHidden(true);
@@ -55,7 +58,7 @@ export function StickyHead({ children, dock = false }: { children: ReactNode; do
     set();
     if (!head || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(set);
-    ro.observe(head);
+    ro.observe(head, { box: "border-box" }); // padding changes too, as the header tightens
     return () => ro.disconnect();
   }, [scrolled, hidden]);
 

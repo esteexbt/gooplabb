@@ -124,7 +124,7 @@ export function AddressForm({
           </button>
         ) : null}
         </span>
-        <button type="submit" disabled={pending}>{pending ? "Opening…" : (submitLabel ?? (compact ? "Look up" : "Run report"))}</button>
+        <button type="submit" disabled={pending}>{pending ? "Opening…" : (submitLabel ?? "Run report")}</button>
       </div>
       {error ? (
         <p id={`${id}-error`} className={error.empty ? "search-error hint" : "search-error"} role={error.empty ? "status" : "alert"}>
