@@ -29,3 +29,6 @@ One line each, newest last.
 - 2026-12-07: Code cleanup: shared parsers and address check, one sample list, old handoff doc and exploration scripts removed.
 - 2026-12-07: On reports the header also hides while scrolling down, since the section bar is already at the top. Section links land each heading just below the bar.
 - 2026-12-07: The dagger mark next to the time-of-death line is gone; the red line alone marks it.
+- 2026-12-07: Method v0.5: prices and trades are read for the token itself, not the pool's base token (USDC was being charted as SOL). The 90%-down point falls back to daily candles. Found by the accuracy test.
+- 2026-12-07: The accuracy test keeps each full report in data/accuracy/reports and reruns cases when the method version changes.
+- 2026-12-07: Method v0.6: daily history back to launch, launch-buyer share as a second insider-dump rule (capped at medium), 8 trade pages.

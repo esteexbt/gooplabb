@@ -1,0 +1,633 @@
+{
+  "method": "method v0.6",
+  "chain": "solana",
+  "generatedAt": "2026-12-07T01:41:49.066Z",
+  "collectedAt": "2026-12-07T01:41:43.438Z",
+  "synthetic": false,
+  "token": {
+    "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "hiddenChars": false,
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+    "priceUsd": 1.0008921411,
+    "reserveUsd": 301526359.76411164,
+    "volume24hUsd": 547540129.263192,
+    "lastTradeAt": 1796602659
+  },
+  "primaryPool": {
+    "address": "j7JnbW4cAeNbNA2tkqb3QGS6ZQrsDKmS7H3NCdsxzi8",
+    "name": "ACR / USDC",
+    "dex": "raydium-clmm",
+    "createdAt": 1796539204,
+    "reserveUsd": 2747399430.0109
+  },
+  "coverage": {
+    "token": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
+      "fetchedAt": "2026-12-07T01:41:43.976Z"
+    },
+    "pools": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
+      "fetchedAt": "2026-12-07T01:41:43.976Z",
+      "count": 3
+    },
+    "info": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/info",
+      "fetchedAt": "2026-12-07T01:41:44.348Z"
+    },
+    "topHolders": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
+      "fetchedAt": "2026-12-07T01:41:46.760Z",
+      "count": 40
+    },
+    "topTraders": {
+      "status": "empty",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
+      "fetchedAt": "2026-12-07T01:41:43.977Z",
+      "note": "CoinGecko only has top-trader data for tokens created after 1 Sept 2023."
+    },
+    "holdersChart": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
+      "fetchedAt": "2026-12-07T01:41:46.349Z",
+      "count": 114
+    },
+    "ohlcvDaily": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
+      "fetchedAt": "2026-12-07T01:41:47.367Z",
+      "count": 3
+    },
+    "ohlcvHourly": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
+      "fetchedAt": "2026-12-07T01:41:47.799Z",
+      "count": 45
+    },
+    "trades": {
+      "status": "missing",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "note": "No sharp collapse to investigate."
+    },
+    "liquidity": {
+      "status": "unsupported",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
+      "fetchedAt": "2026-12-07T01:41:48.007Z",
+      "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    }
+  },
+  "status": "alive",
+  "verdict": {
+    "cls": "still_alive",
+    "confidence": null,
+    "headline": "Still alive",
+    "explanation": "Trading at over 99% of its peak price, with recent volume at 17% of its busiest day. Gooplabb only names a cause of death once a token has fallen at least 70%.",
+    "timeOfDeath": null,
+    "deathPrecision": null
+  },
+  "story": [
+    {
+      "stage": "launch",
+      "label": "Launch",
+      "t": 1796446800,
+      "text": "USDC started trading on Raydium CLMM."
+    },
+    {
+      "stage": "peak",
+      "label": "Peak",
+      "t": 1796497200,
+      "text": "It climbed for 14 h and peaked at $1.005."
+    },
+    {
+      "stage": "today",
+      "label": "Today",
+      "t": null,
+      "text": "It now trades at over 99% of its peak price."
+    }
+  ],
+  "stats": {
+    "peakPrice": 1.00502903553826,
+    "peakAt": 1796497200,
+    "currentPrice": 1.0008921411,
+    "drawdown": 0.004116193952590108,
+    "launchedAt": 1796446800,
+    "lifespanDays": 1.8333333333333333
+  },
+  "series": {
+    "resolution": "hour",
+    "candles": [
+      {
+        "t": 1796446800,
+        "o": 0.9958375983988544,
+        "h": 1.0032208146833232,
+        "l": 0.9958375983988544,
+        "c": 0.9965711972081777,
+        "v": 120466.18417751466
+      },
+      {
+        "t": 1796450400,
+        "o": 0.9965711972081777,
+        "h": 1.0047959214588542,
+        "l": 0.9926599606383287,
+        "c": 1.0010874121633109,
+        "v": 41871.99693389813
+      },
+      {
+        "t": 1796454000,
+        "o": 1.0010874121633109,
+        "h": 1.0048312546783358,
+        "l": 0.9961893630298775,
+        "c": 1.0012785804672242,
+        "v": 77.84633094748426
+      },
+      {
+        "t": 1796457600,
+        "o": 1.0012785804672242,
+        "h": 1.0026886171935832,
+        "l": 0.9954398174734895,
+        "c": 1.00192434424924,
+        "v": 41765.22506988589
+      },
+      {
+        "t": 1796461200,
+        "o": 1.00192434424924,
+        "h": 1.0029362575728857,
+        "l": 0.9971938411106631,
+        "c": 1.0005775449881524,
+        "v": 75.75232359490514
+      },
+      {
+        "t": 1796464800,
+        "o": 1.0005775449881524,
+        "h": 1.0028328287114454,
+        "l": 0.9950385381301325,
+        "c": 0.999408093375618,
+        "v": 41931.592482743115
+      },
+      {
+        "t": 1796468400,
+        "o": 0.999408093375618,
+        "h": 1.003529603189816,
+        "l": 0.9968961583279662,
+        "c": 0.9968961583279662,
+        "v": 75.70418933025485
+      },
+      {
+        "t": 1796472000,
+        "o": 0.9968961583279662,
+        "h": 1.0033730575099415,
+        "l": 0.9968961583279662,
+        "c": 1.0000043683108748,
+        "v": 41846.7074959206
+      },
+      {
+        "t": 1796475600,
+        "o": 1.0000043683108748,
+        "h": 1.0016194410554136,
+        "l": 0.9951942397308337,
+        "c": 1.0006562624634203,
+        "v": 75.65573638233874
+      },
+      {
+        "t": 1796479200,
+        "o": 1.0006562624634203,
+        "h": 1.0028587621792593,
+        "l": 0.9962046859607353,
+        "c": 0.9976265015162487,
+        "v": 42035.974162412014
+      },
+      {
+        "t": 1796482800,
+        "o": 0.9976265015162487,
+        "h": 1.0043766577900792,
+        "l": 0.9971829797042362,
+        "c": 0.9971829797042362,
+        "v": 201438.8594507715
+      },
+      {
+        "t": 1796486400,
+        "o": 0.9971829797042362,
+        "h": 1.003941770847526,
+        "l": 0.9971473425214691,
+        "c": 0.9990230430573864,
+        "v": 41814.29817753297
+      },
+      {
+        "t": 1796490000,
+        "o": 0.9990230430573864,
+        "h": 1.0028889078600796,
+        "l": 0.9966024273539343,
+        "c": 0.9987240681344632,
+        "v": 75.83935266372433
+      },
+      {
+        "t": 1796493600,
+        "o": 0.9987240681344632,
+        "h": 1.0048253498081148,
+        "l": 0.9960292297274737,
+        "c": 1.0001815139799086,
+        "v": 57697.238240831015
+      },
+      {
+        "t": 1796497200,
+        "o": 1.0001815139799086,
+        "h": 1.00502903553826,
+        "l": 0.9973792936960338,
+        "c": 1.00502903553826,
+        "v": 93.58986208457547
+      },
+      {
+        "t": 1796500800,
+        "o": 1.00502903553826,
+        "h": 1.00502903553826,
+        "l": 0.9971089519796574,
+        "c": 1.0046424303449653,
+        "v": 40961.509365814854
+      },
+      {
+        "t": 1796504400,
+        "o": 1.0046424303449653,
+        "h": 1.0046424303449653,
+        "l": 0.9973144951528077,
+        "c": 0.9986460158241832,
+        "v": 93.47347912816852
+      },
+      {
+        "t": 1796508000,
+        "o": 0.9986460158241832,
+        "h": 1.002550771794205,
+        "l": 0.9963658474331974,
+        "c": 1.001559787721026,
+        "v": 41029.05872988458
+      },
+      {
+        "t": 1796511600,
+        "o": 1.001559787721026,
+        "h": 1.0019450222081412,
+        "l": 0.9950750048992715,
+        "c": 1.0000855184783817,
+        "v": 93.42005662992862
+      },
+      {
+        "t": 1796515200,
+        "o": 1.0000855184783817,
+        "h": 1.0043023175708736,
+        "l": 0.9951052930566325,
+        "c": 0.9996599718482826,
+        "v": 248793.09378086237
+      },
+      {
+        "t": 1796518800,
+        "o": 0.9996599718482826,
+        "h": 1.0011612284228941,
+        "l": 0.9961638732245024,
+        "c": 1.0004504606992197,
+        "v": 93.3747121738285
+      },
+      {
+        "t": 1796522400,
+        "o": 1.0004504606992197,
+        "h": 1.004202062290529,
+        "l": 0.9982286807251614,
+        "c": 1.004202062290529,
+        "v": 42302.34443847226
+      },
+      {
+        "t": 1796526000,
+        "o": 1.004202062290529,
+        "h": 1.004202062290529,
+        "l": 0.9984060946529624,
+        "c": 1.0009960143068641,
+        "v": 93.55065053279289
+      },
+      {
+        "t": 1796529600,
+        "o": 1.0009960143068641,
+        "h": 1.0019537855343297,
+        "l": 0.9972274619504363,
+        "c": 1.0014573539784546,
+        "v": 44758.65773723751
+      },
+      {
+        "t": 1796533200,
+        "o": 1.0014573539784546,
+        "h": 1.004427728590013,
+        "l": 0.9978707302724013,
+        "c": 0.9983942381843949,
+        "v": 20182.468504535103
+      },
+      {
+        "t": 1796536800,
+        "o": 1.0000521275318308,
+        "h": 1.0020433894686924,
+        "l": 0.9969336575297139,
+        "c": 1.0014283739662853,
+        "v": 2346829.0019061835
+      },
+      {
+        "t": 1796540400,
+        "o": 1.0014283739662853,
+        "h": 1.0014283739662853,
+        "l": 0.9983887946696117,
+        "c": 1.000263362781968,
+        "v": 599032.2154729152
+      },
+      {
+        "t": 1796544000,
+        "o": 1.0010639829893706,
+        "h": 1.001956974609697,
+        "l": 0.9974308597584499,
+        "c": 1.0012322239551112,
+        "v": 1007643.4772703495
+      },
+      {
+        "t": 1796547600,
+        "o": 1.0016133180227917,
+        "h": 1.0016133180227917,
+        "l": 0.9999548516898319,
+        "c": 1.0000135374914747,
+        "v": 97092.95878320903
+      },
+      {
+        "t": 1796551200,
+        "o": 1.0005960670697949,
+        "h": 1.0008381594281206,
+        "l": 0.9969378489708058,
+        "c": 0.9999114160584391,
+        "v": 89.72275164402315
+      },
+      {
+        "t": 1796554800,
+        "o": 0.9999114160584391,
+        "h": 1.0026349051178993,
+        "l": 0.9981596362203292,
+        "c": 1.001777321248433,
+        "v": 42859.460361350386
+      },
+      {
+        "t": 1796558400,
+        "o": 1.002140827086736,
+        "h": 1.002140827086736,
+        "l": 0.9966149177768628,
+        "c": 1.0012470252499934,
+        "v": 48301.530611637405
+      },
+      {
+        "t": 1796562000,
+        "o": 0.9994912823770341,
+        "h": 1.002655387104361,
+        "l": 0.9968147960237805,
+        "c": 0.9997359230231738,
+        "v": 120.80727235514051
+      },
+      {
+        "t": 1796565600,
+        "o": 0.9997359230231738,
+        "h": 1.004586515994348,
+        "l": 0.9966896907475784,
+        "c": 1.0004849030909635,
+        "v": 43009.54433922728
+      },
+      {
+        "t": 1796569200,
+        "o": 1.0004849030909635,
+        "h": 1.0029326139174222,
+        "l": 0.9977990345965466,
+        "c": 1.0029326139174222,
+        "v": 206297.7547410587
+      },
+      {
+        "t": 1796572800,
+        "o": 1.0029326139174222,
+        "h": 1.0029326139174222,
+        "l": 0.9949893301666123,
+        "c": 1.000267757300959,
+        "v": 43342.17316009043
+      },
+      {
+        "t": 1796576400,
+        "o": 1.000267757300959,
+        "h": 1.0019131632933218,
+        "l": 0.9960028504185998,
+        "c": 0.999700321816976,
+        "v": 92.82178739899489
+      },
+      {
+        "t": 1796580000,
+        "o": 1.0021994400572,
+        "h": 1.0021994400572,
+        "l": 0.9982072167494745,
+        "c": 0.9982072167494745,
+        "v": 98248.10528724312
+      },
+      {
+        "t": 1796583600,
+        "o": 1.0000615525885694,
+        "h": 1.0035811740079439,
+        "l": 0.9974935729233938,
+        "c": 1.000251546202312,
+        "v": 99.29667711509924
+      },
+      {
+        "t": 1796587200,
+        "o": 1.000251546202312,
+        "h": 1.0040943999138425,
+        "l": 0.9993841925719394,
+        "c": 1.0023536160197204,
+        "v": 66.16017143958159
+      },
+      {
+        "t": 1796590800,
+        "o": 0.9982072167494745,
+        "h": 1.0010207969926526,
+        "l": 0.9982072167494745,
+        "c": 1.0009510274348457,
+        "v": 93070.89067486413
+      },
+      {
+        "t": 1796594400,
+        "o": 1.0007160482298576,
+        "h": 1.0046191584343123,
+        "l": 0.9979938508115122,
+        "c": 1.0032041504744893,
+        "v": 99.33640379772487
+      },
+      {
+        "t": 1796598000,
+        "o": 1.0032041504744893,
+        "h": 1.0032041504744893,
+        "l": 0.9975564567340808,
+        "c": 0.9991628659073722,
+        "v": 46733.22436321837
+      },
+      {
+        "t": 1796601600,
+        "o": 1.0009510274348457,
+        "h": 1.0009510274348457,
+        "l": 0.9970255563771127,
+        "c": 1.0008921411436738,
+        "v": 51379.07235952098
+      },
+      {
+        "t": 1796605200,
+        "o": 1.0014119728560655,
+        "h": 1.002136749106862,
+        "l": 0.9975487255146448,
+        "c": 0.9992045614961576,
+        "v": 207229.47385081238
+      }
+    ]
+  },
+  "events": [
+    {
+      "t": 1796446800,
+      "kind": "launch",
+      "label": "Pool created on Raydium CLMM",
+      "amount": "Opened at $0.9958",
+      "pool": "j7JnbW4cAeNbNA2tkqb3QGS6ZQrsDKmS7H3NCdsxzi8",
+      "source": "pools"
+    },
+    {
+      "t": 1796497200,
+      "kind": "peak",
+      "label": "Peak",
+      "detail": "Closed at its highest price",
+      "amount": "$1.005",
+      "source": "ohlcvHourly"
+    }
+  ],
+  "signals": [
+    {
+      "id": "drawdown",
+      "label": "Below peak price",
+      "value": 0.004116193952590108,
+      "display": "0.4%",
+      "kind": "derived",
+      "sources": [
+        "ohlcvHourly",
+        "token"
+      ],
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "collapse_drop",
+      "label": "Largest 6-hour fall after peak",
+      "value": 0.0063510799075156,
+      "display": "0.6%",
+      "kind": "derived",
+      "sources": [
+        "ohlcvHourly"
+      ],
+      "rule": "A sharp collapse is 50% or more",
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "days_to_ninety",
+      "label": "Time from peak to 90% down",
+      "value": null,
+      "display": "Never reached",
+      "kind": "derived",
+      "sources": [
+        "ohlcvHourly"
+      ],
+      "rule": "Slow bleed: 7 days or more",
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "volume_ratio",
+      "label": "Recent volume vs busiest day",
+      "value": 0.17047069190033007,
+      "display": "17.0%",
+      "kind": "derived",
+      "sources": [
+        "ohlcvDaily"
+      ],
+      "rule": "Activity gone at 2% or less",
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "quiet_days",
+      "label": "Since last trade",
+      "value": 0.02903935185185185,
+      "display": "42 min",
+      "kind": "observed",
+      "sources": [
+        "token"
+      ],
+      "supportsVerdict": false,
+      "tone": "good"
+    },
+    {
+      "id": "holders_change",
+      "label": "Holders now vs peak",
+      "value": -0.02452659038830618,
+      "display": "9,685,972 (-2%)",
+      "kind": "derived",
+      "sources": [
+        "holdersChart"
+      ],
+      "supportsVerdict": false,
+      "tone": "warn"
+    },
+    {
+      "id": "top10",
+      "label": "Supply held by top 10 wallets",
+      "value": 0.39895,
+      "display": "39.9%",
+      "kind": "observed",
+      "sources": [
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "warn"
+    },
+    {
+      "id": "mint_authority",
+      "label": "Mint authority",
+      "value": null,
+      "display": "Active",
+      "kind": "observed",
+      "sources": [
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "bad"
+    },
+    {
+      "id": "freeze_authority",
+      "label": "Freeze authority",
+      "value": null,
+      "display": "Active",
+      "kind": "observed",
+      "sources": [
+        "info"
+      ],
+      "supportsVerdict": false,
+      "tone": "bad"
+    }
+  ],
+  "wallets": [],
+  "gaps": [
+    {
+      "source": "topTraders",
+      "message": "Top traders: CoinGecko returned no records. CoinGecko only has top-trader data for tokens created after 1 Sept 2023."
+    },
+    {
+      "source": "trades",
+      "message": "Trades around the collapse: not fetched. No sharp collapse to investigate."
+    },
+    {
+      "source": "liquidity",
+      "message": "Liquidity events: not available for this token or pool. CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    }
+  ]
+}

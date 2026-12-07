@@ -1,6 +1,6 @@
-# Gooplabb methodology, v0.4
+# Gooplabb methodology, v0.6
 
-Every report shows the method version it was made with. When a rule or threshold changes, the version changes. All thresholds live in `src/lib/analysis/config.ts`.
+Every report records the method version it was made with. When a rule or threshold changes, the version changes. All thresholds live in `src/lib/analysis/config.ts`.
 
 ## Principles
 
@@ -26,7 +26,7 @@ Every report shows the method version it was made with. When a rule or threshold
 | Verdict | Rule | High confidence when |
 |---|---|---|
 | Liquidity pull | 50%+ of all liquidity ever added removed in the evidence window, by 1 or 2 wallets, and price fell 60%+ | 80%+ removed, liquidity history complete, hourly data |
-| Insider dump | Top 3 sellers made 50%+ of sell volume in the evidence window (at least $1,000 sold), and price fell 50%+ | 70%+ share, trades complete, hourly data; capped at medium without liquidity data |
+| Insider dump | Price fell 50%+ with at least $1,000 sold in the evidence window, and either the top 3 sellers made 50%+ of sell volume, or wallets that bought in the first 15 minutes after launch made 50%+ of it | Top 3 share 70%+, trades complete, hourly data. Capped at medium without liquidity data. When only the launch-buyer rule matches, never above medium: those wallets are linked by timing alone |
 | Slow bleed | 90%+ below peak, no collapse window fell 40% or more, and it took 7+ days to reach -90% | 97%+ below peak and 14+ days to -90% |
 | Faded out | 70%+ below peak, recent volume 10% or less of the busiest day, no sharp fall, no concentrated selling or liquidity pull | Never high in v0.1 |
 | Inconclusive | Nothing above fits, or a sharp collapse happened but trades and liquidity data were unavailable | n/a |
@@ -40,6 +40,8 @@ Every report shows the method version it was made with. When a rule or threshold
 
 ## Changes
 
+- v0.6 (7 Dec 2026): daily prices are fetched back to the pool's launch (six months per call, up to 2.5 years) instead of one year, so a token that died long ago is judged on its death. Trades in the first 15 minutes after launch are fetched, and a dump counts as an insider dump when those early buyers did most of the collapse selling. Up to 8 pages of collapse trades instead of 4. Found by the accuracy test: LIBRA and Doraemon were read from their afterlife, and Hawk Tuah and WOLF were dumped through hundreds of wallets, which the top-3 rule can't see.
+- v0.5 (7 Dec 2026): prices and trades are read for the token itself, whichever side of a pool it's on. Before, Gooplabb always read the pool's first ("base") token, so in a pool listed as SOL / TOKEN it charted SOL's price and counted SOL trades. The 90%-down point is also looked for in daily candles when hourly ones end first, and an insider-dump verdict says so when CoinGecko has no liquidity records for that exchange. Found by the accuracy test: USDC was called an insider dump, and TRUMP's two-year decline was read as a fade.
 - v0.4 (6 Dec 2026): tokens only a few hours old are read from 5-minute candles, and a token with fewer than 6 candles at any resolution is reported as "not enough history". Found on the Obituary: a 4-hour-old token down 99.9% was reported "Still alive" because its single daily candle was both its peak and its current price.
 - v0.3 (4 Dec 2026): ignore one-candle, low-volume price spikes. Found on a bridged DAI pool that showed a fake $4.81 peak.
 
@@ -49,7 +51,8 @@ Every report shows the method version it was made with. When a rule or threshold
 ## Known limits
 
 - "All liquidity ever added" comes from the liquidity events fetched. If older events weren't fetched, the share can be overstated, so confidence is capped at medium.
-- Only the main pool (highest lifetime volume) is used for trades. Selling on other pools isn't counted.
+- Trades come from the pools that traded during the evidence window, up to 8 pages of 300 trades over $50. A very busy collapse can have more than that; the report says when trades were cut off.
+- Wallets that bought at launch are linked only by timing. Wallets funded from the same source, or tokens handed out without a purchase, aren't visible in CoinGecko's data.
 - Price and volume across pools are merged for the daily timeline; hourly detail comes from the main pool.
 
 ## The Obituary

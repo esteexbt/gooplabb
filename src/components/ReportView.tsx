@@ -14,6 +14,7 @@ const ROLE_TEXT: Record<WalletRole, string> = {
   developer: "Developer address",
   liquidity_remover: "Removed liquidity",
   collapse_seller: "Sold into the collapse",
+  launch_buyer: "Bought at launch",
   top_seller_lifetime: "Top lifetime seller",
   top_holder: "Top holder now",
 };

@@ -1,0 +1,104 @@
+{
+  "ranAt": "2026-12-07T01:41:50.582Z",
+  "summary": {
+    "cases": 7,
+    "finished": 7,
+    "correct": 4,
+    "wrong": 0,
+    "noCall": 3,
+    "accuracyWhenCalled": 1
+  },
+  "rows": [
+    {
+      "name": "LIBRA",
+      "address": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+      "expected": "rug_pull",
+      "got": "inconclusive",
+      "headline": "Sharp collapse, no single culprit",
+      "confidence": null,
+      "result": "no call",
+      "why": "Chainalysis (via Reuters): eight wallets tied to the creator removed about $99M of liquidity from its Meteora pools within hours of launch, Feb 2025.",
+      "source": "https://www.benzinga.com/25/02/43839293/entitied-tied-to-libra-token-creator-reportedly-removed-99-million-in-liquiditytraders-lost-over-250-million-in-scam",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:39:01.192Z"
+    },
+    {
+      "name": "Hawk Tuah",
+      "address": "HAWKThXRcNL9ZGZKqgUXLm4W8tnRZ7U6MVdEepSutj34",
+      "expected": "insider_dump",
+      "got": "inconclusive",
+      "headline": "Sharp collapse, no single culprit",
+      "confidence": null,
+      "result": "no call",
+      "why": "Fell 91% in under three hours after launch on 4 Dec 2024. Bubblemaps: insider wallets and snipers held 80–90% of supply at launch and sold into the rally.",
+      "source": "https://cointelegraph.com/news/hawk-tuah-memecoin-dumps-90-percent-outrage-token-launch-insider",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:39:38.409Z"
+    },
+    {
+      "name": "Wolf of Wall Street",
+      "address": "7zGKV7JTuVkpB2ERadfjxjHu2GwzLd1M7FzXLN82B1jK",
+      "expected": "insider_dump",
+      "got": "inconclusive",
+      "headline": "Sharp collapse, no single culprit",
+      "confidence": null,
+      "result": "no call",
+      "why": "Launched 8 Mar 2025 and promoted by the wallstreetbets X account (address from that post). Bubblemaps: the creator sniped it with many wallets, 82% of supply was bundled, and it fell 99% within two days.",
+      "source": "https://www.theblock.co/post/346504/libra-token-facilitator-hayden-davis-connected-to-40-million-crash-of-wolf-memecoin-bubblemaps",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:39:57.201Z"
+    },
+    {
+      "name": "Doraemon",
+      "address": "F6s6hxSW6yWF4h5YBbW28JHLFEGXKYbEmungaTPtpump",
+      "expected": "insider_dump",
+      "got": "insider_dump",
+      "headline": "Insider dump",
+      "confidence": "medium",
+      "result": "correct",
+      "why": "Lookonchain, 26 Jun 2024: one wallet, likely the developer's, sold all 2.5M DORAE for 10,538 SOL ($1.45M) and the price fell over 99% within minutes.",
+      "source": "https://cryptopotato.com/was-doraemon-dorae-the-latest-solana-based-meme-coin-to-be-rug-pulled/",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:40:36.897Z"
+    },
+    {
+      "name": "Holly The Squirrel",
+      "address": "J149HSkELP6ZYQ3vX9JVWpnXms15htJViEeNBjuCpump",
+      "expected": "insider_dump",
+      "got": "insider_dump",
+      "headline": "Insider dump",
+      "confidence": "medium",
+      "result": "correct",
+      "why": "PeckShield, 30 Dec 2025: fell 99% shortly after launch on Pump.fun. About 78% of early trading came from bundled wallets that concentrated supply before a rapid sell-off.",
+      "source": "https://beincrypto.com/solana-hnut-meme-coin-collapse",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:41:10.664Z"
+    },
+    {
+      "name": "Official Trump",
+      "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "expected": "slow_bleed",
+      "got": "slow_bleed",
+      "headline": "Slow bleed",
+      "confidence": "medium",
+      "result": "correct",
+      "why": "Peaked at $73.43 in Jan 2025, then declined steadily over almost two years to about 99% below the peak, with no single crash. Its launch weekend was very volatile, which may count as a sharp drop.",
+      "source": "https://stocktwits.com/news-articles/markets/cryptocurrency/trump-memecoin-hits-2026-low-as-price-slumps-ahead-of-president-s-vip-dinner/cNbm1CzR91N",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:41:36.108Z"
+    },
+    {
+      "name": "USDC (control)",
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "expected": "still_alive",
+      "got": "still_alive",
+      "headline": "Still alive",
+      "confidence": null,
+      "result": "correct",
+      "why": "Control case: a dollar stablecoin with deep, steady trading. Gooplabb should never call it dead.",
+      "source": "https://www.coingecko.com/en/coins/usdc",
+      "method": "method v0.6",
+      "collectedAt": "2026-12-07T01:41:43.438Z"
+    }
+  ]
+}

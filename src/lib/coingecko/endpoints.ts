@@ -40,7 +40,7 @@ export function getPoolOhlcv(
   network: string,
   pool: string,
   timeframe: Timeframe,
-  opts: { aggregate?: number; limit?: number; beforeTimestamp?: number } = {},
+  opts: { aggregate?: number; limit?: number; beforeTimestamp?: number; token?: string } = {},
 ): Promise<CgResult<OhlcvResponse>> {
   return cgGet(
     `${n(network)}/pools/${e(pool)}/ohlcv/${timeframe}`,
@@ -49,7 +49,9 @@ export function getPoolOhlcv(
       limit: opts.limit ?? 1000,
       before_timestamp: opts.beforeTimestamp,
       currency: "usd",
-      token: "base",
+      // Pass the token's address to get its price whichever side of the pool it's on.
+      // With "base", a pool listed as SOL / TOKEN would return SOL's price instead.
+      token: opts.token ?? "base",
     },
     { endpoint: `/onchain/networks/${network}/pools/{pool}/ohlcv/${timeframe}`, ttl: 900 },
   );
@@ -61,7 +63,7 @@ export function getPoolTradesRange(
   pool: string,
   fromUnix: number,
   toUnix: number,
-  opts: { minUsd?: number; cursor?: string; perPage?: number } = {},
+  opts: { minUsd?: number; cursor?: string; perPage?: number; token?: string } = {},
 ): Promise<CgResult<TradesResponse>> {
   return cgGet(
     `${n(network)}/pools/${e(pool)}/trades/range`,
@@ -71,7 +73,8 @@ export function getPoolTradesRange(
       trade_volume_in_usd_greater_than: opts.minUsd ?? 0,
       per_page: opts.perPage ?? 300,
       cursor: opts.cursor,
-      token: "base",
+      // Buy and sell are relative to this token, so a "sell" means someone sold it.
+      token: opts.token ?? "base",
     },
     { endpoint: `/onchain/networks/${network}/pools/{pool}/trades/range`, ttl: 86_400, analystOnly: true },
   );

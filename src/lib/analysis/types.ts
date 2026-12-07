@@ -54,6 +54,7 @@ export type SourceKey =
   | "ohlcvHourly"
   | "ohlcvFine"
   | "trades"
+  | "launchTrades"
   | "liquidity"
   | "topHolders"
   | "topTraders"
@@ -110,6 +111,8 @@ export interface Dossier {
   candles: { daily: Candle[]; hourly: Candle[]; fine: Candle[] };
   /** Trades in the collapse window, if fetched. */
   collapseTrades: { from: Unix; to: Unix; trades: Trade[]; complete: boolean } | null;
+  /** Trades in the first minutes after the first pool opened, if fetched. */
+  launchTrades?: { from: Unix; to: Unix; trades: Trade[]; complete: boolean } | null;
   liquidity: { events: LiquidityEvent[]; complete: boolean } | null;
   topHolders: Holder[] | null;
   topTraders: Trader[] | null;
@@ -172,6 +175,7 @@ export type WalletRole =
   | "developer"
   | "liquidity_remover"
   | "collapse_seller"
+  | "launch_buyer"
   | "top_seller_lifetime"
   | "top_holder";
 

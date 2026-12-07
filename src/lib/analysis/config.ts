@@ -3,7 +3,7 @@
  * These are starting values for method v0.1, to be tuned against real
  * tokens in the gallery. Change METHOD_VERSION whenever a rule changes.
  */
-export const METHOD_VERSION = "method v0.4";
+export const METHOD_VERSION = "method v0.6";
 
 export const THRESHOLDS = {
   /** The Obituary: tokens that collapsed in the last 24 hours after real trading. */
@@ -53,7 +53,20 @@ export const THRESHOLDS = {
     minDrop: 0.5,
     /** Ignore windows with less sell volume than this (USD). */
     minSellUsd: 1_000,
+    /**
+     * Share of collapse-window sell volume from wallets that bought in the first minutes after
+     * launch. Catches dumps spread over many wallets, which the top-3 share misses.
+     */
+    launchBuyerShare: 0.5,
+    strongLaunchBuyerShare: 0.7,
   },
+
+  /** Minutes after the first pool opened that count as "bought at launch". */
+  launchWindowMinutes: 15,
+  /** Pages of launch-window trades to fetch at most (300 per page). */
+  maxLaunchTradePages: 2,
+  /** Six-month pages of daily candles to fetch per pool, going back towards launch. */
+  maxDailyPages: 5,
 
   bleed: {
     drawdown: 0.9,
@@ -75,7 +88,7 @@ export const THRESHOLDS = {
   /** Minimum trade size fetched in the collapse window (USD), to keep calls bounded. */
   minTradeUsd: 50,
   /** Pages of collapse-window trades to fetch at most (300 per page). */
-  maxTradePages: 4,
+  maxTradePages: 8,
   /** Pages of liquidity events to fetch at most (50 per page). */
   maxLiquidityPages: 6,
 } as const;

@@ -121,6 +121,78 @@ describe("real-data cases", () => {
   });
 });
 
+describe("dumps spread over many wallets", () => {
+  // 60 wallets sell about the same amount each, so no three stand out.
+  const spread = () => {
+    const d = syntheticDossier("insider_dump");
+    const from = d.collapseTrades!.from;
+    const trades = Array.from({ length: 60 }, (_, i) => ({ t: from + 3 * 3600 + i * 60, txHash: `s${i}`, wallet: `W${i}`, side: "sell" as const, usd: 2_000 }));
+    d.collapseTrades = { ...d.collapseTrades!, trades };
+    return d;
+  };
+  const boughtAtLaunch = (wallets: string[]) => ({
+    from: 1_700_000_000,
+    to: 1_700_000_900,
+    trades: wallets.map((w, i) => ({ t: 1_700_000_000 + i, txHash: `b${i}`, wallet: w, side: "buy" as const, usd: 500 })),
+    complete: true,
+  });
+
+  it("names an insider dump when wallets that bought at launch did most of the selling", () => {
+    const d = spread();
+    d.launchTrades = boughtAtLaunch(Array.from({ length: 45 }, (_, i) => `W${i}`));
+    const r = analyse(d);
+    expect(r.signals.find((s) => s.id === "top3_share")!.value!).toBeLessThan(0.5);
+    expect(r.verdict.cls).toBe("insider_dump");
+    expect(r.verdict.confidence).not.toBe("high");
+    expect(r.verdict.explanation).toMatch(/first 15 minutes/);
+    expect(r.signals.find((s) => s.id === "launch_buyer_share")?.supportsVerdict).toBe(true);
+    expect(r.wallets.some((w) => w.roles.includes("launch_buyer"))).toBe(true);
+  });
+
+  it("doesn't when launch buyers sold only a small part", () => {
+    const d = spread();
+    d.launchTrades = boughtAtLaunch(["W1", "W2", "W3", "W4", "W5"]);
+    const r = analyse(d);
+    expect(r.verdict.cls).not.toBe("insider_dump");
+  });
+
+  it("ignores wallets that only sold in the launch window", () => {
+    const d = spread();
+    d.launchTrades = { ...boughtAtLaunch([]), trades: Array.from({ length: 45 }, (_, i) => ({ t: 1_700_000_000 + i, txHash: `x${i}`, wallet: `W${i}`, side: "sell" as const, usd: 500 })) };
+    expect(analyse(d).verdict.cls).not.toBe("insider_dump");
+  });
+});
+
+describe("long declines", () => {
+  it("finds the 90% point in daily candles when hourly ones end before it", () => {
+    // Peak on day 5, then 6% a day down: 90% below the peak around day 42.
+    // Hourly candles only cover the first 30 days, like a real fetch around the peak.
+    const t0 = 1_700_000_000;
+    const day = (i: number) => {
+      const close = i <= 5 ? 1 + i * 0.2 : 2 * 0.94 ** (i - 5);
+      return { t: t0 + i * 86_400, o: close, h: close, l: close, c: close, v: 10_000 * 0.9 ** Math.max(0, i - 5) };
+    };
+    const daily = Array.from({ length: 120 }, (_, i) => day(i));
+    const hourly = Array.from({ length: 30 * 24 }, (_, h) => {
+      const i = Math.floor(h / 24);
+      const a = day(i).c;
+      const b = day(i + 1).c;
+      const close = a + ((b - a) * (h % 24)) / 24;
+      return { t: t0 + h * 3600, o: close, h: close, l: close, c: close, v: 400 };
+    });
+    const d = syntheticDossier("slow_bleed");
+    d.candles = { daily, hourly, fine: [] };
+    d.collapseTrades = null;
+    d.liquidity = null;
+    d.token = { ...d.token, priceUsd: daily.at(-1)!.c, lastTradeAt: daily.at(-1)!.t };
+    const r = analyse(d, new Date((daily.at(-1)!.t + 3600) * 1000));
+    const ninety = r.signals.find((s) => s.id === "days_to_ninety");
+    expect(ninety?.value).not.toBeNull();
+    expect(ninety!.value!).toBeGreaterThan(30);
+    expect(r.verdict.cls).toBe("slow_bleed");
+  });
+});
+
 describe("price spikes", () => {
   it("ignores a one-day spike on thin volume instead of calling it a peak and a collapse", () => {
     const c = (i: number, close: number, v = 1000) => ({ t: 1_700_000_000 + i * 86_400, o: close, h: close, l: close, c: close, v });

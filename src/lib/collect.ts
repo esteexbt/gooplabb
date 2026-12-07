@@ -2,7 +2,7 @@ import "server-only";
 import type { ChainConfig } from "@/lib/chains";
 import type { CgResult } from "@/lib/coingecko/client";
 import * as cg from "@/lib/coingecko/endpoints";
-import type { OhlcvResponse, PoolResource } from "@/lib/coingecko/types";
+import type { OhlcvResponse, PoolResource, TradesResponse } from "@/lib/coingecko/types";
 import { THRESHOLDS as T } from "@/lib/analysis/config";
 import { cleanText, hasHiddenChars } from "@/lib/format";
 import { idAddress, num } from "@/lib/parse";
@@ -11,7 +11,6 @@ import type { Candle, Coverage, CoverageStatus, Dossier, LiquidityEvent, PoolSum
 
 const HOUR = 3600;
 const DAY = 86_400;
-const SIX_MONTHS = 182 * DAY;
 
 export type CollectError = { error: "no_key" | "not_found" | "upstream" | "rate_limited" | "budget"; message: string };
 
@@ -43,6 +42,29 @@ function cov<T>(r: CgResult<T>, count?: number, okStatus: CoverageStatus = "ok")
 
 const candlesOf = (r: CgResult<OhlcvResponse>): Candle[] =>
   r.ok ? (r.data.data?.attributes?.ohlcv_list ?? []).map(([t, o, h, l, c, v]) => ({ t, o: +o, h: +h, l: +l, c: +c, v: +v })) : [];
+
+/**
+ * Whether a trade sold or bought this token. The token addresses on the trade say it
+ * directly; "kind" is the fallback (it's relative to the token asked for in the request).
+ */
+function tradeSide(a: { kind?: string; from_token_address?: string; to_token_address?: string }, token: string): "buy" | "sell" {
+  if (a.from_token_address === token) return "sell";
+  if (a.to_token_address === token) return "buy";
+  return a.kind === "sell" ? "sell" : "buy";
+}
+
+/** Trades from one page of results, with the side taken relative to this token. */
+function tradesOf(page: TradesResponse, token: string): Trade[] {
+  const out: Trade[] = [];
+  for (const row of page.data ?? []) {
+    const a = row.attributes;
+    const t = toUnix(a.block_timestamp);
+    const usdValue = num(a.volume_in_usd);
+    if (!t || usdValue === null || !a.tx_from_address || a.is_anomalous) continue;
+    out.push({ t, txHash: a.tx_hash ?? "", wallet: a.tx_from_address, side: tradeSide(a, token), usd: usdValue });
+  }
+  return out;
+}
 
 /** Merge candles from several pools: volumes add up, price comes from the busiest pool in that interval. */
 function mergeCandles(lists: Candle[][]): Candle[] {
@@ -143,14 +165,21 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   const candidates = [...pools].sort((a, b) => (b.reserveUsd ?? -1) - (a.reserveUsd ?? -1)).slice(0, 3);
   if (migrated && !candidates.some((p) => p.address === migrated)) candidates[candidates.length > 2 ? 2 : candidates.length] = pools.find((p) => p.address === migrated)!;
 
+  // Each call covers at most six months, so page back until the pool's launch. Without this,
+  // a token that died more than a year ago is judged on its afterlife, not its death.
   const dailyPerPool = await Promise.all(
     candidates.map(async (p) => {
-      const first = await cg.getPoolOhlcv(net, p.address, "day", { limit: 1000 });
+      const first = await cg.getPoolOhlcv(net, p.address, "day", { limit: 1000, token: address });
       let rows = candlesOf(first);
-      const oldest = rows.reduce((m, c) => Math.min(m, c.t), Infinity);
-      if (first.ok && rows.length >= 150 && oldest > nowSec - 2 * SIX_MONTHS) {
-        const second = await cg.getPoolOhlcv(net, p.address, "day", { limit: 1000, beforeTimestamp: oldest });
-        rows = rows.concat(candlesOf(second));
+      let page = candlesOf(first);
+      for (let n = 1; first.ok && page.length && n < T.maxDailyPages; n++) {
+        const oldest = rows.reduce((m, c) => Math.min(m, c.t), Infinity);
+        // Stop at the launch day, or when the pool's creation date is unknown, at a page that wasn't full.
+        const reachedLaunch = p.createdAt !== null ? oldest <= p.createdAt + DAY : page.length < 150;
+        if (reachedLaunch) break;
+        const next = await cg.getPoolOhlcv(net, p.address, "day", { limit: 1000, beforeTimestamp: oldest, token: address });
+        page = candlesOf(next);
+        rows = rows.concat(page);
       }
       return { pool: p, res: first, rows: clean(rows) };
     }),
@@ -190,7 +219,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   const before = !dailyPeak || !Number.isFinite(launch) || lifeEnd - launch <= 40 * DAY ? undefined : Math.min(dailyPeak.peakT + 30 * DAY, nowSec);
   const hourlyPerPool = await Promise.all(
     candidates.map(async (p) => {
-      const res = await cg.getPoolOhlcv(net, p.address, "hour", { limit: 1000, beforeTimestamp: before });
+      const res = await cg.getPoolOhlcv(net, p.address, "hour", { limit: 1000, beforeTimestamp: before, token: address });
       return { pool: p, res, rows: clean(candlesOf(res)) };
     }),
   );
@@ -207,7 +236,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   if (!useHourly && launch > nowSec - 3 * DAY) {
     finePerPool = await Promise.all(
       candidates.map(async (p) => {
-        const res = await cg.getPoolOhlcv(net, p.address, "minute", { aggregate: 5, limit: 1000 });
+        const res = await cg.getPoolOhlcv(net, p.address, "minute", { aggregate: 5, limit: 1000, token: address });
         return { pool: p, res, rows: clean(candlesOf(res)) };
       }),
     );
@@ -245,7 +274,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
 
   // 5. Five-minute candles across the collapse window, from the busiest pool at that time
   if (useHourly) {
-    const fineRes = await cg.getPoolOhlcv(net, tradePools[0]!.address, "minute", { aggregate: 5, limit: 300, beforeTimestamp: found.windowStart + windowSec + 2 * HOUR });
+    const fineRes = await cg.getPoolOhlcv(net, tradePools[0]!.address, "minute", { aggregate: 5, limit: 300, beforeTimestamp: found.windowStart + windowSec + 2 * HOUR, token: address });
     empty.candles.fine = clean(candlesOf(fineRes));
     coverage.ohlcvFine = cov(fineRes, empty.candles.fine.length);
   }
@@ -260,16 +289,10 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     let poolDone = false;
     while (pagesLeft > 0) {
       pagesLeft--;
-      const r = await cg.getPoolTradesRange(net, pool.address, from, to, { minUsd: T.minTradeUsd, cursor });
+      const r = await cg.getPoolTradesRange(net, pool.address, from, to, { minUsd: T.minTradeUsd, cursor, token: address });
       if (!firstTradeRes || (!firstTradeRes.ok && r.ok)) firstTradeRes = r;
       if (!r.ok) break;
-      for (const row of r.data.data ?? []) {
-        const a = row.attributes;
-        const t = toUnix(a.block_timestamp);
-        const usdValue = num(a.volume_in_usd);
-        if (!t || usdValue === null || !a.tx_from_address || a.is_anomalous) continue;
-        trades.push({ t, txHash: a.tx_hash ?? "", wallet: a.tx_from_address, side: a.kind === "sell" ? "sell" : "buy", usd: usdValue });
-      }
+      trades.push(...tradesOf(r.data, address));
       cursor = r.data.meta?.next_cursor ?? undefined;
       if (!cursor) {
         poolDone = true;
@@ -290,6 +313,37 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
       : cov(firstTradeRes);
   }
   if (firstTradeRes?.ok) empty.collapseTrades = { from, to, trades, complete };
+
+  // 7. Trades in the first minutes after the first pool opened: who bought before most people
+  //    could have known about it. Their share of the collapse selling is a separate signal.
+  const launchPool = [...candidates].filter((p) => p.createdAt !== null).sort((a, b) => a.createdAt! - b.createdAt!)[0];
+  if (launchPool) {
+    const lFrom = launchPool.createdAt!;
+    const lTo = Math.min(lFrom + T.launchWindowMinutes * 60, nowSec - 300);
+    if (lTo > lFrom) {
+      const launchTrades: Trade[] = [];
+      let lCursor: string | undefined;
+      let lComplete = false;
+      let lFirst: CgResult<TradesResponse> | null = null;
+      for (let page = 0; page < T.maxLaunchTradePages; page++) {
+        const r = await cg.getPoolTradesRange(net, launchPool.address, lFrom, lTo, { minUsd: T.minTradeUsd, cursor: lCursor, token: address });
+        lFirst ??= r;
+        if (!r.ok) break;
+        launchTrades.push(...tradesOf(r.data, address));
+        lCursor = r.data.meta?.next_cursor ?? undefined;
+        if (!lCursor) {
+          lComplete = true;
+          break;
+        }
+      }
+      if (lFirst) {
+        coverage.launchTrades = lFirst.ok
+          ? { status: launchTrades.length === 0 ? "empty" : lComplete ? "ok" : "partial", endpoint: lFirst.endpoint, fetchedAt: lFirst.fetchedAt, count: launchTrades.length }
+          : cov(lFirst);
+        if (lFirst.ok) empty.launchTrades = { from: lFrom, to: lTo, trades: launchTrades, complete: lComplete };
+      }
+    }
+  }
 
   await attachLiquidity(empty, net, candidates, from);
   return empty;

@@ -9,7 +9,8 @@
 // Each case runs a full report (about 20–40 CoinGecko calls), so a long list can hit the
 // hourly request budget. If it does, raise COINGECKO_REQUEST_BUDGET in .env.local for the run,
 // restart npm run dev, and run this again: finished cases are reused, not fetched twice.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+// Each case names its ticker; if the address turns out to be a different token, it's skipped.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const base = process.env.GOOPLABB_URL ?? "http://localhost:3000";
@@ -27,8 +28,14 @@ if (bad.length) {
   process.exit(1);
 }
 
+// Finished cases are reused only if they were run with the current method; a method change reruns everything.
+const method = readFileSync(path.join("src", "lib", "analysis", "config.ts"), "utf8").match(/METHOD_VERSION = "([^"]+)"/)?.[1] ?? null;
 const previous = existsSync(resultsFile) ? JSON.parse(readFileSync(resultsFile, "utf8")) : { rows: [] };
-const done = new Map(previous.rows.filter((r) => r.got).map((r) => [r.address, r]));
+const done = new Map(previous.rows.filter((r) => r.got && r.method === method).map((r) => [r.address, r]));
+// Each full report is kept too, so a wrong or missed call can be looked into.
+const reportsDir = path.join(dir, "reports");
+mkdirSync(reportsDir, { recursive: true });
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const rows = [];
@@ -66,6 +73,15 @@ for (const c of cases) {
     if (status === 502 || status === 503) break;
     continue;
   }
+  // Guard against a wrong address: the token found must carry the ticker the case expects.
+  const found = body.token?.symbol ?? "";
+  const ticker = (v) => v.replace(/[^a-z0-9]/gi, "").toLowerCase(); // "$WOLF" and "wolf" match
+  if (c.symbol && ticker(found) !== ticker(c.symbol)) {
+    rows.push({ name: c.name, address: c.address, expected: c.expected, got: null, error: `found ${found || "no token"}, expected ${c.symbol}` });
+    console.log(`${c.name}: this address is ${found || "no token"}, not ${c.symbol}. Check the address; not scored.`);
+    continue;
+  }
+  writeFileSync(path.join(reportsDir, `${slug(c.name)}.json`), JSON.stringify(body, null, 2));
   const got = body.verdict.cls;
   const result = got === c.expected ? "correct" : got === "inconclusive" ? "no call" : "wrong";
   rows.push({
