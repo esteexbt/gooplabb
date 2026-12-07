@@ -9,13 +9,6 @@ export interface QuickToken {
   poolCount: number;
 }
 
-const READING = [
-  { what: "Price history", how: "daily and hourly candles across its pools" },
-  { what: "Trades around the collapse", how: "who sold, and how much" },
-  { what: "Liquidity moves", how: "what was added and removed, and by whom" },
-  { what: "Holders", how: "the biggest wallets and how the count changed" },
-];
-
 /**
  * Shown while a report is being built. It has the same shape as the finished
  * report, so the page doesn't jump when the real one arrives. Anything already
@@ -46,24 +39,20 @@ export function ReportSkeleton({ address, token }: { address?: string; token?: Q
             </div>
           </header>
 
-          <div className="label">Building the report</div>
-          <h2 className="headline working" role="status">
-            Reading the evidence
-          </h2>
-          <ul className="reading">
-            {READING.map((r) => (
-              <li key={r.what}>
-                <span className="pulse" aria-hidden="true" />
-                <span>
-                  {r.what} <span className="faint">{r.how}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="reading-note faint">
-            {token?.poolCount ? `${token.poolCount} pool${token.poolCount === 1 ? "" : "s"} found. ` : ""}
-            Data by CoinGecko. Busy tokens take longer because there are more trades to read.
+          <p className="visually-hidden" role="status">
+            Building the report. Data by CoinGecko.
           </p>
+          <div className="ph-verdict" aria-hidden="true">
+            <span className="ph ph-label" />
+            <span className="ph ph-headline" />
+            <span className="ph ph-text" />
+            <span className="ph ph-text" />
+            <span className="ph ph-text short-line" />
+            <span className="ph-pills">
+              <span className="ph ph-pill" />
+              <span className="ph ph-pill wide" />
+            </span>
+          </div>
         </div>
 
         <div className="summary-side">

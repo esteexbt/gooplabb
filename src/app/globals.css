@@ -1100,3 +1100,20 @@ td[data-tone] { color: var(--tone); }
   .home-agent .ha-cta { margin-top: 6px; }
   .ha-res { padding: 20px; font-size: 0.75rem; }
 }
+
+/* Report being built: the verdict side is a skeleton too, shaped like the real verdict. */
+.ph-verdict { display: flex; flex-direction: column; align-items: flex-start; margin-top: 28px; }
+.ph-verdict .ph { display: block; }
+.ph-verdict .ph-label { width: 6.5em; height: 0.75em; }
+.ph-verdict .ph-headline { width: min(62%, 420px); height: 2.6rem; margin: 14px 0 22px; border-radius: 10px; }
+.ph-verdict .ph-text { width: min(92%, 560px); height: 0.9em; margin-bottom: 12px; }
+.ph-verdict .ph-text.short-line { width: min(58%, 340px); }
+.ph-pills { display: flex; gap: 8px; margin-top: 16px; }
+.ph-verdict .ph-pill { width: 64px; height: 28px; border-radius: 999px; }
+.ph-verdict .ph-pill.wide { width: 140px; }
+/* A soft light passing over every placeholder, so it reads as loading rather than empty. */
+.skeleton .ph, .skeleton .ph-chart { position: relative; overflow: hidden; }
+.skeleton .ph::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 7%, transparent), transparent); animation: ph-sweep 1.6s ease-in-out infinite; }
+@keyframes ph-sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .skeleton .ph::after { animation: none; } }
+@media (max-width: 720px) { .ph-verdict .ph-headline { height: 2rem; width: 75%; } }

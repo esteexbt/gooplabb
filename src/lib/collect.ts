@@ -100,8 +100,15 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   const collectedAt = new Date().toISOString();
   const nowSec = Math.floor(Date.now() / 1000);
 
-  // 1. Token and its pools
-  const tokenRes = await cg.getToken(net, address);
+  // 1. Token, its pools and token-level context, all at once: none of them depends on another.
+  const [tokenRes, poolsRes, infoRes, holdersRes, tradersRes, chartRes] = await Promise.all([
+    cg.getToken(net, address),
+    cg.getTokenPools(net, address),
+    cg.getTokenInfo(net, address),
+    cg.getTopHolders(net, address),
+    cg.getTopTraders(net, address),
+    cg.getHoldersChart(net, address),
+  ]);
   if (!tokenRes.ok) {
     if (tokenRes.error === "no_key") return { error: "no_key", message: tokenRes.message };
     if (tokenRes.error === "not_found" || tokenRes.error === "unsupported") return { error: "not_found", message: "CoinGecko has no data for this token address." };
@@ -112,7 +119,6 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   const ta = tokenRes.data.data.attributes;
   // The token lookup only includes its top few pools. The full list also has old pools, which is
   // often where a dead token actually died.
-  const poolsRes = await cg.getTokenPools(net, address);
   const included: PoolResource[] = [...(tokenRes.data.included ?? []).filter((p) => p.type === "pool"), ...(poolsRes.ok ? poolsRes.data.data ?? [] : [])].filter(
     (p, i, all) => all.findIndex((q) => (q.attributes.address ?? q.id) === (p.attributes.address ?? p.id)) === i,
   );
@@ -143,13 +149,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     lastTradeAt: toUnix(ta.last_trade_timestamp),
   };
 
-  // 2. Token-level context in parallel
-  const [infoRes, holdersRes, tradersRes, chartRes] = await Promise.all([
-    cg.getTokenInfo(net, address),
-    cg.getTopHolders(net, address),
-    cg.getTopTraders(net, address),
-    cg.getHoldersChart(net, address),
-  ]);
+  // 2. Token-level context (fetched above)
   coverage.info = cov(infoRes);
   const ia = infoRes.ok ? infoRes.data.data.attributes : null;
   const dist = ia?.holders?.distribution_percentage ?? null;
@@ -268,7 +268,9 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   const intraday = useHourly || useFine;
 
   // Last 24 hours of trades from the deepest pool, for the health check of a token still trading.
-  if ((empty.token.volume24hUsd ?? 0) >= T.health.minVolumeUsd && candidates[0]) {
+  // It runs alongside everything below.
+  const recentDone = (async () => {
+    if ((empty.token.volume24hUsd ?? 0) < T.health.minVolumeUsd || !candidates[0]) return;
     const rFrom = nowSec - DAY;
     const rTo = nowSec - 300;
     const recent: Trade[] = [];
@@ -292,14 +294,14 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
         : cov(rFirst);
       if (rFirst.ok) empty.recentTrades = { from: rFrom, to: rTo, trades: recent, complete: rComplete };
     }
-  }
+  })();
 
   const detection = removeSpikes(useHourly ? hourly : useFine ? empty.candles.fine : daily).candles;
   const windowSec = intraday ? T.collapseWindowHours * HOUR : DAY;
   const found = locateCollapse(detection, windowSec);
   if (!found?.deathT || !found.windowStart || found.drop < T.sharpDrop * 0.6) {
     coverage.trades = { status: "missing", endpoint: `/onchain/networks/${net}/pools/{pool}/trades/range`, note: "No sharp collapse to investigate." };
-    await attachLiquidity(empty, net, candidates, null);
+    await Promise.all([recentDone, attachLiquidity(empty, net, candidates, null)]);
     return empty;
   }
 
@@ -320,93 +322,103 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   const tradePools = activePools.length ? activePools : [primary];
   empty.primaryPool = tradePools[0]!.address;
 
+  // Steps 5 to 8 don't depend on each other, so they run at the same time.
+  const liquidityDone = attachLiquidity(empty, net, candidates, from);
+
   // 5. Five-minute candles across the collapse window, from the busiest pool at that time
-  if (useHourly) {
-    const fineRes = await cg.getPoolOhlcv(net, tradePools[0]!.address, "minute", { aggregate: 5, limit: 300, beforeTimestamp: found.windowStart + windowSec + 2 * HOUR, token: address });
+  const fineBefore = found.windowStart + windowSec + 2 * HOUR;
+  const fineDone = (async () => {
+    if (!useHourly) return;
+    const fineRes = await cg.getPoolOhlcv(net, tradePools[0]!.address, "minute", { aggregate: 5, limit: 300, beforeTimestamp: fineBefore, token: address });
     empty.candles.fine = clean(candlesOf(fineRes));
     coverage.ohlcvFine = cov(fineRes, empty.candles.fine.length);
-  }
+  })();
 
   // 6. Trades in the evidence window from every pool that traded then (paginated, bounded overall).
   //    A busy crash can have more small trades than the page limit allows, and a partial list
   //    misses whole stretches of the window. Then fetch again counting only larger trades, which
   //    is where concentrated selling shows up anyway.
-  let trades: Trade[] = [];
-  let complete = false;
-  let minUsd: number = T.minTradeUsd;
-  let firstTradeRes: CgResult<unknown> | null = null;
-  for (const threshold of [T.minTradeUsd, T.busyWindowMinTradeUsd]) {
-    minUsd = threshold;
-    trades = [];
-    complete = true;
-    let pagesLeft = T.maxTradePages;
-    for (const pool of tradePools) {
-      let cursor: string | undefined;
-      let poolDone = false;
-      while (pagesLeft > 0) {
-        pagesLeft--;
-        const r = await cg.getPoolTradesRange(net, pool.address, from, to, { minUsd: threshold, cursor, token: address });
-        if (!firstTradeRes || (!firstTradeRes.ok && r.ok)) firstTradeRes = r;
-        if (!r.ok) break;
-        trades.push(...tradesOf(r.data, address));
-        cursor = r.data.meta?.next_cursor ?? undefined;
-        if (!cursor) {
-          poolDone = true;
-          break;
+  const tradesDone = (async () => {
+    let trades: Trade[] = [];
+    let complete = false;
+    let minUsd: number = T.minTradeUsd;
+    let firstTradeRes: CgResult<unknown> | null = null;
+    for (const threshold of [T.minTradeUsd, T.busyWindowMinTradeUsd]) {
+      minUsd = threshold;
+      trades = [];
+      complete = true;
+      let pagesLeft = T.maxTradePages;
+      for (const pool of tradePools) {
+        let cursor: string | undefined;
+        let poolDone = false;
+        while (pagesLeft > 0) {
+          pagesLeft--;
+          const r = await cg.getPoolTradesRange(net, pool.address, from, to, { minUsd: threshold, cursor, token: address });
+          if (!firstTradeRes || (!firstTradeRes.ok && r.ok)) firstTradeRes = r;
+          if (!r.ok) break;
+          trades.push(...tradesOf(r.data, address));
+          cursor = r.data.meta?.next_cursor ?? undefined;
+          if (!cursor) {
+            poolDone = true;
+            break;
+          }
         }
+        if (!poolDone) complete = false;
       }
-      if (!poolDone) complete = false;
+      if (complete || !firstTradeRes?.ok) break;
     }
-    if (complete || !firstTradeRes?.ok) break;
-  }
-  if (firstTradeRes) {
-    coverage.trades = firstTradeRes.ok
-      ? {
-          status: trades.length === 0 ? "empty" : complete ? "ok" : "partial",
-          endpoint: firstTradeRes.endpoint,
-          fetchedAt: firstTradeRes.fetchedAt,
-          count: trades.length,
-          note: [
-            minUsd > T.minTradeUsd ? `Trades over $${minUsd.toLocaleString("en-US")} only; the window was too busy to fetch every trade.` : null,
-            complete ? (tradePools.length > 1 ? `From ${tradePools.length} pools.` : null) : `Stopped after ${T.maxTradePages} pages of trades over $${minUsd.toLocaleString("en-US")}.`,
-          ].filter(Boolean).join(" ") || undefined,
-        }
-      : cov(firstTradeRes);
-  }
-  if (firstTradeRes?.ok) empty.collapseTrades = { from, to, trades, complete };
+    if (firstTradeRes) {
+      coverage.trades = firstTradeRes.ok
+        ? {
+            status: trades.length === 0 ? "empty" : complete ? "ok" : "partial",
+            endpoint: firstTradeRes.endpoint,
+            fetchedAt: firstTradeRes.fetchedAt,
+            count: trades.length,
+            note: [
+              minUsd > T.minTradeUsd ? `Trades over $${minUsd.toLocaleString("en-US")} only; the window was too busy to fetch every trade.` : null,
+              complete ? (tradePools.length > 1 ? `From ${tradePools.length} pools.` : null) : `Stopped after ${T.maxTradePages} pages of trades over $${minUsd.toLocaleString("en-US")}.`,
+            ].filter(Boolean).join(" ") || undefined,
+          }
+        : cov(firstTradeRes);
+    }
+    if (firstTradeRes?.ok) empty.collapseTrades = { from, to, trades, complete };
+  })();
 
   // 7. Trades in the first minutes after the first pool opened: who bought before most people
   //    could have known about it. Their share of the collapse selling is a separate signal.
-  const launchPool = [...candidates].filter((p) => p.createdAt !== null).sort((a, b) => a.createdAt! - b.createdAt!)[0];
-  if (launchPool) {
-    const lFrom = launchPool.createdAt!;
-    const lTo = Math.min(lFrom + T.launchWindowMinutes * 60, nowSec - 300);
-    if (lTo > lFrom) {
-      const launchTrades: Trade[] = [];
-      let lCursor: string | undefined;
-      let lComplete = false;
-      let lFirst: CgResult<TradesResponse> | null = null;
-      for (let page = 0; page < T.maxLaunchTradePages; page++) {
-        const r = await cg.getPoolTradesRange(net, launchPool.address, lFrom, lTo, { minUsd: T.minTradeUsd, cursor: lCursor, token: address });
-        lFirst ??= r;
-        if (!r.ok) break;
-        launchTrades.push(...tradesOf(r.data, address));
-        lCursor = r.data.meta?.next_cursor ?? undefined;
-        if (!lCursor) {
-          lComplete = true;
-          break;
+  const launchDone = (async () => {
+    const launchPool = [...candidates].filter((p) => p.createdAt !== null).sort((a, b) => a.createdAt! - b.createdAt!)[0];
+    if (launchPool) {
+      const lFrom = launchPool.createdAt!;
+      const lTo = Math.min(lFrom + T.launchWindowMinutes * 60, nowSec - 300);
+      if (lTo > lFrom) {
+        const launchTrades: Trade[] = [];
+        let lCursor: string | undefined;
+        let lComplete = false;
+        let lFirst: CgResult<TradesResponse> | null = null;
+        for (let page = 0; page < T.maxLaunchTradePages; page++) {
+          const r = await cg.getPoolTradesRange(net, launchPool.address, lFrom, lTo, { minUsd: T.minTradeUsd, cursor: lCursor, token: address });
+          lFirst ??= r;
+          if (!r.ok) break;
+          launchTrades.push(...tradesOf(r.data, address));
+          lCursor = r.data.meta?.next_cursor ?? undefined;
+          if (!lCursor) {
+            lComplete = true;
+            break;
+          }
+        }
+        if (lFirst) {
+          coverage.launchTrades = lFirst.ok
+            ? { status: launchTrades.length === 0 ? "empty" : lComplete ? "ok" : "partial", endpoint: lFirst.endpoint, fetchedAt: lFirst.fetchedAt, count: launchTrades.length }
+            : cov(lFirst);
+          if (lFirst.ok) empty.launchTrades = { from: lFrom, to: lTo, trades: launchTrades, complete: lComplete };
         }
       }
-      if (lFirst) {
-        coverage.launchTrades = lFirst.ok
-          ? { status: launchTrades.length === 0 ? "empty" : lComplete ? "ok" : "partial", endpoint: lFirst.endpoint, fetchedAt: lFirst.fetchedAt, count: launchTrades.length }
-          : cov(lFirst);
-        if (lFirst.ok) empty.launchTrades = { from: lFrom, to: lTo, trades: launchTrades, complete: lComplete };
-      }
     }
-  }
 
-  await attachLiquidity(empty, net, candidates, from);
+  })();
+
+  await Promise.all([recentDone, liquidityDone, fineDone, tradesDone, launchDone]);
   return empty;
 }
 
