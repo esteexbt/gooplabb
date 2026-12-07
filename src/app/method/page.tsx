@@ -98,7 +98,7 @@ export default function MethodPage() {
         <section className="section home-section" aria-labelledby="health">
           <h2 id="health">Checking a token that&apos;s still trading</h2>
           <p className="section-lede">Seven conditions found in tokens that collapsed, measured on this one.</p>
-          <div className="table-wrap">
+          <div className="table-wrap method-health">
             <table className="data">
               <thead>
                 <tr><th scope="col">Check</th><th scope="col">Marked Watch when</th></tr>

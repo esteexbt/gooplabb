@@ -989,8 +989,18 @@ td[data-tone] { color: var(--tone); }
   .cause-card { position: relative; top: auto; margin-bottom: 14px; }
 }
 @media (max-width: 560px) {
-  :root { --gutter: 10px; }
+  /* Text keeps the normal page margin; only cards reach out closer to the screen edge. */
+  .cause-card, .preview, .summary, .health li, .hc-demo-panel, .hc-demo-key li, .home-agent,
+  .ag-console, .ag-states li, .ag-flags, .ag-groups > section, .ag-rules li, .ag-full { margin-left: -8px; margin-right: -8px; }
   .cause-card { padding-left: 16px; padding-right: 16px; }
-  .preview, .home-agent, .hc-demo-key li, .ag-states li, .ag-groups > section, .ag-rules li, .ag-req, .ag-res { padding-left: 18px; padding-right: 18px; }
   .hc-demo-panel li { padding-left: 16px; padding-right: 16px; }
+  .ag-console { width: auto; align-self: stretch; }
+}
+
+/* Method: the health check rules sit in a centred card, like the rest of the page. */
+.method-health { max-width: 920px; margin: 0 auto; padding: 18px 32px 4px; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+.method-health table.data th:first-child, .method-health table.data td:first-child { width: 44%; }
+.method-health table.data tr:last-child td { border-bottom: 0; }
+@media (max-width: 560px) {
+  .method-health { margin-left: -8px; margin-right: -8px; padding: 14px 16px 2px; }
 }
