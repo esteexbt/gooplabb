@@ -34,3 +34,5 @@ One line each, newest last.
 - 2026-12-07: Method v0.6: daily history back to launch, launch-buyer share as a second insider-dump rule (capped at medium), 8 trade pages.
 - 2026-12-07: Method v0.7: price from SOL/USDC/USDT pools first; busy crash windows refetched with trades over $1,000 only.
 - 2026-12-07: Method v0.8: seller shares measured over the fall (±1 h), full pool list fetched.
+- 2026-12-07: Method v0.9: developer address selling 10%+ of the fall is an insider dump; inconclusive reports say what was seen.
+- 2026-12-07: Method v1.0: health check (7 checks with sourced precedents) for alive, dying and very young tokens. Gooplabb now covers dead, dying and live tokens.

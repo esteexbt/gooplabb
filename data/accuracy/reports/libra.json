@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:07:39.027Z",
-  "collectedAt": "2026-12-07T05:07:11.684Z",
+  "generatedAt": "2026-12-07T05:25:42.574Z",
+  "collectedAt": "2026-12-07T05:25:08.309Z",
   "synthetic": false,
   "token": {
     "address": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
@@ -27,72 +27,72 @@
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:07:13.371Z"
+      "fetchedAt": "2026-12-07T05:25:11.301Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:07:13.371Z",
+      "fetchedAt": "2026-12-07T05:25:11.301Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:07:14.391Z"
+      "fetchedAt": "2026-12-07T05:25:13.302Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:07:15.569Z",
+      "fetchedAt": "2026-12-07T05:25:14.138Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:07:15.588Z",
+      "fetchedAt": "2026-12-07T05:25:14.466Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:07:15.646Z",
+      "fetchedAt": "2026-12-07T05:25:13.757Z",
       "count": 96
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:07:16.094Z",
+      "fetchedAt": "2026-12-07T05:25:15.338Z",
       "count": 120
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:07:17.710Z",
+      "fetchedAt": "2026-12-07T05:25:16.707Z",
       "count": 694
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:07:18.324Z",
+      "fetchedAt": "2026-12-07T05:25:17.214Z",
       "count": 97
     },
     "trades": {
       "status": "partial",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:07:19.278Z",
+      "fetchedAt": "2026-12-07T05:25:18.325Z",
       "count": 2400,
       "note": "Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     },
     "launchTrades": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:07:37.515Z",
+      "fetchedAt": "2026-12-07T05:25:41.035Z",
       "count": 0
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:07:37.517Z",
+      "fetchedAt": "2026-12-07T05:25:41.038Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
@@ -101,7 +101,7 @@
     "cls": "inconclusive",
     "confidence": null,
     "headline": "Sharp collapse, no single culprit",
-    "explanation": "Price fell 94% around 15 Feb 2025, 03:40 UTC. Selling was spread across 1204 wallets, and the three biggest made only 13% of it, so no small group explains the fall.",
+    "explanation": "Price fell 94% around 15 Feb 2025, 03:40 UTC. 1204 wallets sold $26.08M in the 8 hours of the fall, and the three biggest made only 13% of it, so no small group explains it. The developer address didn't sell during it. Not every trade in the fall could be fetched, so a large seller may be missing.",
     "timeOfDeath": 1739590800,
     "deathPrecision": "minute"
   },
@@ -5811,7 +5811,7 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.4899189814814815,
+      "value": 0.5024537037037037,
       "display": "12 h",
       "kind": "observed",
       "sources": [
@@ -5847,7 +5847,7 @@
     },
     {
       "id": "dev_sold",
-      "label": "Developer address sold around the collapse",
+      "label": "Developer address sold during the fall",
       "value": 0,
       "display": "Nothing",
       "kind": "observed",
@@ -5855,6 +5855,7 @@
         "trades",
         "info"
       ],
+      "rule": "Insider dump: 10% or more of the selling, and at least $5,000",
       "supportsVerdict": false,
       "tone": "good"
     },

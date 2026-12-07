@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:09:42.475Z",
-  "collectedAt": "2026-12-07T05:08:42.682Z",
+  "generatedAt": "2026-12-07T05:27:22.334Z",
+  "collectedAt": "2026-12-07T05:26:56.852Z",
   "synthetic": false,
   "token": {
     "address": "F6s6hxSW6yWF4h5YBbW28JHLFEGXKYbEmungaTPtpump",
@@ -10,89 +10,89 @@
     "symbol": "DORAE",
     "hiddenChars": false,
     "imageUrl": "https://assets.geckoterminal.com/mrsliy78dps7rmnzedma92n1kvfe",
-    "priceUsd": 0.00003112135482,
-    "reserveUsd": 16803.26402845404,
-    "volume24hUsd": 199.95054429673,
-    "lastTradeAt": 1796619601
+    "priceUsd": 0.00003126490047,
+    "reserveUsd": 16932.747049618432,
+    "volume24hUsd": 201.22886956783,
+    "lastTradeAt": 1796620991
   },
   "primaryPool": {
     "address": "9zoEJNgAtYHQmFmW9PambM8Cw3meTuxrmfsh8NPAzjJk",
     "name": "DORAE / SOL",
     "dex": "raydium",
     "createdAt": 1719345167,
-    "reserveUsd": 25394.3589,
+    "reserveUsd": 25513.8867,
     "pairedWith": "So11111111111111111111111111111111111111112"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:08:43.305Z"
+      "fetchedAt": "2026-12-07T05:26:57.450Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:08:43.305Z",
+      "fetchedAt": "2026-12-07T05:26:57.450Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:08:45.418Z"
+      "fetchedAt": "2026-12-07T05:26:58.334Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:08:46.074Z",
+      "fetchedAt": "2026-12-07T05:26:58.474Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:08:46.850Z",
+      "fetchedAt": "2026-12-07T05:26:59.359Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:08:45.822Z",
+      "fetchedAt": "2026-12-07T05:26:58.636Z",
       "count": 114
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:08:51.151Z",
+      "fetchedAt": "2026-12-07T05:26:59.733Z",
       "count": 896
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:08:57.197Z",
+      "fetchedAt": "2026-12-07T05:27:02.274Z",
       "count": 697
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:08:58.205Z",
+      "fetchedAt": "2026-12-07T05:27:02.767Z",
       "count": 193
     },
     "trades": {
       "status": "partial",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:09:03.795Z",
+      "fetchedAt": "2026-12-07T05:27:03.862Z",
       "count": 2400,
       "note": "Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     },
     "launchTrades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:09:40.897Z",
+      "fetchedAt": "2026-12-07T05:27:21.024Z",
       "count": 89
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:09:40.897Z",
+      "fetchedAt": "2026-12-07T05:27:21.025Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
@@ -101,7 +101,7 @@
     "cls": "inconclusive",
     "confidence": null,
     "headline": "Sharp collapse, no single culprit",
-    "explanation": "Price fell 99% around 26 Jun 2024, 06:10 UTC. Selling was spread across 299 wallets, and the three biggest made only 17% of it, so no small group explains the fall.",
+    "explanation": "Price fell 99% around 26 Jun 2024, 06:10 UTC. 299 wallets sold $6.58M in the 4 hours of the fall, and the three biggest made only 17% of it, so no small group explains it. The developer address sold $157.3K (2%). Wallets that bought at launch made 5% of the selling. Not every trade in the fall could be fetched, so a large seller may be missing.",
     "timeOfDeath": 1719382200,
     "deathPrecision": "minute"
   },
@@ -134,10 +134,10 @@
   "stats": {
     "peakPrice": 1.0862623373560238,
     "peakAt": 1719374400,
-    "currentPrice": 0.00003112135482,
-    "drawdown": 0.9999713500562896,
+    "currentPrice": 0.00003126490047,
+    "drawdown": 0.9999712179098963,
     "launchedAt": 1719342000,
-    "lifespanDays": 894.4166782407408
+    "lifespanDays": 894.4327662037037
   },
   "series": {
     "resolution": "hour",
@@ -5783,7 +5783,7 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9999713500562896,
+      "value": 0.9999712179098963,
       "display": "over 99.9%",
       "kind": "derived",
       "sources": [
@@ -5822,7 +5822,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.000006942871257128317,
+      "value": 0.000006944639234605567,
       "display": "under 0.1%",
       "kind": "derived",
       "sources": [
@@ -5835,8 +5835,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.006724537037037037,
-      "display": "10 min",
+      "value": 0.002905092592592593,
+      "display": "4 min",
       "kind": "observed",
       "sources": [
         "token"
@@ -5885,14 +5885,15 @@
     },
     {
       "id": "dev_sold",
-      "label": "Developer address sold around the collapse",
+      "label": "Developer address sold during the fall",
       "value": 157316.44101559368,
-      "display": "$157.3K",
+      "display": "$157.3K (2% of all selling)",
       "kind": "observed",
       "sources": [
         "trades",
         "info"
       ],
+      "rule": "Insider dump: 10% or more of the selling, and at least $5,000",
       "supportsVerdict": false,
       "tone": "bad"
     },
@@ -5911,7 +5912,7 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.597398,
+      "value": 0.597417,
       "display": "59.7%",
       "kind": "observed",
       "sources": [

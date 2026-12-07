@@ -15,4 +15,4 @@ Gooplabb was run on 10 Solana tokens whose cause of death is documented in publi
 | USDC (control) | Still alive | Still alive | – | correct | [link](https://www.coingecko.com/en/coins/usdc) |
 | cbBTC (control) | Still alive | Still alive | – | correct | [link](https://www.coindesk.com/price/cbbtc) |
 
-Ran 2026-12-07 with method v0.8. Data by Coingecko API.
+Ran 2026-12-07 with method v0.9. Data by Coingecko API.

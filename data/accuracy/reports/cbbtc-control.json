@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:11:48.041Z",
-  "collectedAt": "2026-12-07T05:11:37.710Z",
+  "generatedAt": "2026-12-07T05:28:36.528Z",
+  "collectedAt": "2026-12-07T05:28:29.642Z",
   "synthetic": false,
   "token": {
     "address": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
@@ -10,64 +10,64 @@
     "symbol": "cbBTC",
     "hiddenChars": false,
     "imageUrl": "https://coin-images.coingecko.com/coins/images/40143/large/cbbtc.webp?1726136727",
-    "priceUsd": 47473.6072625094,
-    "reserveUsd": 9300358.098851133,
-    "volume24hUsd": 60601418.9545892,
-    "lastTradeAt": 1796620016
+    "priceUsd": 48019.3913212605,
+    "reserveUsd": 9116305.121081112,
+    "volume24hUsd": 61379675.2603341,
+    "lastTradeAt": 1796621042
   },
   "primaryPool": {
     "address": "7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r",
     "name": "cbBTC / USDC",
     "dex": "meteora",
     "createdAt": 1731019080,
-    "reserveUsd": 1476417.3488,
+    "reserveUsd": 1483105.4141,
     "pairedWith": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:11:38.141Z"
+      "fetchedAt": "2026-12-07T05:28:30.114Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:11:38.141Z",
+      "fetchedAt": "2026-12-07T05:28:30.114Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:11:39.086Z"
+      "fetchedAt": "2026-12-07T05:28:31.155Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:11:40.140Z",
+      "fetchedAt": "2026-12-07T05:28:32.066Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:11:41.204Z",
+      "fetchedAt": "2026-12-07T05:28:32.186Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:11:39.845Z",
+      "fetchedAt": "2026-12-07T05:28:32.065Z",
       "count": 110
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:11:41.645Z",
+      "fetchedAt": "2026-12-07T05:28:32.576Z",
       "count": 687
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:11:46.509Z",
+      "fetchedAt": "2026-12-07T05:28:34.613Z",
       "count": 1000
     },
     "trades": {
@@ -78,7 +78,7 @@
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:11:46.656Z",
+      "fetchedAt": "2026-12-07T05:28:35.318Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
@@ -114,10 +114,10 @@
   "stats": {
     "peakPrice": 126042.80659734822,
     "peakAt": 1759773600,
-    "currentPrice": 47473.6072625094,
-    "drawdown": 0.6233532992155049,
+    "currentPrice": 48019.3913212605,
+    "drawdown": 0.619023150804143,
     "launchedAt": 1731019080,
-    "lifespanDays": 759.2700925925926
+    "lifespanDays": 759.2819675925925
   },
   "series": {
     "resolution": "day",
@@ -5613,10 +5613,10 @@
       {
         "t": 1796601600,
         "o": 46372.19281948114,
-        "h": 47673.69013606531,
+        "h": 48029.84394525849,
         "l": 45762.83110807793,
-        "c": 47473.60726250938,
-        "v": 6975583.559329422
+        "c": 48019.391321260446,
+        "v": 7478094.894073433
       }
     ]
   },
@@ -5642,8 +5642,8 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.6233532992155049,
-      "display": "62.3%",
+      "value": 0.619023150804143,
+      "display": "61.9%",
       "kind": "derived",
       "sources": [
         "ohlcvHourly",
@@ -5681,7 +5681,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.48266710084130005,
+      "value": 0.48347772901923125,
       "display": "48.3%",
       "kind": "derived",
       "sources": [
@@ -5694,7 +5694,7 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.0033796296296296296,
+      "value": 0.003171296296296296,
       "display": "5 min",
       "kind": "observed",
       "sources": [
@@ -5718,8 +5718,8 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.546922,
-      "display": "54.7%",
+      "value": 0.546256,
+      "display": "54.6%",
       "kind": "observed",
       "sources": [
         "info"
@@ -5760,8 +5760,8 @@
         "top_holder"
       ],
       "facts": [
-        "Sold $4.66B over the token's life, realised PnL $240.74M",
-        "Holds 0.33% of supply now"
+        "Sold $4.66B over the token's life, realised PnL $240.70M",
+        "Holds 0.27% of supply now"
       ],
       "label": null
     },
@@ -5771,7 +5771,7 @@
         "top_seller_lifetime"
       ],
       "facts": [
-        "Sold $530.82M over the token's life, realised PnL $15.82M"
+        "Sold $530.86M over the token's life, realised PnL $15.83M"
       ],
       "label": null
     },

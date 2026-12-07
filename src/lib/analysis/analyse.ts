@@ -1,5 +1,6 @@
 import { date, dateTime, duration, pct, price, usd } from "@/lib/format";
 import { METHOD_VERSION, THRESHOLDS as T } from "./config";
+import { healthChecks } from "./health";
 import { clean, dailyVolumes, evidenceWindow, fallWindow, firstBelow, locateCollapse, refineDeath, removeSpikes } from "./series";
 import type {
   StoryStep,
@@ -87,6 +88,8 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       series: { resolution: hourly.length ? "hour" : "day", candles: hourly.length ? hourly : daily },
       events: [],
       signals: [],
+      // Too young to judge a life, but not too young to check what it looks like right now.
+      health: summarise(healthChecks(d, nowSec)),
       wallets: [],
       gaps,
     };
@@ -194,7 +197,9 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
   const enoughSelling = status !== "alive" && totalSellUsd !== null && totalSellUsd >= T.insider.minSellUsd && col.drop >= T.insider.minDrop;
   const top3Match = enoughSelling && top3Share !== null && top3Share >= T.insider.top3Share;
   const launchMatch = enoughSelling && launchShare !== null && launchShare >= T.insider.launchBuyerShare;
-  const insiderMatch = top3Match || launchMatch;
+  const devShare = devSoldUsd !== null && totalSellUsd ? devSoldUsd / totalSellUsd : null;
+  const devMatch = enoughSelling && devSoldUsd !== null && devShare !== null && devSoldUsd >= T.insider.devMinUsd && devShare >= T.insider.devShare;
+  const insiderMatch = top3Match || launchMatch || devMatch;
   const bleedMatch =
     status !== "alive" && drawdown >= T.bleed.drawdown && col.drop < T.bleed.maxSharpDrop &&
     daysToNinety !== null && daysToNinety >= T.bleed.minDaysToNinety;
@@ -207,7 +212,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     cls = "still_alive";
     confidence = null;
     headline = "Still alive";
-    explanation = `Trading at ${pct(1 - drawdown)} of its peak price, with recent volume at ${pct(volRatio)} of its busiest day. Gooplabb only names a cause of death once a token has fallen at least ${pct(T.status.dyingDrawdown)}.`;
+    explanation = `Trading at ${pct(1 - drawdown)} of its peak price, with recent volume at ${pct(volRatio)} of its busiest day. The health check below shows whether it has any of the conditions seen in tokens that collapsed.`;
   } else if (rugMatch) {
     cls = "rug_pull";
     supports.add("removal_share").add("removers").add("collapse_drop");
@@ -233,6 +238,20 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       const overlap = sellers!.slice(0, 3).some((w) => w.wallet === dev || d.topHolders?.some((x) => x.address === w.wallet));
       confidence = top3Share! >= T.insider.strongTop3Share && d.collapseTrades?.complete && intraday ? "high" : "medium";
       explanation = `Three wallets sold ${pct(top3Share)} of everything sold in the ${fallHours} hour${fallHours === 1 ? "" : "s"} of the fall (${usd(top3Usd)} of ${usd(totalSellUsd)}), and price fell ${pct(col.drop)}.${overlap ? " At least one of them is the developer address or a top holder." : ""}`;
+      if (launchMatch) {
+        supports.add("launch_buyer_share");
+        explanation += ` ${launchSellers} ${early} sold ${pct(launchShare)} of it.`;
+      }
+      if (devMatch) {
+        supports.add("dev_sold");
+        explanation += ` The developer address sold ${usd(devSoldUsd)} of it.`;
+      }
+    } else if (devMatch) {
+      // The developer address selling into the fall is direct evidence, even when panic selling
+      // from many other wallets keeps it from being most of the volume.
+      supports.add("dev_sold");
+      confidence = devShare! >= 0.3 && d.collapseTrades?.complete && intraday ? "high" : "medium";
+      explanation = `The developer address sold ${usd(devSoldUsd)} during the ${fallHours}-hour fall, ${pct(devShare)} of all selling (${usd(totalSellUsd)} from ${sellers!.length} wallets), and price fell ${pct(col.drop)}. The rest came from many wallets selling at once.`;
       if (launchMatch) {
         supports.add("launch_buyer_share");
         explanation += ` ${launchSellers} ${early} sold ${pct(launchShare)} of it.`;
@@ -271,7 +290,11 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       explanation = `Price fell ${pct(col.drop)} around ${deathPrecision === "day" ? date(deathT) : dateTime(deathT)}, but only ${usd(totalSellUsd)} of selling was recorded then. That is too little to point at anyone; the pool was likely too thin for prices to hold.`;
     } else if (col.drop >= T.sharpDrop) {
       headline = "Sharp collapse, no single culprit";
-      explanation = `Price fell ${pct(col.drop)} around ${deathPrecision === "day" ? date(deathT) : dateTime(deathT)}. Selling was spread across ${sellers!.length} wallets, and the three biggest made only ${pct(top3Share)} of it, so no small group explains the fall.`;
+      // Say what was seen, not only that it didn't add up to a cause.
+      explanation = `Price fell ${pct(col.drop)} around ${deathPrecision === "day" ? date(deathT) : dateTime(deathT)}. ${sellers!.length} wallets sold ${usd(totalSellUsd)} in the ${fallHours} hour${fallHours === 1 ? "" : "s"} of the fall, and the three biggest made only ${pct(top3Share)} of it, so no small group explains it.`;
+      if (dev && devSoldUsd !== null) explanation += devSoldUsd > 0 ? ` The developer address sold ${usd(devSoldUsd)} (${pct(devShare)}).` : " The developer address didn't sell during it.";
+      if (launchShare !== null && launchShare > 0) explanation += ` Wallets that bought at launch made ${pct(launchShare)} of the selling.`;
+      if (d.collapseTrades && !d.collapseTrades.complete) explanation += " Not every trade in the fall could be fetched, so a large seller may be missing.";
     } else {
       headline = status === "dead" ? "Dead, cause unclear" : `Down ${pct(drawdown)}, cause unclear`;
       explanation = "The signals point in different directions, so Gooplabb won't name a cause. The evidence below shows what was measured.";
@@ -333,7 +356,16 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       rule: `Insider dump: ${pct(T.insider.launchBuyerShare)} or more, with at least ${usd(T.insider.minSellUsd)} sold`,
       tone: (totalSellUsd ?? 0) < T.insider.minSellUsd ? "neutral" : undefined,
     });
-  if (tradesSeen && devSoldUsd !== null) add({ id: "dev_sold", label: "Developer address sold around the collapse", value: devSoldUsd, display: devSoldUsd > 0 ? usd(devSoldUsd) : "Nothing", kind: "observed", sources: ["trades", "info"] });
+  if (tradesSeen && devSoldUsd !== null)
+    add({
+      id: "dev_sold",
+      label: "Developer address sold during the fall",
+      value: devSoldUsd,
+      display: devSoldUsd > 0 ? `${usd(devSoldUsd)}${devShare ? ` (${pct(devShare)} of all selling)` : ""}` : "Nothing",
+      kind: "observed",
+      sources: ["trades", "info"],
+      rule: `Insider dump: ${pct(T.insider.devShare)} or more of the selling, and at least ${usd(T.insider.devMinUsd)}`,
+    });
   if (holdersChange !== null) add({ id: "holders_change", label: "Holders now vs peak", value: holdersChange, display: `${holdersNow!.toLocaleString("en-US")} (${holdersChange >= 0 ? "+" : ""}${pct(holdersChange)})`, kind: "derived", sources: ["holdersChart"] });
   const lookalike = lookalikeChars(`${d.token.symbol} ${d.token.name}`);
   if (d.token.hiddenChars)
@@ -386,6 +418,9 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       ? { resolution: "hour" as const, candles: hourly }
       : { resolution: daily.length ? ("day" as const) : ("hour" as const), candles: daily.length ? daily : hourly };
 
+  // Warning signs for a token that's still trading (alive or dying). A dead token gets none.
+  const health = status === "dead" ? null : summarise(healthChecks(d, nowSec));
+
   return {
     ...base,
     status,
@@ -412,6 +447,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
       removers,
       top3Share,
       launchShare,
+      devShare,
       daysToNinety,
       drawdown,
       volRatio,
@@ -430,6 +466,7 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
     series: seriesOut,
     events,
     signals,
+    health,
     wallets,
     gaps,
   };
@@ -438,6 +475,10 @@ export function analyse(d: Dossier, now: Date = new Date(d.collectedAt)): Report
 // ---- helpers --------------------------------------------------------------
 
 const dev0 = (d: Dossier) => d.info?.developerAddress ?? null;
+
+function summarise(checks: ReturnType<typeof healthChecks>): Report["health"] {
+  return { checks, watch: checks.filter((c) => c.flag === "watch").length, known: checks.filter((c) => c.flag !== "unknown").length };
+}
 
 /** The first candle after `after` that closed at or below `level`. */
 function firstCloseAtOrBelow(series: Candle[], after: number, level: number): number | null {
@@ -582,6 +623,7 @@ const SOURCE_NAMES: Record<SourceKey, string> = {
   ohlcvFine: "5-minute prices",
   trades: "Trades around the collapse",
   launchTrades: "Trades in the first minutes",
+  recentTrades: "Trades in the last 24 hours",
   liquidity: "Liquidity events",
   topHolders: "Top holders",
   topTraders: "Top traders",
@@ -642,6 +684,7 @@ function buildStory(x: {
   removers: number | null;
   top3Share: number | null;
   launchShare: number | null;
+  devShare: number | null;
   daysToNinety: number | null;
   drawdown: number;
   volRatio: number | null;
@@ -669,7 +712,8 @@ function buildStory(x: {
     let text = `The price fell ${pct(x.drop)} ${x.useHourly ? `within ${T.collapseWindowHours} hours` : "in a single day"}.`;
     if (x.cls === "rug_pull" && x.removedNear) text += ` In the same hours, ${usd(x.removedNear)} of liquidity was pulled by ${x.removers === 1 ? "one wallet" : `${x.removers} wallets`}.`;
     if (x.cls === "insider_dump" && x.top3Share && x.top3Share >= T.insider.top3Share) text += ` Three wallets made ${pct(x.top3Share)} of the selling.`;
-    else if (x.cls === "insider_dump" && x.launchShare) text += ` Wallets that bought at launch made ${pct(x.launchShare)} of the selling.`;
+    else if (x.cls === "insider_dump" && x.devShare && x.devShare >= T.insider.devShare) text += ` The developer address made ${pct(x.devShare)} of the selling.`;
+    else if (x.cls === "insider_dump" && x.launchShare && x.launchShare >= T.insider.launchBuyerShare) text += ` Wallets that bought at launch made ${pct(x.launchShare)} of the selling.`;
     steps.push({ stage: "collapse", label: "Collapse", t: x.deathT, text });
   } else if (x.cls === "slow_bleed" && x.daysToNinety) {
     steps.push({ stage: "decline", label: "Decline", t: null, text: `There was no single crash. It lost value steadily and took ${Math.round(x.daysToNinety)} days to fall 90%.` });

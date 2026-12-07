@@ -1,4 +1,4 @@
-# Gooplabb methodology, v0.8
+# Gooplabb methodology, v1.0
 
 Every report records the method version it was made with. When a rule or threshold changes, the version changes. All thresholds live in `src/lib/analysis/config.ts`.
 
@@ -26,7 +26,7 @@ Every report records the method version it was made with. When a rule or thresho
 | Verdict | Rule | High confidence when |
 |---|---|---|
 | Liquidity pull | 50%+ of all liquidity ever added removed in the evidence window, by 1 or 2 wallets, and price fell 60%+ | 80%+ removed, liquidity history complete, hourly data |
-| Insider dump | Price fell 50%+ with at least $1,000 sold during the fall (from an hour before the sharpest drop began to an hour after the time of death), and either the top 3 sellers made 50%+ of sell volume, or wallets that bought in the first 15 minutes after launch made 50%+ of it | Top 3 share 70%+, trades complete, hourly data. Capped at medium without liquidity data. When only the launch-buyer rule matches, never above medium: those wallets are linked by timing alone |
+| Insider dump | Price fell 50%+ with at least $1,000 sold during the fall (from an hour before the sharpest drop began to an hour after the time of death), and one of these: the top 3 sellers made 50%+ of sell volume; wallets that bought in the first 15 minutes after launch made 50%+ of it; or the developer address (as CoinGecko lists it) sold 10%+ of it and at least $5,000 | Top 3 share 70%+, trades complete, hourly data. Capped at medium without liquidity data. When only the launch-buyer rule matches, never above medium: those wallets are linked by timing alone |
 | Slow bleed | 90%+ below peak, no collapse window fell 40% or more, and it took 7+ days to reach -90% | 97%+ below peak and 14+ days to -90% |
 | Faded out | 70%+ below peak, recent volume 10% or less of the busiest day, no sharp fall, no concentrated selling or liquidity pull | Never high in v0.1 |
 | Inconclusive | Nothing above fits, or a sharp collapse happened but trades and liquidity data were unavailable | n/a |
@@ -38,8 +38,24 @@ Every report records the method version it was made with. When a rule or thresho
 - **Look-alike letters.** A ticker or name using Cyrillic or Greek letters that look Latin (for example USDT with a Cyrillic S) is flagged.
 - **Thin trading.** If less than $1,000 was sold around a sharp collapse, the report says the move happened on thin trading instead of naming sellers.
 
+## Health check (tokens still trading)
+
+A token that is alive or dying, or too young to judge, gets seven checks. Each is a condition that was present in a documented collapse, measured on this token. A check is marked "Watch" when the condition is present, "Clear" when it isn't, and "No data" when CoinGecko has nothing to measure. Where a documented collapse shows why the condition matters, it's cited with its source. The checks describe the token as it is now. They don't predict what it will do, and they aren't advice.
+
+| Check | Watch when |
+|---|---|
+| Who holds it | Top 10 wallets hold 50%+ of supply (these can include pools and exchanges) |
+| The developer's share | The developer address, as CoinGecko lists it, holds 5%+ |
+| What the code allows | Mint or freeze authority is still active |
+| How deep the pools are | Liquidity is under 2% of market cap |
+| Who is selling now | Three wallets made 50%+ of the last 24 hours' selling, with at least $1,000 sold |
+| Liquidity leaving | 25%+ of liquidity removed in the last 7 days (PumpSwap and Meteora DAMM v2 only) |
+| Holders coming or going | Holders down 10%+ over 30 days |
+
 ## Changes
 
+- v1.0 (7 Dec 2026): health check for tokens that are still trading. Adds one call for the last 24 hours of trades.
+- v0.9 (7 Dec 2026): the developer address selling 10% or more of everything sold during the fall (and at least $5,000) is enough for an insider dump on its own. It's direct evidence, and in a crash the developer's sale is often outnumbered by panic selling from hundreds of wallets. When no cause is named, the report now says what it did see: how much was sold, by how many wallets, whether the developer sold, and whether some trades couldn't be fetched.
 - v0.8 (7 Dec 2026): who sold is measured over the fall itself, from an hour before the sharpest drop began to an hour after the time of death, instead of 6 hours either side. After a crash, hours of panic selling and bots buried the wallet that caused it. Pools now come from the token's full pool list, not just its top three, so an old pool where a token died is found. Found by the accuracy test: Doraemon's single big seller was lost in a 12-hour window, and DJT's crash pool wasn't in the top three.
 - v0.7 (7 Dec 2026): prices come from pools paired with SOL, USDC or USDT when the token has any; a pool paired with another small token can show a fake peak. When a crash window has more trades than the page limit, trades are fetched again counting only those over $1,000, so the list covers the whole window instead of one stretch of it. Found by the accuracy test: DJT's peak was read from a DJT / TrumpBucks pool five months after its real crash, and Ralph's crash window was cut off.
 - v0.6 (7 Dec 2026): daily prices are fetched back to the pool's launch (six months per call, up to 2.5 years) instead of one year, so a token that died long ago is judged on its death. Trades in the first 15 minutes after launch are fetched, and a dump counts as an insider dump when those early buyers did most of the collapse selling. Up to 8 pages of collapse trades instead of 4. Found by the accuracy test: LIBRA and Doraemon were read from their afterlife, and Hawk Tuah and WOLF were dumped through hundreds of wallets, which the top-3 rule can't see.

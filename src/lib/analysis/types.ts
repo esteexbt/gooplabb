@@ -55,6 +55,7 @@ export type SourceKey =
   | "ohlcvFine"
   | "trades"
   | "launchTrades"
+  | "recentTrades"
   | "liquidity"
   | "topHolders"
   | "topTraders"
@@ -96,6 +97,8 @@ export interface Dossier {
     imageUrl: string | null;
     priceUsd: number | null;
     reserveUsd: number | null;
+    /** Market cap, or fully diluted value when CoinGecko has no market cap. */
+    marketCapUsd?: number | null;
     volume24hUsd: number | null;
     lastTradeAt: Unix | null;
   };
@@ -113,6 +116,8 @@ export interface Dossier {
   candles: { daily: Candle[]; hourly: Candle[]; fine: Candle[] };
   /** Trades in the collapse window, if fetched. */
   collapseTrades: { from: Unix; to: Unix; trades: Trade[]; complete: boolean } | null;
+  /** Trades in the last 24 hours, for the health check of a token that is still trading. */
+  recentTrades?: { from: Unix; to: Unix; trades: Trade[]; complete: boolean } | null;
   /** Trades in the first minutes after the first pool opened, if fetched. */
   launchTrades?: { from: Unix; to: Unix; trades: Trade[]; complete: boolean } | null;
   liquidity: { events: LiquidityEvent[]; complete: boolean } | null;
@@ -201,6 +206,20 @@ export interface Gap {
   message: string;
 }
 
+/** One warning-sign check for a token that is still trading. */
+export interface HealthCheck {
+  id: "holders" | "developer" | "authority" | "depth" | "selling" | "liquidity" | "holder_trend";
+  /** What is being checked, in plain words. */
+  label: string;
+  /** What was measured for this token. */
+  finding: string;
+  /** "watch": the condition was present in a documented collapse. "clear": it isn't present. "unknown": no data. */
+  flag: "watch" | "clear" | "unknown";
+  /** A documented collapse where this condition mattered, shown when the flag is "watch". */
+  precedent?: { text: string; source: string; sourceLabel: string };
+  sources: SourceKey[];
+}
+
 export interface Report {
   method: string;
   chain: ChainId;
@@ -232,6 +251,8 @@ export interface Report {
   series: { resolution: "minute" | "hour" | "day"; candles: Candle[] };
   events: TimelineEvent[];
   signals: Signal[];
+  /** Warning-sign checks, for tokens that are alive or dying. Null for dead tokens. */
+  health: { checks: HealthCheck[]; watch: number; known: number } | null;
   wallets: WalletFinding[];
   gaps: Gap[];
   coverage: Partial<Record<SourceKey, Coverage>>;

@@ -1,3 +1,4 @@
+import { healthChecks } from "./health";
 import { describe, expect, it } from "vitest";
 import { analyse } from "./analyse";
 import { locateCollapse } from "./series";
@@ -158,6 +159,26 @@ describe("dumps spread over many wallets", () => {
     expect(r.verdict.cls).not.toBe("insider_dump");
   });
 
+  it("names an insider dump when the developer address sold a real part of the fall", () => {
+    const d = spread();
+    const dev = d.info!.developerAddress!;
+    const t = d.collapseTrades!.trades[0]!.t;
+    d.collapseTrades!.trades.push({ t, txHash: "dev", wallet: dev, side: "sell", usd: 30_000 }); // 20% of $150K
+    const r = analyse(d);
+    expect(r.verdict.cls).toBe("insider_dump");
+    expect(r.verdict.explanation).toMatch(/developer address sold \$30/);
+    expect(r.signals.find((s) => s.id === "dev_sold")?.supportsVerdict).toBe(true);
+  });
+
+  it("doesn't when the developer sold only a sliver", () => {
+    const d = spread();
+    const t = d.collapseTrades!.trades[0]!.t;
+    d.collapseTrades!.trades.push({ t, txHash: "dev", wallet: d.info!.developerAddress!, side: "sell", usd: 6_000 }); // 5%
+    const r = analyse(d);
+    expect(r.verdict.cls).not.toBe("insider_dump");
+    expect(r.verdict.explanation).toMatch(/developer address sold/);
+  });
+
   it("ignores wallets that only sold in the launch window", () => {
     const d = spread();
     d.launchTrades = { ...boughtAtLaunch([]), trades: Array.from({ length: 45 }, (_, i) => ({ t: 1_700_000_000 + i, txHash: `x${i}`, wallet: `W${i}`, side: "sell" as const, usd: 500 })) };
@@ -285,5 +306,60 @@ describe("young tokens", () => {
   it("says there is too little history rather than 'still alive' when only one daily candle exists", () => {
     const r = analyse(youngDossier(false));
     expect(r.status).toBe("insufficient");
+  });
+});
+
+describe("health check", () => {
+  const now = 1_800_000_000;
+  const base = () => {
+    const d = syntheticDossier("slow_bleed");
+    d.token = { ...d.token, reserveUsd: 50_000, marketCapUsd: 1_000_000 };
+    d.info = { ...d.info!, top10Pct: 0.3, developerHoldingPct: 1, mintAuthority: null, freezeAuthority: null };
+    d.recentTrades = { from: now - 86_400, to: now, trades: [], complete: true };
+    d.liquidity = { events: [], complete: true };
+    d.coverage = { ...d.coverage, liquidity: { status: "ok", endpoint: "x" } };
+    d.holdersChart = [[now - 40 * 86_400, 1000], [now - 30 * 86_400, 1000], [now, 1050]];
+    return d;
+  };
+  const byId = (d: ReturnType<typeof base>) => Object.fromEntries(healthChecks(d, now).map((c) => [c.id, c]));
+
+  it("finds nothing to watch in a healthy-looking token", () => {
+    const checks = healthChecks(base(), now);
+    expect(checks.filter((c) => c.flag === "watch")).toEqual([]);
+    expect(checks.every((c) => !c.precedent)).toBe(true);
+  });
+
+  it("flags each condition and cites a documented collapse", () => {
+    const d = base();
+    d.info = { ...d.info!, top10Pct: 0.82, developerHoldingPct: 12, mintAuthority: "Someone" };
+    d.token = { ...d.token, reserveUsd: 8_000 }; // 0.8% of market cap
+    d.recentTrades!.trades = [
+      { t: now - 100, txHash: "a", wallet: "A", side: "sell", usd: 9_000 },
+      { t: now - 90, txHash: "b", wallet: "B", side: "sell", usd: 500 },
+      { t: now - 80, txHash: "c", wallet: "C", side: "sell", usd: 400 },
+      { t: now - 70, txHash: "d", wallet: "D", side: "sell", usd: 300 },
+    ];
+    d.liquidity = { events: [{ t: now - 2 * 86_400, txHash: "r", wallet: "X", kind: "remove", usd: 20_000 }], complete: true };
+    d.holdersChart = [[now - 30 * 86_400, 1000], [now, 700]];
+    const c = byId(d);
+    for (const id of ["holders", "developer", "authority", "depth", "selling", "liquidity", "holder_trend"]) expect(c[id]!.flag).toBe("watch");
+    expect(c.holders!.precedent?.text).toMatch(/Hawk Tuah/);
+    expect(c.liquidity!.precedent?.text).toMatch(/LIBRA/);
+    expect(c.authority!.precedent).toBeUndefined(); // no documented case in the set, so none is claimed
+  });
+
+  it("says when there's no data instead of guessing", () => {
+    const d = base();
+    d.info = null;
+    d.recentTrades = null;
+    d.coverage = { ...d.coverage, liquidity: { status: "unsupported", endpoint: "x" } };
+    const c = byId(d);
+    expect(c.holders!.flag).toBe("unknown");
+    expect(c.selling!.flag).toBe("unknown");
+    expect(c.liquidity!.flag).toBe("unknown");
+  });
+
+  it("is left out of a dead token's report", () => {
+    expect(analyse(syntheticDossier("rug_pull")).health).toBeNull();
   });
 });

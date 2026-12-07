@@ -138,6 +138,7 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
     imageUrl: ta.image_url && !ta.image_url.includes("missing") ? ta.image_url : null,
     priceUsd: num(ta.price_usd),
     reserveUsd: num(ta.total_reserve_in_usd),
+    marketCapUsd: num(ta.market_cap_usd) ?? num(ta.fdv_usd),
     volume24hUsd: num(ta.volume_usd?.h24),
     lastTradeAt: toUnix(ta.last_trade_timestamp),
   };
@@ -265,6 +266,33 @@ export async function collect(chain: ChainConfig, address: string): Promise<Doss
   }
   const useFine = !useHourly && empty.candles.fine.length >= T.minCandles;
   const intraday = useHourly || useFine;
+
+  // Last 24 hours of trades from the deepest pool, for the health check of a token still trading.
+  if ((empty.token.volume24hUsd ?? 0) >= T.health.minVolumeUsd && candidates[0]) {
+    const rFrom = nowSec - DAY;
+    const rTo = nowSec - 300;
+    const recent: Trade[] = [];
+    let rCursor: string | undefined;
+    let rComplete = false;
+    let rFirst: CgResult<TradesResponse> | null = null;
+    for (let page = 0; page < 2; page++) {
+      const r = await cg.getPoolTradesRange(net, candidates[0].address, rFrom, rTo, { minUsd: T.minTradeUsd, cursor: rCursor, token: address });
+      rFirst ??= r;
+      if (!r.ok) break;
+      recent.push(...tradesOf(r.data, address));
+      rCursor = r.data.meta?.next_cursor ?? undefined;
+      if (!rCursor) {
+        rComplete = true;
+        break;
+      }
+    }
+    if (rFirst) {
+      coverage.recentTrades = rFirst.ok
+        ? { status: recent.length ? (rComplete ? "ok" : "partial") : "empty", endpoint: rFirst.endpoint, fetchedAt: rFirst.fetchedAt, count: recent.length }
+        : cov(rFirst);
+      if (rFirst.ok) empty.recentTrades = { from: rFrom, to: rTo, trades: recent, complete: rComplete };
+    }
+  }
 
   const detection = removeSpikes(useHourly ? hourly : useFine ? empty.candles.fine : daily).candles;
   const windowSec = intraday ? T.collapseWindowHours * HOUR : DAY;

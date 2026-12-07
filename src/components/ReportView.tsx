@@ -44,7 +44,9 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
 
   const deathLabel = (t: number) => (verdict.deathPrecision === "day" ? date(t) : dateTime(t));
   const venue = dexName(report.primaryPool?.dex ?? null);
+  const health = report.health;
   const sections: NavSection[] = [
+    ...(health ? [{ id: "health", label: "Health check" }] : []),
     ...(report.story.length ? [{ id: "story", label: "What happened" }] : []),
     ...(report.series.candles.length > 1 ? [{ id: "life", label: "Price" }] : []),
     ...(report.events.length ? [{ id: "moments", label: "Key moments" }] : []),
@@ -125,6 +127,42 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
           ],
         }}
       />
+
+      {/* Health check, for tokens still trading: conditions seen in documented collapses, measured here. */}
+      {health ? (
+        <Section
+          id="health"
+          title="Health check"
+          lede={
+            health.watch
+              ? `${health.watch} of ${health.known} checks found a condition that was present in a documented collapse. They describe this token as it is now; they don't predict what it will do.`
+              : `None of the ${health.known} checks found a condition from the documented collapses. That describes this token as it is now; it doesn't predict what it will do.`
+          }
+        >
+          <ul className="health">
+            {health.checks.map((c) => (
+              <li key={c.id} data-flag={c.flag}>
+                <div className="hc-head">
+                  <h3>{c.label}</h3>
+                  <span className="pill" data-tone={c.flag === "watch" ? "warn" : c.flag === "clear" ? "good" : undefined}>
+                    {c.flag === "watch" ? "Watch" : c.flag === "clear" ? "Clear" : "No data"}
+                  </span>
+                </div>
+                <p>{c.finding}</p>
+                {c.precedent ? (
+                  <p className="hc-precedent">
+                    {c.precedent.text}{" "}
+                    <a href={c.precedent.source} target="_blank" rel="noopener noreferrer">
+                      {c.precedent.sourceLabel}
+                    </a>
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          {report.synthetic ? null : <Attribution />}
+        </Section>
+      ) : null}
 
       {/* 2. What happened: four steps left to right, the same width as everything else. */}
       {report.story.length ? (

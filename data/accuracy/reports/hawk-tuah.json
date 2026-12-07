@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:08:12.544Z",
-  "collectedAt": "2026-12-07T05:07:40.895Z",
+  "generatedAt": "2026-12-07T05:26:08.850Z",
+  "collectedAt": "2026-12-07T05:25:44.349Z",
   "synthetic": false,
   "token": {
     "address": "HAWKThXRcNL9ZGZKqgUXLm4W8tnRZ7U6MVdEepSutj34",
@@ -27,72 +27,72 @@
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:07:41.494Z"
+      "fetchedAt": "2026-12-07T05:25:44.932Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:07:41.494Z",
+      "fetchedAt": "2026-12-07T05:25:44.932Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:07:42.683Z"
+      "fetchedAt": "2026-12-07T05:25:45.946Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:07:42.794Z",
+      "fetchedAt": "2026-12-07T05:25:45.935Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:07:44.663Z",
+      "fetchedAt": "2026-12-07T05:25:47.321Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:07:43.588Z",
+      "fetchedAt": "2026-12-07T05:25:46.314Z",
       "count": 107
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:07:46.277Z",
+      "fetchedAt": "2026-12-07T05:25:47.752Z",
       "count": 684
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:07:48.427Z",
+      "fetchedAt": "2026-12-07T05:25:49.677Z",
       "count": 699
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:07:49.002Z",
+      "fetchedAt": "2026-12-07T05:25:50.144Z",
       "count": 120
     },
     "trades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:07:49.906Z",
+      "fetchedAt": "2026-12-07T05:25:51.103Z",
       "count": 1503,
       "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 3 pools."
     },
     "launchTrades": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:08:10.821Z",
+      "fetchedAt": "2026-12-07T05:26:07.131Z",
       "count": 0
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:08:10.821Z",
+      "fetchedAt": "2026-12-07T05:26:07.131Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
@@ -101,7 +101,7 @@
     "cls": "inconclusive",
     "confidence": null,
     "headline": "Sharp collapse, no single culprit",
-    "explanation": "Price fell 51% around 5 Dec 2024, 02:40 UTC. Selling was spread across 370 wallets, and the three biggest made only 12% of it, so no small group explains the fall.",
+    "explanation": "Price fell 51% around 5 Dec 2024, 02:40 UTC. 370 wallets sold $3.77M in the 5 hours of the fall, and the three biggest made only 12% of it, so no small group explains it. The developer address didn't sell during it.",
     "timeOfDeath": 1733366400,
     "deathPrecision": "minute"
   },
@@ -5858,7 +5858,7 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.10802083333333333,
+      "value": 0.12047453703703703,
       "display": "3 h",
       "kind": "observed",
       "sources": [
@@ -5894,7 +5894,7 @@
     },
     {
       "id": "dev_sold",
-      "label": "Developer address sold around the collapse",
+      "label": "Developer address sold during the fall",
       "value": 0,
       "display": "Nothing",
       "kind": "observed",
@@ -5902,6 +5902,7 @@
         "trades",
         "info"
       ],
+      "rule": "Insider dump: 10% or more of the selling, and at least $5,000",
       "supportsVerdict": false,
       "tone": "good"
     },

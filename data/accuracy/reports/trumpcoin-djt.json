@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:10:40.522Z",
-  "collectedAt": "2026-12-07T05:10:25.423Z",
+  "generatedAt": "2026-12-07T05:27:58.242Z",
+  "collectedAt": "2026-12-07T05:27:51.835Z",
   "synthetic": false,
   "token": {
     "address": "HRw8mqK8N3ASKFKJGMJpy4FodwR3GKvCFKPDQNqUNuEP",
@@ -27,71 +27,71 @@
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:10:25.946Z"
+      "fetchedAt": "2026-12-07T05:27:52.325Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:10:25.946Z",
+      "fetchedAt": "2026-12-07T05:27:52.325Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:10:27.716Z"
+      "fetchedAt": "2026-12-07T05:27:53.217Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:10:29.088Z",
+      "fetchedAt": "2026-12-07T05:27:53.439Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:10:30.019Z",
+      "fetchedAt": "2026-12-07T05:27:53.973Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:10:28.886Z",
+      "fetchedAt": "2026-12-07T05:27:53.565Z",
       "count": 114
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:10:30.612Z",
+      "fetchedAt": "2026-12-07T05:27:54.391Z",
       "count": 740
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:10:37.097Z",
+      "fetchedAt": "2026-12-07T05:27:56.198Z",
       "count": 102
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:10:38.015Z",
+      "fetchedAt": "2026-12-07T05:27:56.636Z",
       "count": 5
     },
     "trades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:10:38.663Z",
+      "fetchedAt": "2026-12-07T05:27:56.985Z",
       "count": 2
     },
     "launchTrades": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:10:39.215Z",
+      "fetchedAt": "2026-12-07T05:27:57.305Z",
       "count": 0
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:10:39.215Z",
+      "fetchedAt": "2026-12-07T05:27:57.306Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
@@ -6163,8 +6163,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.060717592592592594,
-      "display": "1 h",
+      "value": 0.07273148148148148,
+      "display": "2 h",
       "kind": "observed",
       "sources": [
         "token"
@@ -6199,7 +6199,7 @@
     },
     {
       "id": "dev_sold",
-      "label": "Developer address sold around the collapse",
+      "label": "Developer address sold during the fall",
       "value": 0,
       "display": "Nothing",
       "kind": "observed",
@@ -6207,6 +6207,7 @@
         "trades",
         "info"
       ],
+      "rule": "Insider dump: 10% or more of the selling, and at least $5,000",
       "supportsVerdict": false,
       "tone": "good"
     },

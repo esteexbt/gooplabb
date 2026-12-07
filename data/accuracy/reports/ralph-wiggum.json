@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:11:28.704Z",
-  "collectedAt": "2026-12-07T05:10:42.234Z",
+  "generatedAt": "2026-12-07T05:28:21.316Z",
+  "collectedAt": "2026-12-07T05:27:59.933Z",
   "synthetic": false,
   "token": {
     "address": "CxWPdDBqxVo3fnTMRTvNuSrd4gkp78udSrFvkVDBAGS",
@@ -20,79 +20,79 @@
     "name": "RALPH / SOL",
     "dex": "meteora-damm-v2",
     "createdAt": 1767595077,
-    "reserveUsd": 10135.9051,
+    "reserveUsd": 10161.0671,
     "pairedWith": "So11111111111111111111111111111111111111112"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:10:42.732Z"
+      "fetchedAt": "2026-12-07T05:28:00.347Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:10:42.732Z",
+      "fetchedAt": "2026-12-07T05:28:00.347Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:10:44.281Z"
+      "fetchedAt": "2026-12-07T05:28:01.296Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:10:44.157Z",
+      "fetchedAt": "2026-12-07T05:28:01.486Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:10:46.506Z",
+      "fetchedAt": "2026-12-07T05:28:02.034Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:10:45.750Z",
+      "fetchedAt": "2026-12-07T05:28:01.554Z",
       "count": 49
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:10:48.103Z",
+      "fetchedAt": "2026-12-07T05:28:02.630Z",
       "count": 335
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:10:53.238Z",
+      "fetchedAt": "2026-12-07T05:28:03.814Z",
       "count": 1000
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:10:54.551Z",
+      "fetchedAt": "2026-12-07T05:28:04.233Z",
       "count": 300
     },
     "trades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:10:58.662Z",
+      "fetchedAt": "2026-12-07T05:28:05.268Z",
       "count": 1069,
       "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 2 pools."
     },
     "launchTrades": {
       "status": "partial",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:11:25.959Z",
+      "fetchedAt": "2026-12-07T05:28:19.180Z",
       "count": 600
     },
     "liquidity": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:11:27.909Z",
+      "fetchedAt": "2026-12-07T05:28:20.731Z",
       "count": 1
     }
   },
@@ -101,7 +101,7 @@
     "cls": "inconclusive",
     "confidence": null,
     "headline": "Sharp collapse, no single culprit",
-    "explanation": "Price fell 91% around 22 Jan 2026, 08:50 UTC. Selling was spread across 283 wallets, and the three biggest made only 15% of it, so no small group explains the fall.",
+    "explanation": "Price fell 91% around 22 Jan 2026, 08:50 UTC. 283 wallets sold $1.47M in the 5 hours of the fall, and the three biggest made only 15% of it, so no small group explains it. The developer address didn't sell during it. Wallets that bought at launch made 7% of the selling.",
     "timeOfDeath": 1769071800,
     "deathPrecision": "minute"
   },
@@ -2950,8 +2950,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.09708333333333333,
-      "display": "2 h",
+      "value": 0.10880787037037037,
+      "display": "3 h",
       "kind": "observed",
       "sources": [
         "token"
@@ -3039,7 +3039,7 @@
     },
     {
       "id": "dev_sold",
-      "label": "Developer address sold around the collapse",
+      "label": "Developer address sold during the fall",
       "value": 0,
       "display": "Nothing",
       "kind": "observed",
@@ -3047,6 +3047,7 @@
         "trades",
         "info"
       ],
+      "rule": "Insider dump: 10% or more of the selling, and at least $5,000",
       "supportsVerdict": false,
       "tone": "good"
     },

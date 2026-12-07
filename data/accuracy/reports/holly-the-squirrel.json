@@ -1,8 +1,8 @@
 {
-  "method": "method v0.8",
+  "method": "method v0.9",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:10:12.509Z",
-  "collectedAt": "2026-12-07T05:09:44.207Z",
+  "generatedAt": "2026-12-07T05:27:42.797Z",
+  "collectedAt": "2026-12-07T05:27:24.092Z",
   "synthetic": false,
   "token": {
     "address": "J149HSkELP6ZYQ3vX9JVWpnXms15htJViEeNBjuCpump",
@@ -27,72 +27,72 @@
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:09:44.845Z"
+      "fetchedAt": "2026-12-07T05:27:24.477Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:09:44.845Z",
+      "fetchedAt": "2026-12-07T05:27:24.477Z",
       "count": 3
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:09:46.255Z"
+      "fetchedAt": "2026-12-07T05:27:25.315Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:09:46.366Z",
+      "fetchedAt": "2026-12-07T05:27:25.611Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:09:48.111Z",
+      "fetchedAt": "2026-12-07T05:27:26.246Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:09:47.237Z",
+      "fetchedAt": "2026-12-07T05:27:25.549Z",
       "count": 50
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:09:48.656Z",
+      "fetchedAt": "2026-12-07T05:27:26.643Z",
       "count": 113
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:09:49.416Z",
+      "fetchedAt": "2026-12-07T05:27:27.238Z",
       "count": 354
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:09:50.034Z",
+      "fetchedAt": "2026-12-07T05:27:27.663Z",
       "count": 300
     },
     "trades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:09:53.730Z",
+      "fetchedAt": "2026-12-07T05:27:30.828Z",
       "count": 41,
       "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 2 pools."
     },
     "launchTrades": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:10:10.525Z",
+      "fetchedAt": "2026-12-07T05:27:41.482Z",
       "count": 9
     },
     "liquidity": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:10:11.470Z",
+      "fetchedAt": "2026-12-07T05:27:42.117Z",
       "count": 0
     }
   },
@@ -3091,7 +3091,7 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 26.442037037037036,
+      "value": 26.454189814814814,
       "display": "26 days",
       "kind": "observed",
       "sources": [
@@ -3141,7 +3141,7 @@
     },
     {
       "id": "dev_sold",
-      "label": "Developer address sold around the collapse",
+      "label": "Developer address sold during the fall",
       "value": 0,
       "display": "Nothing",
       "kind": "observed",
@@ -3149,6 +3149,7 @@
         "trades",
         "info"
       ],
+      "rule": "Insider dump: 10% or more of the selling, and at least $5,000",
       "supportsVerdict": false,
       "tone": "good"
     },

@@ -28,10 +28,10 @@ async function build(chainId: ChainId, address: string): Promise<Report> {
 const cachedFor = (key: string, seconds: number) =>
   unstable_cache(async (chainId: ChainId, address: string): Promise<Report> => build(chainId, address), [key], { revalidate: seconds, tags: ["reports"] });
 
-const cachedReport = cachedFor("gooplabb-report-v6", REPORT_TTL_SECONDS);
+const cachedReport = cachedFor("gooplabb-report-v8", REPORT_TTL_SECONDS);
 // Reports shown in the Obituary are about tokens that already died; their story
 // doesn't change by the minute, so they are kept longer to save CoinGecko calls.
-const cachedLongReport = cachedFor("gooplabb-report-long-v6", 6 * 3600);
+const cachedLongReport = cachedFor("gooplabb-report-long-v8", 6 * 3600);
 
 export async function getReport(chain: ChainConfig, address: string, opts: { long?: boolean } = {}): Promise<Report | CollectError> {
   try {

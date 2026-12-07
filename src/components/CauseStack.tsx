@@ -27,9 +27,9 @@ const CAUSES: Cause[] = [
     shape: "dump",
     name: "Insider dump",
     tagline: "Sold into the break",
-    body: "A small group of wallets does most of the selling while the price breaks: either a few big sellers, or the wallets that bought in the first minutes. The report names them and shows how much each one sold.",
+    body: "The people closest to the token sell while the price breaks: the developer address, a few big sellers, or the wallets that bought in the first minutes. The report names them and shows how much each one sold.",
     checks: [
-      `Top 3 sellers, or wallets that bought in the first ${T.launchWindowMinutes} minutes, make ${pct(T.insider.top3Share)} or more of the selling`,
+      `Top 3 sellers, or wallets that bought in the first ${T.launchWindowMinutes} minutes, make ${pct(T.insider.top3Share)} or more of the selling, or the developer address makes ${pct(T.insider.devShare)} or more`,
       `Price falls at least ${pct(T.insider.minDrop)} around the collapse`,
       "Each wallet linked to its trades on Solscan",
     ],

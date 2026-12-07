@@ -3,7 +3,7 @@
  * These are starting values for method v0.1, to be tuned against real
  * tokens in the gallery. Change METHOD_VERSION whenever a rule changes.
  */
-export const METHOD_VERSION = "method v0.8";
+export const METHOD_VERSION = "method v1.0";
 
 export const THRESHOLDS = {
   /** The Obituary: tokens that collapsed in the last 24 hours after real trading. */
@@ -61,6 +61,33 @@ export const THRESHOLDS = {
      */
     launchBuyerShare: 0.5,
     strongLaunchBuyerShare: 0.7,
+    /**
+     * The developer address (as CoinGecko lists it) selling this share of all selling during the
+     * fall, and at least devMinUsd, counts on its own: it's direct evidence, not a pattern.
+     */
+    devShare: 0.1,
+    devMinUsd: 5_000,
+  },
+
+  /** Health check for tokens that are still trading. Each is a condition seen in a documented collapse. */
+  health: {
+    /** Top 10 wallets hold this share of supply or more. */
+    top10: 0.5,
+    /** The developer address holds this percent of supply or more. */
+    developerPct: 5,
+    /** Liquidity below this share of market cap. */
+    depthRatio: 0.02,
+    /** Three wallets made this share of the last 24 hours' selling or more... */
+    sellingTop3: 0.5,
+    /** ...with at least this much sold (USD). */
+    sellingMinUsd: 1_000,
+    /** Liquidity removed in the last week, as a share of what was there. */
+    liquidityOut: 0.25,
+    liquidityOutDays: 7,
+    /** Holders fell this much over 30 days or more. */
+    holderDrop: -0.1,
+    /** Fetch the last 24 hours of trades when at least this much traded (USD). */
+    minVolumeUsd: 1_000,
   },
 
   /** Minutes after the first pool opened that count as "bought at launch". */
