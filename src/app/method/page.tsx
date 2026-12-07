@@ -41,11 +41,22 @@ const CONFIDENCE: { level: string; text: string }[] = [
   { level: "Low", text: "A faded-out verdict with only the price and volume chart behind it, and no trade or liquidity data." },
 ];
 
+const H = T.health;
+const HEALTH: [string, string][] = [
+  ["Who holds it", `The top 10 wallets hold ${pct(H.top10)} or more of supply. These can include pools and exchange wallets.`],
+  ["The developer's share", `The developer address, as CoinGecko lists it, holds ${H.developerPct}% or more.`],
+  ["What the code allows", "Mint or freeze authority is still active."],
+  ["How deep the pools are", `Liquidity is under ${pct(H.depthRatio)} of market cap.`],
+  ["Who is selling now", `Three wallets made ${pct(H.sellingTop3)} or more of the last 24 hours' selling, with at least $${H.sellingMinUsd.toLocaleString("en-US")} sold.`],
+  ["Liquidity leaving", `${pct(H.liquidityOut)} or more of liquidity removed in the last ${H.liquidityOutDays} days. Only PumpSwap and Meteora DAMM v2 pools have this data.`],
+  ["Holders coming or going", `Holders fell ${pct(Math.abs(H.holderDrop))} or more over 30 days.`],
+];
+
 const WONT: { title: string; text: string }[] = [
   { title: "Guess at intent", text: "A report says what an address did, never why it did it." },
   { title: "Name a person", text: "Wallets are addresses. Gooplabb never says who is behind one." },
   { title: "Pass off estimates as facts", text: "Anything estimated is labelled as an estimate, in the report itself." },
-  { title: "Tell you what to buy or sell", text: "It explains what happened. What you do with that is up to you." },
+  { title: "Tell you what to buy or sell", text: "It shows what the data says about a token. What you do with that is up to you." },
 ];
 
 export default function MethodPage() {
@@ -56,8 +67,8 @@ export default function MethodPage() {
         <section className="method-hero">
           <h1>How Gooplabb decides</h1>
           <p className="lede">
-            Every report follows the same written rules, using only data from the CoinGecko API. Every number links back to where it came from, and when the evidence
-            doesn&apos;t fit a rule, the answer is &ldquo;inconclusive&rdquo;.
+            Every report follows the same written rules, using only data from the CoinGecko API. A dead token gets a cause of death; a live one gets a health check.
+            Every number links back to where it came from, and when the evidence doesn&apos;t fit a rule, the answer is &ldquo;inconclusive&rdquo;.
           </p>
           <MethodDiagram />
         </section>
@@ -83,6 +94,23 @@ export default function MethodPage() {
           <h2 id="causes">Causes, checked in this order</h2>
           <p className="section-lede">The first rule a token meets becomes its verdict. If none fits, the answer is inconclusive.</p>
           <CauseStack ordered />
+        </section>
+
+        <section className="section home-section" aria-labelledby="health">
+          <h2 id="health">Checking a token that&apos;s still trading</h2>
+          <p className="section-lede">Seven checks, each a condition that was present in a documented collapse. A check is marked Watch when the condition is there, Clear when it isn&apos;t, and No data when there&apos;s nothing to measure.</p>
+          <div className="table-wrap">
+            <table className="data">
+              <thead>
+                <tr><th scope="col">Check</th><th scope="col">Marked Watch when</th></tr>
+              </thead>
+              <tbody>
+                {HEALTH.map(([check, rule]) => (
+                  <tr key={check}><td className="strong">{check}</td><td className="muted">{rule}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section className="section home-section" aria-labelledby="extra">

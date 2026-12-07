@@ -7,8 +7,8 @@ import { SITE_URL } from "@/lib/share";
 export const metadata: Metadata = {
   // Preview images must point at the public domain; Vercel deployment URLs can sit behind a login.
   metadataBase: new URL(SITE_URL),
-  title: { default: "Gooplabb: how did this token die?", template: "%s · Gooplabb" },
-  description: "Paste a Solana token address. Gooplabb reconstructs its life from launch to collapse and shows the evidence for what ended it.",
+  title: { default: "Gooplabb: every token leaves a trail", template: "%s · Gooplabb" },
+  description: "Paste a Solana token address. See how a dead token died, or whether a live one shows the conditions found in tokens that collapsed. For people and trading agents.",
   applicationName: "Gooplabb",
   openGraph: { siteName: "Gooplabb", type: "website" },
   twitter: { card: "summary_large_image" },

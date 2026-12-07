@@ -63,7 +63,7 @@ export function Footer() {
             <GoopMark size={24} />
             <span>Gooplabb</span>
           </Link>
-          <p>Evidence, not hype. See how a Solana token died, from launch to collapse, using on-chain data.</p>
+          <p>Evidence, not hype. How a Solana token died, or whether a live one shows the same signs, from on-chain data.</p>
           <div className="foot-social">
             <a href="https://x.com/gooplabb" target="_blank" rel="noopener noreferrer" aria-label="Gooplabb on X">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={X_PATH} /></svg>
@@ -78,6 +78,7 @@ export function Footer() {
             <h3>Product</h3>
             <Link href="/obituary">Obituary</Link>
             <Link href="/method">Method</Link>
+            <Link href="/agents">For agents</Link>
             <Link href="/#saved">Saved reports</Link>
             <Link href="/demo/rug_pull">Example report</Link>
             <Link href="/brand">Brand kit</Link>

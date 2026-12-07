@@ -36,3 +36,4 @@ One line each, newest last.
 - 2026-12-07: Method v0.8: seller shares measured over the fall (±1 h), full pool list fetched.
 - 2026-12-07: Method v0.9: developer address selling 10%+ of the fall is an insider dump; inconclusive reports say what was seen.
 - 2026-12-07: Method v1.0: health check (7 checks with sourced precedents) for alive, dying and very young tokens. Gooplabb now covers dead, dying and live tokens.
+- 2026-12-07: Agent API: GET /api/v1/token/{address} (schema gooplabb.token.v1), docs at /agents, 20 requests per 10 minutes per caller on both JSON endpoints; local calls exempt.
