@@ -30,8 +30,6 @@ When the evidence doesn't fit a rule, Gooplabb says "inconclusive" instead of gu
 
 The cause is one of four: **liquidity pull**, **insider dump**, **slow bleed** or **fade**. Each report shows the time of death, a confidence level, the price over the token's whole life, the wallets that sold, and what the data couldn't show.
 
-<img alt="Price of HNUT over its life on a log scale, with the peak, two large sells and the time of death marked." src="assets/readme/life.png">
-
 <br>
 
 ## If it's still trading: a health check
@@ -84,8 +82,12 @@ The rules are the same for every token. The test tokens are an answer key, not s
 2. **Analyse** (`src/lib/analysis/analyse.ts`, `health.ts`): pure, tested functions. They find the peak and the sharpest fall, measure who sold and who pulled liquidity around it, and apply the written rules in [METHODOLOGY.md](METHODOLOGY.md). Live tokens go through the seven health checks.
 3. **Report** (`src/components/ReportView.tsx`, `src/lib/agentView.ts`): the page for people and the JSON for agents. Both show the source of every number.
 
+## How Coingecko API is used
+
+Every number in a report comes from the Coingecko API's onchain endpoints, with the Solana network ID `solana`. Gooplabb uses them to build each token's full price life from launch, find the time of death, see which wallets sold and who pulled liquidity, and run the health check on live tokens. The key is read on the server only and never reaches the browser. Every page that shows this data credits it with a link to Coingecko.
+
 <details>
-<summary><b>CoinGecko endpoints used</b></summary>
+<summary><b>The nine endpoints, and what each is used for</b></summary>
 <br>
 
 | Endpoint | Used for |
@@ -100,9 +102,21 @@ The rules are the same for every token. The test tokens are an answer key, not s
 | `/onchain/networks/solana/tokens/{token}/top_traders` | Who sold the most over the token's life |
 | `/onchain/networks/solana/tokens/{token}/holders_chart` | Holders arriving or leaving |
 
-The API key is read on the server only and never reaches the browser.
-
 </details>
+
+<br>
+
+## How Solana is used
+
+Gooplabb is built for Solana tokens. You paste a Solana token (SPL mint) address, and everything after that is read from Solana onchain data:
+
+- **Pools:** the token's pools on Solana DEXes, so price is measured against a real SOL, USDC or USDT pair.
+- **Trades:** swaps signed by Solana wallet addresses, used to show who sold in the fall, who bought at launch and who is selling now.
+- **Liquidity:** liquidity added and pulled in PumpSwap and Meteora DAMM v2 pools.
+- **Holders:** who holds supply now, and holders arriving or leaving over time.
+- **The token's own settings:** whether its mint or freeze authority is still active, and how much the developer address holds.
+
+The agent API gives Solana trading agents the same answer as JSON, so a bot can check a token before it trades it.
 
 <details>
 <summary><b>Run it locally</b></summary>
@@ -125,7 +139,7 @@ Open http://localhost:3000. Without a key, the sample reports at `/demo/rug_pull
 | `npm run check` | Lint, typecheck, tests and the secret scan |
 | `npm run build` | Production build |
 | `npm run accuracy` | Run Gooplabb on tokens with a documented fate and score it (needs `npm run dev`) |
-| `npm run snapshot -- <token> ...` | Save live reports to `data/snapshots/` for the Saved reports section (needs `npm run dev`) |
+| `npm run snapshot -- <token> ...` | Save live reports to `data/snapshots/` for example reports (needs `npm run dev`) |
 | `npm run scan:secrets` | Fail if anything that looks like a key would be committed |
 
 </details>
