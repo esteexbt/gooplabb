@@ -7,7 +7,7 @@ import { HeroStage } from "@/components/HeroStage";
 import { ObituaryList, ObituarySkeleton } from "@/components/ObituaryList";
 import { getObituary } from "@/lib/obituaryData";
 import { Suspense } from "react";
-import { Footer, Header } from "@/components/Chrome";
+import { Attribution, Footer, Header } from "@/components/Chrome";
 import { MiniTimeline } from "@/components/Timeline";
 import { analyse } from "@/lib/analysis/analyse";
 import { syntheticDossier } from "@/lib/demo/synthetic";
@@ -70,6 +70,7 @@ export default async function Home() {
           <p className="ob-more">
             <Link href="/obituary">See the full obituary</Link>
           </p>
+          <Attribution />
         </section>
 
         <section className="section home-section" aria-labelledby="causes">
