@@ -22,6 +22,8 @@ Paste a Solana token address. If the token is dead, Gooplabb finds when it died 
 
 When the evidence doesn't fit a rule, Gooplabb says "inconclusive" instead of guessing. It describes what addresses did on-chain, never intent. Not financial advice.
 
+**[Watch the demo (1 min 51 s)](https://youtu.be/_j8pH9f525Y)** · **[Open Gooplabb](https://www.gooplabb.com)**
+
 <br>
 
 ## If it's dead: how it died
