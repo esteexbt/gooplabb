@@ -1,8 +1,8 @@
 {
-  "method": "method v0.9",
+  "method": "method v1.0",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:28:21.316Z",
-  "collectedAt": "2026-12-07T05:27:59.933Z",
+  "generatedAt": "2026-12-09T03:39:44.943Z",
+  "collectedAt": "2026-12-09T03:28:09.485Z",
   "synthetic": false,
   "token": {
     "address": "CxWPdDBqxVo3fnTMRTvNuSrd4gkp78udSrFvkVDBAGS",
@@ -10,90 +10,91 @@
     "symbol": "RALPH",
     "hiddenChars": false,
     "imageUrl": "https://assets.geckoterminal.com/vdufectjp4dvgwebos606nmj9bl2",
-    "priceUsd": 0.00002197863751,
-    "reserveUsd": 23222.185793913945,
-    "volume24hUsd": 23.4858942065,
-    "lastTradeAt": 1796611900
+    "priceUsd": 0.0000253241062,
+    "reserveUsd": 23546.31908544543,
+    "marketCapUsd": 25317.853719379,
+    "volume24hUsd": 150.411332355,
+    "lastTradeAt": 1796764757
   },
   "primaryPool": {
     "address": "DbyK8gEiXwNeh2zFW2Lo1svUQ1WkHAeQyNDsRaKQ6BHf",
     "name": "RALPH / SOL",
     "dex": "meteora-damm-v2",
     "createdAt": 1767595077,
-    "reserveUsd": 10161.0671,
+    "reserveUsd": 10531.7693,
     "pairedWith": "So11111111111111111111111111111111111111112"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:28:00.347Z"
+      "fetchedAt": "2026-12-09T03:28:10.547Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:28:00.347Z",
+      "fetchedAt": "2026-12-09T03:28:10.547Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:28:01.296Z"
+      "fetchedAt": "2026-12-09T03:28:10.477Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:28:01.486Z",
+      "fetchedAt": "2026-12-09T03:28:10.067Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:28:02.034Z",
+      "fetchedAt": "2026-12-09T03:28:10.598Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:28:01.554Z",
+      "fetchedAt": "2026-12-09T03:28:10.432Z",
       "count": 49
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:28:02.630Z",
-      "count": 335
+      "fetchedAt": "2026-12-09T03:28:11.096Z",
+      "count": 336
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:28:03.814Z",
+      "fetchedAt": "2026-12-09T03:28:12.894Z",
       "count": 1000
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:28:04.233Z",
+      "fetchedAt": "2026-12-09T03:28:14.175Z",
       "count": 300
-    },
-    "trades": {
-      "status": "ok",
-      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:28:05.268Z",
-      "count": 1069,
-      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 2 pools."
-    },
-    "launchTrades": {
-      "status": "partial",
-      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:28:19.180Z",
-      "count": 600
     },
     "liquidity": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:28:20.731Z",
+      "fetchedAt": "2026-12-09T03:28:14.168Z",
       "count": 1
+    },
+    "launchTrades": {
+      "status": "partial",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-09T03:28:14.514Z",
+      "count": 600
+    },
+    "trades": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-09T03:28:15.827Z",
+      "count": 1069,
+      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 2 pools."
     }
   },
   "status": "dead",
@@ -134,10 +135,10 @@
   "stats": {
     "peakPrice": 0.04582797057524187,
     "peakAt": 1769036400,
-    "currentPrice": 0.00002197863751,
-    "drawdown": 0.9995204099759575,
+    "currentPrice": 0.0000253241062,
+    "drawdown": 0.9994474093903324,
     "launchedAt": 1767595077,
-    "lifespanDays": 335.8428587962963
+    "lifespanDays": 337.61203703703706
   },
   "series": {
     "resolution": "day",
@@ -1360,7 +1361,7 @@
       },
       {
         "t": 1780704000,
-        "o": 0.00003246164274993526,
+        "o": 0.00003271241118743702,
         "h": 0.000032750295285700876,
         "l": 0.00003123033268218916,
         "c": 0.00003145347172940081,
@@ -1368,9 +1369,9 @@
       },
       {
         "t": 1780790400,
-        "o": 0.00003145347172940081,
+        "o": 0.00003263845035410786,
         "h": 0.00003408456298639689,
-        "l": 0.00003145347172940081,
+        "l": 0.00003252055031950047,
         "c": 0.00003408456298639689,
         "v": 21.86409151536222
       },
@@ -2817,10 +2818,18 @@
       {
         "t": 1796601600,
         "o": 0.000021767763678003695,
-        "h": 0.00002197863750856142,
+        "h": 0.000025352008197354275,
         "l": 0.000021767763678003695,
-        "c": 0.00002197863750856142,
-        "v": 0.27504876452993765
+        "c": 0.00002484727633213788,
+        "v": 322.725677601849
+      },
+      {
+        "t": 1796688000,
+        "o": 0.00002484727633213788,
+        "h": 0.000025572275328556868,
+        "l": 0.000024343546387462595,
+        "c": 0.000025324106201083423,
+        "v": 150.7189158641459
       }
     ]
   },
@@ -2898,8 +2907,8 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9995204099759575,
-      "display": "over 99.9%",
+      "value": 0.9994474093903324,
+      "display": "99.9%",
       "kind": "derived",
       "sources": [
         "ohlcvHourly",
@@ -2937,7 +2946,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.00001998071642122461,
+      "value": 0.000027139145752501003,
       "display": "under 0.1%",
       "kind": "derived",
       "sources": [
@@ -2950,8 +2959,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.10880787037037037,
-      "display": "3 h",
+      "value": 0.2642013888888889,
+      "display": "6 h",
       "kind": "observed",
       "sources": [
         "token"
@@ -3066,8 +3075,8 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.60119,
-      "display": "60.1%",
+      "value": 0.595579,
+      "display": "59.6%",
       "kind": "observed",
       "sources": [
         "info"
@@ -3100,6 +3109,7 @@
       "tone": "good"
     }
   ],
+  "health": null,
   "wallets": [
     {
       "address": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",

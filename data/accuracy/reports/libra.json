@@ -1,8 +1,8 @@
 {
-  "method": "method v0.9",
+  "method": "method v1.0",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:25:42.574Z",
-  "collectedAt": "2026-12-07T05:25:08.309Z",
+  "generatedAt": "2026-12-09T03:25:37.989Z",
+  "collectedAt": "2026-12-09T03:24:58.868Z",
   "synthetic": false,
   "token": {
     "address": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
@@ -10,10 +10,11 @@
     "symbol": "LIBRA",
     "hiddenChars": false,
     "imageUrl": "https://coin-images.coingecko.com/coins/images/54433/large/libra-logo.png?1739612550",
-    "priceUsd": 0.001305049169,
-    "reserveUsd": 328420.01795766177,
-    "volume24hUsd": 7.2561078295,
-    "lastTradeAt": 1796577730
+    "priceUsd": 0.00135080315,
+    "reserveUsd": 328308.0054589151,
+    "marketCapUsd": 405217.603304912,
+    "volume24hUsd": 21.6258065661,
+    "lastTradeAt": 1796766699
   },
   "primaryPool": {
     "address": "BzzMNvfm7T6zSGFeLXzERmRxfKaNLdo4fSzvsisxcSzz",
@@ -27,73 +28,73 @@
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:25:11.301Z"
+      "fetchedAt": "2026-12-09T03:25:02.920Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:25:11.301Z",
+      "fetchedAt": "2026-12-09T03:25:02.920Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:25:13.302Z"
+      "fetchedAt": "2026-12-09T03:25:02.919Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:25:14.138Z",
+      "fetchedAt": "2026-12-09T03:25:03.622Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:25:14.466Z",
+      "fetchedAt": "2026-12-09T03:25:05.960Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:25:13.757Z",
+      "fetchedAt": "2026-12-09T03:25:02.989Z",
       "count": 96
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:25:15.338Z",
+      "fetchedAt": "2026-12-09T03:25:06.458Z",
       "count": 120
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:25:16.707Z",
+      "fetchedAt": "2026-12-09T03:25:07.720Z",
       "count": 694
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:25:17.214Z",
+      "fetchedAt": "2026-12-09T03:25:11.945Z",
       "count": 97
-    },
-    "trades": {
-      "status": "partial",
-      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:25:18.325Z",
-      "count": 2400,
-      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     },
     "launchTrades": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:25:41.035Z",
+      "fetchedAt": "2026-12-09T03:25:12.878Z",
       "count": 0
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:25:41.038Z",
+      "fetchedAt": "2026-12-09T03:25:11.194Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    },
+    "trades": {
+      "status": "partial",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-09T03:25:12.396Z",
+      "count": 2400,
+      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     }
   },
   "status": "dead",
@@ -134,10 +135,10 @@
   "stats": {
     "peakPrice": 2.503312506346,
     "peakAt": 1739570400,
-    "currentPrice": 0.001305049169,
-    "drawdown": 0.9994786710945232,
+    "currentPrice": 0.00135080315,
+    "drawdown": 0.9994603937196912,
     "launchedAt": 1739569441,
-    "lifespanDays": 659.8181597222223
+    "lifespanDays": 662.0053009259259
   },
   "series": {
     "resolution": "hour",
@@ -5759,7 +5760,7 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9994786710945232,
+      "value": 0.9994603937196912,
       "display": "99.9%",
       "kind": "derived",
       "sources": [
@@ -5811,8 +5812,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.5024537037037037,
-      "display": "12 h",
+      "value": 0.2319212962962963,
+      "display": "6 h",
       "kind": "observed",
       "sources": [
         "token"
@@ -5874,7 +5875,7 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.987812,
+      "value": 0.987783,
       "display": "98.8%",
       "kind": "observed",
       "sources": [
@@ -5908,6 +5909,7 @@
       "tone": "good"
     }
   ],
+  "health": null,
   "wallets": [
     {
       "address": "DYan6HdoEof2rPZMYxntpBcghAjcFeaGcWVxWzsUHNRB",
@@ -6012,16 +6014,16 @@
   ],
   "gaps": [
     {
-      "source": "trades",
-      "message": "Trades around the collapse: only part of the data was retrieved. Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
-    },
-    {
       "source": "launchTrades",
       "message": "Trades in the first minutes: CoinGecko returned no records."
     },
     {
       "source": "liquidity",
       "message": "Liquidity events: not available for this token or pool. CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    },
+    {
+      "source": "trades",
+      "message": "Trades around the collapse: only part of the data was retrieved. Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     },
     {
       "source": "ohlcvDaily",

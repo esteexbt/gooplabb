@@ -1,8 +1,8 @@
 {
-  "method": "method v0.9",
+  "method": "method v1.0",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:27:22.334Z",
-  "collectedAt": "2026-12-07T05:26:56.852Z",
+  "generatedAt": "2026-12-09T03:27:53.764Z",
+  "collectedAt": "2026-12-09T03:27:10.619Z",
   "synthetic": false,
   "token": {
     "address": "F6s6hxSW6yWF4h5YBbW28JHLFEGXKYbEmungaTPtpump",
@@ -10,90 +10,91 @@
     "symbol": "DORAE",
     "hiddenChars": false,
     "imageUrl": "https://assets.geckoterminal.com/mrsliy78dps7rmnzedma92n1kvfe",
-    "priceUsd": 0.00003126490047,
-    "reserveUsd": 16932.747049618432,
-    "volume24hUsd": 201.22886956783,
-    "lastTradeAt": 1796620991
+    "priceUsd": 0.00002985947225,
+    "reserveUsd": 16371.744699915345,
+    "marketCapUsd": 29838.2585414818,
+    "volume24hUsd": 141.64928892597,
+    "lastTradeAt": 1796786093
   },
   "primaryPool": {
     "address": "9zoEJNgAtYHQmFmW9PambM8Cw3meTuxrmfsh8NPAzjJk",
     "name": "DORAE / SOL",
     "dex": "raydium",
     "createdAt": 1719345167,
-    "reserveUsd": 25513.8867,
+    "reserveUsd": 24454.3973,
     "pairedWith": "So11111111111111111111111111111111111111112"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:26:57.450Z"
+      "fetchedAt": "2026-12-09T03:27:11.292Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:26:57.450Z",
+      "fetchedAt": "2026-12-09T03:27:11.292Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:26:58.334Z"
+      "fetchedAt": "2026-12-09T03:27:12.378Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:26:58.474Z",
+      "fetchedAt": "2026-12-09T03:27:11.625Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:26:59.359Z",
+      "fetchedAt": "2026-12-09T03:27:12.432Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:26:58.636Z",
+      "fetchedAt": "2026-12-09T03:27:11.500Z",
       "count": 114
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:26:59.733Z",
-      "count": 896
+      "fetchedAt": "2026-12-09T03:27:14.011Z",
+      "count": 898
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:27:02.274Z",
+      "fetchedAt": "2026-12-09T03:27:17.350Z",
       "count": 697
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:27:02.767Z",
+      "fetchedAt": "2026-12-09T03:27:18.602Z",
       "count": 193
-    },
-    "trades": {
-      "status": "partial",
-      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:27:03.862Z",
-      "count": 2400,
-      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
-    },
-    "launchTrades": {
-      "status": "ok",
-      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:27:21.024Z",
-      "count": 89
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:27:21.025Z",
+      "fetchedAt": "2026-12-09T03:27:17.791Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    },
+    "launchTrades": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-09T03:27:20.797Z",
+      "count": 89
+    },
+    "trades": {
+      "status": "partial",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-09T03:27:19.067Z",
+      "count": 2400,
+      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     }
   },
   "status": "dead",
@@ -134,10 +135,10 @@
   "stats": {
     "peakPrice": 1.0862623373560238,
     "peakAt": 1719374400,
-    "currentPrice": 0.00003126490047,
-    "drawdown": 0.9999712179098963,
+    "currentPrice": 0.00002985947225,
+    "drawdown": 0.9999725117301566,
     "launchedAt": 1719342000,
-    "lifespanDays": 894.4327662037037
+    "lifespanDays": 896.3436689814815
   },
   "series": {
     "resolution": "hour",
@@ -5783,7 +5784,7 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9999712179098963,
+      "value": 0.9999725117301566,
       "display": "over 99.9%",
       "kind": "derived",
       "sources": [
@@ -5822,7 +5823,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.000006944639234605567,
+      "value": 0.000005081336712465414,
       "display": "under 0.1%",
       "kind": "derived",
       "sources": [
@@ -5835,8 +5836,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.002905092592592593,
-      "display": "4 min",
+      "value": 0.009027777777777777,
+      "display": "13 min",
       "kind": "observed",
       "sources": [
         "token"
@@ -5912,8 +5913,8 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.597417,
-      "display": "59.7%",
+      "value": 0.5962080000000001,
+      "display": "59.6%",
       "kind": "observed",
       "sources": [
         "info"
@@ -5946,6 +5947,7 @@
       "tone": "good"
     }
   ],
+  "health": null,
   "wallets": [
     {
       "address": "CKEfb2i4Z8Mb5qqt5J4LpgSqXPnbgmv4zP6Y2yHQWuUR",
@@ -6062,12 +6064,12 @@
   ],
   "gaps": [
     {
-      "source": "trades",
-      "message": "Trades around the collapse: only part of the data was retrieved. Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
-    },
-    {
       "source": "liquidity",
       "message": "Liquidity events: not available for this token or pool. CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    },
+    {
+      "source": "trades",
+      "message": "Trades around the collapse: only part of the data was retrieved. Trades over $1,000 only; the window was too busy to fetch every trade. Stopped after 8 pages of trades over $1,000."
     },
     {
       "source": "ohlcvDaily",

@@ -1,8 +1,8 @@
 {
-  "method": "method v0.9",
+  "method": "method v1.0",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:26:08.850Z",
-  "collectedAt": "2026-12-07T05:25:44.349Z",
+  "generatedAt": "2026-12-09T03:26:26.052Z",
+  "collectedAt": "2026-12-09T03:25:39.873Z",
   "synthetic": false,
   "token": {
     "address": "HAWKThXRcNL9ZGZKqgUXLm4W8tnRZ7U6MVdEepSutj34",
@@ -10,90 +10,91 @@
     "symbol": "HAWK",
     "hiddenChars": false,
     "imageUrl": "https://assets.geckoterminal.com/2jbj3v68v1nk4sr59fnpvl3uhy1b",
-    "priceUsd": 0.00006849451953,
-    "reserveUsd": 126891.11028323919,
-    "volume24hUsd": 4.1993704477,
-    "lastTradeAt": 1796610759
+    "priceUsd": 0.00006729206153,
+    "reserveUsd": 125703.7131400736,
+    "marketCapUsd": 672901.135408015,
+    "volume24hUsd": 1.1396542377,
+    "lastTradeAt": 1796766402
   },
   "primaryPool": {
     "address": "ExyGVXVRvUjJryo65vYUhLACcxhwYztKqa7jXqiT2tvr",
     "name": "HAWK / SOL",
     "dex": "meteora",
     "createdAt": 1733350095,
-    "reserveUsd": 110287.6809,
+    "reserveUsd": 105687.4591,
     "pairedWith": "So11111111111111111111111111111111111111112"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:25:44.932Z"
+      "fetchedAt": "2026-12-09T03:25:40.791Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:25:44.932Z",
+      "fetchedAt": "2026-12-09T03:25:40.791Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:25:45.946Z"
+      "fetchedAt": "2026-12-09T03:25:42.471Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:25:45.935Z",
+      "fetchedAt": "2026-12-09T03:25:41.260Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:25:47.321Z",
+      "fetchedAt": "2026-12-09T03:25:42.784Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:25:46.314Z",
+      "fetchedAt": "2026-12-09T03:25:41.036Z",
       "count": 107
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:25:47.752Z",
-      "count": 684
+      "fetchedAt": "2026-12-09T03:25:44.192Z",
+      "count": 685
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:25:49.677Z",
+      "fetchedAt": "2026-12-09T03:25:48.943Z",
       "count": 699
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:25:50.144Z",
+      "fetchedAt": "2026-12-09T03:25:49.464Z",
       "count": 120
-    },
-    "trades": {
-      "status": "ok",
-      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:25:51.103Z",
-      "count": 1503,
-      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 3 pools."
     },
     "launchTrades": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
-      "fetchedAt": "2026-12-07T05:26:07.131Z",
+      "fetchedAt": "2026-12-09T03:25:49.925Z",
       "count": 0
     },
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:26:07.131Z",
+      "fetchedAt": "2026-12-09T03:25:48.962Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
+    },
+    "trades": {
+      "status": "ok",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-09T03:25:51.243Z",
+      "count": 1503,
+      "note": "Trades over $1,000 only; the window was too busy to fetch every trade. From 3 pools."
     }
   },
   "status": "dead",
@@ -134,10 +135,10 @@
   "stats": {
     "peakPrice": 0.007084233579205819,
     "peakAt": 1733356800,
-    "currentPrice": 0.00006849451953,
-    "drawdown": 0.990331414292853,
+    "currentPrice": 0.00006729206153,
+    "drawdown": 0.9905011514968224,
     "launchedAt": 1733349600,
-    "lifespanDays": 732.1893402777778
+    "lifespanDays": 733.9907638888889
   },
   "series": {
     "resolution": "hour",
@@ -5806,8 +5807,8 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.990331414292853,
-      "display": "99.0%",
+      "value": 0.9905011514968224,
+      "display": "99.1%",
       "kind": "derived",
       "sources": [
         "ohlcvHourly",
@@ -5845,7 +5846,7 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 1.3491551636396638e-7,
+      "value": 5.4203931046786766e-8,
       "display": "under 0.1%",
       "kind": "derived",
       "sources": [
@@ -5858,8 +5859,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.12047453703703703,
-      "display": "3 h",
+      "value": 0.23592592592592593,
+      "display": "6 h",
       "kind": "observed",
       "sources": [
         "token"
@@ -5921,7 +5922,7 @@
     {
       "id": "top10",
       "label": "Supply held by top 10 wallets",
-      "value": 0.876533,
+      "value": 0.876534,
       "display": "87.7%",
       "kind": "observed",
       "sources": [
@@ -5955,6 +5956,7 @@
       "tone": "good"
     }
   ],
+  "health": null,
   "wallets": [
     {
       "address": "HiiqhjDF8hgeBbnbZNdkyjx6Wvy2oefvh85GokojbRnN",

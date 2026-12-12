@@ -1,8 +1,8 @@
 {
-  "method": "method v0.9",
+  "method": "method v1.0",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:27:42.797Z",
-  "collectedAt": "2026-12-07T05:27:24.092Z",
+  "generatedAt": "2026-12-07T06:47:13.498Z",
+  "collectedAt": "2026-12-07T06:47:07.853Z",
   "synthetic": false,
   "token": {
     "address": "J149HSkELP6ZYQ3vX9JVWpnXms15htJViEeNBjuCpump",
@@ -12,6 +12,7 @@
     "imageUrl": "https://assets.geckoterminal.com/8kb5hoqwd9tml1d41p0cr15si1u6",
     "priceUsd": 0.00001380209543,
     "reserveUsd": 1762.2603085571488,
+    "marketCapUsd": 13802.09543,
     "volume24hUsd": 0,
     "lastTradeAt": 1794335620
   },
@@ -27,53 +28,53 @@
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:27:24.477Z"
+      "fetchedAt": "2026-12-07T06:47:08.775Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:27:24.477Z",
+      "fetchedAt": "2026-12-07T06:47:08.775Z",
       "count": 3
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:27:25.315Z"
+      "fetchedAt": "2026-12-07T06:47:09.671Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:27:25.611Z",
+      "fetchedAt": "2026-12-07T06:47:10.239Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:27:26.246Z",
+      "fetchedAt": "2026-12-07T06:47:10.566Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:27:25.549Z",
+      "fetchedAt": "2026-12-07T06:47:10.030Z",
       "count": 50
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:27:26.643Z",
+      "fetchedAt": "2026-12-07T06:47:10.974Z",
       "count": 113
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:27:27.238Z",
+      "fetchedAt": "2026-12-07T06:47:11.495Z",
       "count": 354
     },
     "ohlcvFine": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/minute",
-      "fetchedAt": "2026-12-07T05:27:27.663Z",
+      "fetchedAt": "2026-12-07T06:47:12.398Z",
       "count": 300
     },
     "trades": {
@@ -92,7 +93,7 @@
     "liquidity": {
       "status": "empty",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:27:42.117Z",
+      "fetchedAt": "2026-12-07T06:47:13.203Z",
       "count": 0
     }
   },
@@ -128,7 +129,7 @@
       "stage": "today",
       "label": "Today",
       "t": null,
-      "text": "It now trades over 99% below its peak and hasn't traded for 26 days."
+      "text": "It now trades over 99% below its peak and hasn't traded for 27 days."
     }
   ],
   "stats": {
@@ -3091,8 +3092,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 26.454189814814814,
-      "display": "26 days",
+      "value": 26.509409722222223,
+      "display": "27 days",
       "kind": "observed",
       "sources": [
         "token"
@@ -3202,6 +3203,7 @@
       "tone": "good"
     }
   ],
+  "health": null,
   "wallets": [
     {
       "address": "6Xbhk8sWJBPUt3mETJxFkWiWqTJkJytrQQ1khaEGn4h8",

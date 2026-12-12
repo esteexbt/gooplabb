@@ -1,8 +1,8 @@
 {
-  "method": "method v0.9",
+  "method": "method v1.0",
   "chain": "solana",
-  "generatedAt": "2026-12-07T05:27:50.092Z",
-  "collectedAt": "2026-12-07T05:27:44.412Z",
+  "generatedAt": "2026-12-07T06:47:20.660Z",
+  "collectedAt": "2026-12-07T06:47:13.700Z",
   "synthetic": false,
   "token": {
     "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
@@ -10,65 +10,72 @@
     "symbol": "TRUMP",
     "hiddenChars": false,
     "imageUrl": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
-    "priceUsd": 0.7519672588,
-    "reserveUsd": 4278770.226866032,
-    "volume24hUsd": 2738511.61693073,
-    "lastTradeAt": 1796621020
+    "priceUsd": 0.7481019932,
+    "reserveUsd": 4293923.669515866,
+    "marketCapUsd": 227324283.152526,
+    "volume24hUsd": 2829176.98317153,
+    "lastTradeAt": 1796625628
   },
   "primaryPool": {
     "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
     "name": "TRUMP / USDC",
     "dex": "meteora",
     "createdAt": 1737183238,
-    "reserveUsd": 3164625.0268,
+    "reserveUsd": 3168119.8223,
     "pairedWith": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
   },
   "coverage": {
     "token": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:27:44.850Z"
+      "fetchedAt": "2026-12-07T06:47:14.092Z"
     },
     "pools": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}?include=top_pools",
-      "fetchedAt": "2026-12-07T05:27:44.850Z",
+      "fetchedAt": "2026-12-07T06:47:14.092Z",
       "count": 20
     },
     "info": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/info",
-      "fetchedAt": "2026-12-07T05:27:46.005Z"
+      "fetchedAt": "2026-12-07T06:47:14.946Z"
     },
     "topHolders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_holders",
-      "fetchedAt": "2026-12-07T05:27:46.007Z",
+      "fetchedAt": "2026-12-07T06:47:15.016Z",
       "count": 40
     },
     "topTraders": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/top_traders",
-      "fetchedAt": "2026-12-07T05:27:46.573Z",
+      "fetchedAt": "2026-12-07T06:47:15.881Z",
       "count": 50
     },
     "holdersChart": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/tokens/{token}/holders_chart",
-      "fetchedAt": "2026-12-07T05:27:47.121Z",
+      "fetchedAt": "2026-12-07T06:47:15.878Z",
       "count": 100
     },
     "ohlcvDaily": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/day",
-      "fetchedAt": "2026-12-07T05:27:47.575Z",
+      "fetchedAt": "2026-12-07T06:47:16.308Z",
       "count": 665
     },
     "ohlcvHourly": {
       "status": "ok",
       "endpoint": "/onchain/networks/solana/pools/{pool}/ohlcv/hour",
-      "fetchedAt": "2026-12-07T05:27:49.222Z",
+      "fetchedAt": "2026-12-07T06:47:18.069Z",
       "count": 720
+    },
+    "recentTrades": {
+      "status": "partial",
+      "endpoint": "/onchain/networks/solana/pools/{pool}/trades/range",
+      "fetchedAt": "2026-12-07T06:47:18.784Z",
+      "count": 600
     },
     "trades": {
       "status": "missing",
@@ -78,7 +85,7 @@
     "liquidity": {
       "status": "unsupported",
       "endpoint": "/onchain/networks/solana/pools/{pool}/liquidity_events",
-      "fetchedAt": "2026-12-07T05:27:49.235Z",
+      "fetchedAt": "2026-12-07T06:47:19.722Z",
       "note": "CoinGecko covers PumpSwap and Meteora DAMM v2 pools on Solana; this token's pools are on other exchanges."
     }
   },
@@ -120,10 +127,10 @@
   "stats": {
     "peakPrice": 73.19146229907909,
     "peakAt": 1737316800,
-    "currentPrice": 0.7519672588,
-    "drawdown": 0.9897260249326996,
+    "currentPrice": 0.7481019932,
+    "drawdown": 0.98977883526711,
     "launchedAt": 1737183238,
-    "lifespanDays": 687.9372916666666
+    "lifespanDays": 687.990625
   },
   "series": {
     "resolution": "hour",
@@ -5919,7 +5926,7 @@
     {
       "id": "drawdown",
       "label": "Below peak price",
-      "value": 0.9897260249326996,
+      "value": 0.98977883526711,
       "display": "99.0%",
       "kind": "derived",
       "sources": [
@@ -5958,8 +5965,8 @@
     {
       "id": "volume_ratio",
       "label": "Recent volume vs busiest day",
-      "value": 0.048363656624503586,
-      "display": "4.8%",
+      "value": 0.048564485606378716,
+      "display": "4.9%",
       "kind": "derived",
       "sources": [
         "ohlcvDaily"
@@ -5971,8 +5978,8 @@
     {
       "id": "quiet_days",
       "label": "Since last trade",
-      "value": 0.0028935185185185184,
-      "display": "4 min",
+      "value": 0.004768518518518518,
+      "display": "7 min",
       "kind": "observed",
       "sources": [
         "token"
@@ -6029,6 +6036,91 @@
       "tone": "good"
     }
   ],
+  "health": {
+    "checks": [
+      {
+        "id": "holders",
+        "label": "Who holds it",
+        "finding": "The top 10 wallets hold 88.2% of supply. Some of these can be pools or exchange wallets, which don't sell like people do.",
+        "flag": "watch",
+        "sources": [
+          "info"
+        ],
+        "precedent": {
+          "text": "Insiders and snipers held 80–90% of Hawk Tuah's supply at launch. It fell 91% in under three hours.",
+          "source": "https://cointelegraph.com/news/hawk-tuah-memecoin-dumps-90-percent-outrage-token-launch-insider",
+          "sourceLabel": "Cointelegraph"
+        }
+      },
+      {
+        "id": "developer",
+        "label": "The developer's share",
+        "finding": "The developer address holds 0.00% of supply.",
+        "flag": "clear",
+        "sources": [
+          "info"
+        ]
+      },
+      {
+        "id": "authority",
+        "label": "What the code allows",
+        "finding": "Mint and freeze authority are both revoked: no one can create new tokens or freeze wallets.",
+        "flag": "clear",
+        "sources": [
+          "info"
+        ]
+      },
+      {
+        "id": "depth",
+        "label": "How deep the pools are",
+        "finding": "$4.29M of liquidity against a $227.32M market cap (1.9%). Selling a small slice of supply would move the price a lot.",
+        "flag": "watch",
+        "sources": [
+          "token",
+          "pools"
+        ],
+        "precedent": {
+          "text": "Doraemon's pool was thin enough that one wallet selling its 2.5M tokens took the price down 99% within minutes.",
+          "source": "https://cryptopotato.com/was-doraemon-dorae-the-latest-solana-based-meme-coin-to-be-rug-pulled/",
+          "sourceLabel": "CryptoPotato"
+        }
+      },
+      {
+        "id": "selling",
+        "label": "Who is selling now",
+        "finding": "$122.9K sold in the last 24 hours by 33 wallets; the three biggest made 88% of it. Busy day: only part of the trades were fetched.",
+        "flag": "watch",
+        "sources": [
+          "recentTrades"
+        ],
+        "precedent": {
+          "text": "One wallet sold 7.68M Ralph tokens within an hour, and the price fell about 80% in four hours.",
+          "source": "https://ambcrypto.com/ralph-memecoin-collapses-by-97-after-developer-sale-sparks-backlash-details/",
+          "sourceLabel": "AMBCrypto"
+        }
+      },
+      {
+        "id": "liquidity",
+        "label": "Liquidity leaving",
+        "finding": "CoinGecko has no liquidity records for this token's exchanges, so a pull wouldn't show here.",
+        "flag": "unknown",
+        "sources": [
+          "liquidity"
+        ]
+      },
+      {
+        "id": "holder_trend",
+        "label": "Holders coming or going",
+        "finding": "694,145 holders, up under 1% in 35 days.",
+        "flag": "clear",
+        "sources": [
+          "holdersChart"
+        ]
+      }
+    ],
+    "watch": 3,
+    "known": 6
+  },
   "wallets": [
     {
       "address": "BMnT51N4iSNhWU5PyFFgWwFvN1jgaiiDr9ZHgnkm3iLJ",
@@ -6092,6 +6184,10 @@
     }
   ],
   "gaps": [
+    {
+      "source": "recentTrades",
+      "message": "Trades in the last 24 hours: only part of the data was retrieved."
+    },
     {
       "source": "trades",
       "message": "Trades around the collapse: not fetched. No sharp collapse to investigate."
