@@ -113,6 +113,7 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
         </div>
       </section>
 
+      <div className="report-layout">
       <ReportNav
         watchId="verdict-card"
         sections={sections}
@@ -127,6 +128,7 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
           ],
         }}
       />
+      <div className="report-main">
 
       {/* Health check, for tokens still trading: conditions seen in documented collapses, measured here. */}
       {health ? (
@@ -229,7 +231,7 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
 
       {/* 5. Evidence */}
       {report.signals.length ? (
-        <Section id="evidence" title="Evidence" lede="What was measured, the rule each measurement is held to, and the result. Marked rows are the ones the verdict rests on.">
+        <Section id="evidence" title="Evidence" lede="What was measured, the rule each measurement is held to, and the result. Rows with a dot are the ones the verdict rests on.">
           <div className="table-wrap">
             <table className="data evidence">
               <thead>
@@ -318,6 +320,8 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
         </details>
         {report.synthetic ? null : <Attribution />}
       </Section>
+      </div>
+      </div>
     </article>
   );
 }

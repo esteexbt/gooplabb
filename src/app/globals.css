@@ -297,13 +297,6 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 400; 
   .cause-card ul li { font-size: var(--s-13); }
 }
 
-.casefiles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.casefiles a { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.casefiles .name { font-size: var(--s-17); font-weight: 500; }
-.casefiles .cause { color: var(--muted); }
-.casefiles .when { color: var(--faint); font-size: var(--s-13); }
-.casefiles a:hover .name { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
-@media (max-width: 640px) { .casefiles a { grid-template-columns: 1fr; gap: 2px; } }
 .empty { color: var(--muted); padding: 24px; border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
 
 /* ---------- report ----------
@@ -379,10 +372,11 @@ html { scroll-behavior: smooth; }
 }
 
 /* Sections */
-.section-block { margin-top: 64px; }
-.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.section-block { margin-top: 20px; padding: 32px 36px 36px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.section-block .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 24px; }
+.section-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .section-head h2 { font-size: var(--s-26); font-weight: 400; letter-spacing: -0.025em; }
-.section-head p { margin: 0; color: var(--faint); font-size: var(--s-13); max-width: 70ch; }
+.section-head p { margin: 0; color: var(--faint); font-size: var(--s-13); line-height: 1.5; max-width: 64ch; text-wrap: pretty; }
 
 /* What happened: horizontal steps that share one line */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0 28px; }
@@ -491,19 +485,12 @@ td.status[data-s="error"]::before { background: var(--death); }
 .ph-name { width: 11em; height: 1.1em; }
 .ph-addr { width: 8em; height: 0.7em; margin-top: 8px; }
 .skeleton .headline.working { color: var(--muted); font-weight: 300; }
-.reading { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; font-size: var(--s-15); }
-.reading li { display: flex; gap: 12px; align-items: baseline; }
-.reading .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--text); flex: none; transform: translateY(-1px); animation: breathe 1.8s ease-in-out infinite; }
-.reading li:nth-child(2) .pulse { animation-delay: 0.3s; }
-.reading li:nth-child(3) .pulse { animation-delay: 0.6s; }
-.reading li:nth-child(4) .pulse { animation-delay: 0.9s; }
-.reading-note { font-size: var(--s-13); margin: 22px 0 0; }
 .ph-steps li { display: grid; gap: 10px; align-content: start; }
 .ph-steps .ph-line { width: 60%; }
 .ph-steps .ph-line.wide { width: 90%; }
 .ph-chart { height: 380px; border-radius: var(--r-lg); background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 25%, var(--surface); border: 1px solid var(--line); animation: breathe 1.8s ease-in-out infinite; }
 @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-@media (prefers-reduced-motion: reduce) { .ph, .reading .pulse, .ph-chart { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ph, .ph-chart { animation: none; } }
 @media (max-width: 720px) { .ph-chart { height: 240px; } }
 
 /* ---------- obituary ---------- */
@@ -639,7 +626,7 @@ td[data-tone] { color: var(--tone); }
   .method-hero { padding-top: 32px; }
   .method-hero .lede { font-size: var(--s-17); }
   .section { margin-top: 80px; }
-  .section-block { margin-top: 48px; }
+  .section-block { margin-top: 14px; padding: 22px 18px 24px; }
   .site-foot { margin-top: 112px; padding-top: 36px; }
   .foot-cols { gap: 28px 40px; }
   .foot-legal { margin-top: 40px; }
@@ -930,12 +917,6 @@ td[data-tone] { color: var(--tone); }
 .ag-flags li + li { border-left: 1px solid var(--line); }
 .ag-flags p { margin: 0; color: var(--muted); }
 
-.ag-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.ag-groups > section { padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
-.ag-groups h3 { margin: 0 0 18px; font-size: var(--s-17); font-weight: 600; }
-.ag-groups dl { margin: 0; display: grid; gap: 14px; }
-.ag-groups dt { font-family: var(--mono); font-size: var(--s-13); color: var(--text); }
-.ag-groups dd { margin: 4px 0 0; color: var(--muted); font-size: var(--s-15); }
 .ag-full { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .ag-full summary { cursor: pointer; padding: 20px 28px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; }
 .ag-full summary::-webkit-details-marker { display: none; }
@@ -954,7 +935,7 @@ td[data-tone] { color: var(--tone); }
 @media (max-width: 900px) {
   .ag-console { grid-template-columns: 1fr; }
   .ag-req { border-right: 0; border-bottom: 1px solid var(--line); }
-  .ag-states, .ag-flags, .ag-groups, .ag-rules { grid-template-columns: 1fr; }
+  .ag-states, .ag-flags, .ag-rules { grid-template-columns: 1fr; }
   .ag-flags li + li { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
@@ -991,7 +972,7 @@ td[data-tone] { color: var(--tone); }
 @media (max-width: 560px) {
   /* Text keeps the normal page margin; only cards reach out closer to the screen edge. */
   .cause-card, .preview, .summary, .health li, .hc-demo-panel, .hc-demo-key li, .home-agent,
-  .ag-console, .ag-states li, .ag-flags, .ag-groups > section, .ag-rules li, .ag-full { margin-left: -8px; margin-right: -8px; }
+  .ag-console, .ag-states li, .ag-flags, .ag-rules li, .ag-full { margin-left: -8px; margin-right: -8px; }
   .cause-card { padding-left: 16px; padding-right: 16px; }
   .hc-demo-panel li { padding-left: 16px; padding-right: 16px; }
   .ag-console { width: auto; align-self: stretch; }
@@ -1143,3 +1124,19 @@ td[data-tone] { color: var(--tone); }
 .wd-empty { color: var(--muted); font-size: var(--s-15); margin: 0; }
 .wd-empty a { color: var(--text); }
 .wd-note { font-size: var(--s-13, 0.8125rem); margin: 16px 0 0; text-align: center; }
+
+/* Report on wide screens: the section bar becomes a rail beside the report. */
+@media (min-width: 1100px) {
+  .report-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; margin-top: 40px; align-items: start; }
+  .report-layout > .report-bar { position: sticky; top: calc(var(--head-offset, 0px) + 28px); margin: 0; padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 20px; }
+  .report-layout > .report-bar .bar-mini { display: none; }
+  .report-layout > .report-bar .bar-links { flex-direction: column; gap: 2px; margin: 0; overflow: visible; width: auto; }
+  .report-layout > .report-bar .bar-links a { padding: 8px 14px; font-size: var(--s-15); }
+  .report-main > :first-child { margin-top: 0; }
+}
+
+/* Inside a section card, the card's edge closes the list: no rule under the last row. */
+.section-block table tbody tr:last-child,
+.section-block table tbody tr:last-child > td,
+.section-block .gaps li:last-child { border-bottom: 0; }
+.section-block table tbody tr:last-child > td { padding-bottom: 0; }

@@ -1,6 +1,7 @@
 import { DEFAULT_CHAIN, getChain } from "@/lib/chains";
 import { API_LIMIT, callerKey, rateLimit } from "@/lib/rateLimit";
 import { getReport } from "@/lib/reportCache";
+import { statusFor } from "@/lib/apiErrors";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -19,8 +20,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/report/[address]
 
   const result = await getReport(chain, address);
   if ("error" in result) {
-    const status = result.error === "not_found" ? 404 : result.error === "no_key" ? 503 : 502;
-    return Response.json({ error: result.error, message: result.message }, { status });
+    return Response.json({ error: result.error, message: result.message }, { status: statusFor(result.error) });
   }
   return Response.json(result, { headers: { "cache-control": "no-store" } });
 }

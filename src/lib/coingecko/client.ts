@@ -45,14 +45,6 @@ function getConfig(): CgConfig {
   };
 }
 
-export function isConfigured(): boolean {
-  return getConfig().key !== null;
-}
-
-export function currentPlan(): CgPlan {
-  return getConfig().plan;
-}
-
 // ---- budget -------------------------------------------------------------
 const budgetState = { windowStart: Date.now(), used: 0 };
 
@@ -65,10 +57,6 @@ function takeBudget(limit: number): boolean {
   if (budgetState.used >= limit) return false;
   budgetState.used += 1;
   return true;
-}
-
-export function budgetUsage() {
-  return { used: budgetState.used, limit: getConfig().budgetPerHour };
 }
 
 // ---- in-memory cache (per server instance) ------------------------------

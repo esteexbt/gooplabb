@@ -3,15 +3,13 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import { Attribution, Footer, Header } from "@/components/Chrome";
-import { VERDICT_TONE } from "@/components/ReportView";
+import { VerdictLink } from "@/components/VerdictLink";
 import { WalletSwitch } from "@/components/WalletSwitch";
 import { WalletPasteForm } from "@/components/WalletPasteForm";
-import { toAgentView } from "@/lib/agentView";
 import { DEFAULT_CHAIN, getChain } from "@/lib/chains";
 import { getWalletBalances } from "@/lib/coingecko/endpoints";
 import { cleanText, shortAddress, usd } from "@/lib/format";
-import { rateLimit } from "@/lib/rateLimit";
-import { getReport } from "@/lib/reportCache";
+import { callerKey, rateLimit } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -53,29 +51,6 @@ async function loadRows(owner: string): Promise<Row[] | { error: string }> {
     .filter((r) => r.amount > 0);
 }
 
-/** One token's answer, streamed in when its report is built. */
-async function Verdict({ mint }: { mint: string }) {
-  const report = await getReport(getChain(DEFAULT_CHAIN)!, mint);
-  if ("error" in report) return <span className="faint">Report unavailable</span>;
-  const v = toAgentView(report);
-  if (v.state === "alive" && v.health) {
-    const watch = v.health.watch;
-    return (
-      <Link href={`/token/${mint}`} className="ob-cause" data-tone={watch ? "warn" : "good"}>
-        {watch ? `${watch} of ${v.health.known} checks on Watch` : `All ${v.health.known} known checks clear`}
-      </Link>
-    );
-  }
-  const tone = VERDICT_TONE[report.verdict.cls];
-  const label = v.state === "dead" ? "Dead" : v.state === "dying" ? "Dying" : v.state === "too_new" ? "Too new" : "";
-  return (
-    <Link href={`/token/${mint}`} className="ob-cause" data-tone={tone === "neutral" ? undefined : tone}>
-      {label ? `${label}: ` : ""}
-      {report.verdict.headline}
-    </Link>
-  );
-}
-
 async function Holdings({ owner }: { owner: string }) {
   const rows = await loadRows(owner);
   if ("error" in rows) return <p className="ob-empty">{rows.error}</p>;
@@ -107,7 +82,7 @@ async function Holdings({ owner }: { owner: string }) {
                 <td className="ob-cause-cell">
                   {i < REPORTS_SHOWN ? (
                     <Suspense fallback={<span className="faint ob-reading">Reading the evidence…</span>}>
-                      <Verdict mint={r.mint} />
+                      <VerdictLink mint={r.mint} withState />
                     </Suspense>
                   ) : (
                     <Link href={`/token/${r.mint}`} className="ob-run">Run the report</Link>
@@ -128,9 +103,7 @@ async function Holdings({ owner }: { owner: string }) {
 export default async function WalletPage(props: PageProps<"/wallet/[address]">) {
   const { address } = await props.params;
   const chain = getChain(DEFAULT_CHAIN)!;
-  const h = await headers();
-  const caller = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local";
-  const limited = !rateLimit(`wallet:${caller}`).ok;
+  const limited = !rateLimit(`wallet:${callerKey(await headers())}`).ok;
 
   return (
     <>

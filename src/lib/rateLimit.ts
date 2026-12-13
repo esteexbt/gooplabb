@@ -25,6 +25,7 @@ export function rateLimit(key: string, now = Date.now()): { ok: true; remaining:
 const LOCAL = "local";
 
 /** The caller's address as seen by the host. Vercel always sets x-forwarded-for. */
-export function callerKey(req: Request): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || LOCAL;
+export function callerKey(from: Request | Headers): string {
+  const h = from instanceof Headers ? from : from.headers;
+  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || LOCAL;
 }

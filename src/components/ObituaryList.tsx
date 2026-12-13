@@ -1,22 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { VERDICT_TONE } from "@/components/ReportView";
+import { VerdictLink } from "@/components/VerdictLink";
+import { dexName } from "@/lib/analysis/analyse";
 import { THRESHOLDS as T } from "@/lib/analysis/config";
-import { DEFAULT_CHAIN, getChain } from "@/lib/chains";
 import { pct, shortAddress, usd } from "@/lib/format";
 import type { ObituaryEntry } from "@/lib/obituary";
 import type { Obituary } from "@/lib/obituaryData";
-import { getReport } from "@/lib/reportCache";
-
-const DEX: Record<string, string> = {
-  "pump-fun": "pump.fun",
-  pumpswap: "PumpSwap",
-  raydium: "Raydium",
-  "raydium-clmm": "Raydium CLMM",
-  "meteora-damm-v2": "Meteora DAMM v2",
-  meteora: "Meteora",
-  orca: "Orca",
-};
 
 function ago(iso: string | null, now: number): string {
   if (!iso) return "–";
@@ -24,18 +13,6 @@ function ago(iso: string | null, now: number): string {
   if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
   if (s < 86400 * 2) return `${Math.round(s / 3600)} h ago`;
   return `${Math.round(s / 86400)} days ago`;
-}
-
-/** The cause of death, from the full report. Streams in after the list. */
-async function Cause({ mint }: { mint: string }) {
-  const report = await getReport(getChain(DEFAULT_CHAIN)!, mint, { long: true });
-  if ("error" in report) return <span className="faint">Report unavailable</span>;
-  const tone = VERDICT_TONE[report.verdict.cls];
-  return (
-    <Link href={`/token/${mint}`} className="ob-cause" data-tone={tone === "neutral" ? undefined : tone}>
-      {report.verdict.headline}
-    </Link>
-  );
 }
 
 function Row({ e, rank, now, sharedTicker }: { e: ObituaryEntry; rank: number; now: number; sharedTicker: boolean }) {
@@ -47,7 +24,7 @@ function Row({ e, rank, now, sharedTicker }: { e: ObituaryEntry; rank: number; n
           <span className="faint"> / {e.quote}</span>
         </Link>
         <span className="ob-sub faint">
-          <span className="mono">{shortAddress(e.mint)}</span>, {e.dex ? (DEX[e.dex] ?? e.dex) : "unknown DEX"}
+          <span className="mono">{shortAddress(e.mint)}</span>, {dexName(e.dex) ?? "unknown DEX"}
         </span>
         {sharedTicker || e.hiddenChars ? (
           <span className="ob-flags">
@@ -63,7 +40,7 @@ function Row({ e, rank, now, sharedTicker }: { e: ObituaryEntry; rank: number; n
       <td className="ob-cause-cell">
         {rank < T.obituary.reportsShown ? (
           <Suspense fallback={<span className="faint ob-reading">Reading the evidence…</span>}>
-            <Cause mint={e.mint} />
+            <VerdictLink mint={e.mint} long />
           </Suspense>
         ) : (
           <Link href={`/token/${e.mint}`} className="ob-run">Run the report</Link>

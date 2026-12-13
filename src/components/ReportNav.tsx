@@ -19,6 +19,10 @@ interface MiniSummary {
  * A bar under the report summary with links to each section. It sticks to the top while
  * you scroll; once the summary is out of view it also shows the token and its verdict.
  */
+/** On wide screens the bar is a rail beside the report, so it takes no height above the sections. */
+const isRail = (el: HTMLElement | null) => !!el && getComputedStyle(el).flexDirection === "column";
+const heightOf = (el: HTMLElement | null) => (isRail(el) ? 0 : el?.offsetHeight ?? 0);
+
 export function ReportNav({ sections, mini, watchId }: { sections: NavSection[]; mini: MiniSummary; watchId: string }) {
   const [showMini, setShowMini] = useState(false);
   const [active, setActive] = useState<string | null>(sections[0]?.id ?? null);
@@ -41,7 +45,7 @@ export function ReportNav({ sections, mini, watchId }: { sections: NavSection[];
     const update = () => {
       frame = 0;
       if (jumping.current) return;
-      const line = (bar.current?.getBoundingClientRect().bottom ?? 0) + 40;
+      const line = isRail(bar.current) ? 160 : (bar.current?.getBoundingClientRect().bottom ?? 0) + 40;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       let current = els[0]?.id ?? null;
       for (const el of els) {
@@ -77,7 +81,7 @@ export function ReportNav({ sections, mini, watchId }: { sections: NavSection[];
     const el = bar.current;
     if (!el) return;
     const root = document.documentElement;
-    const set = () => root.style.setProperty("--bar-h", `${el.offsetHeight}px`);
+    const set = () => root.style.setProperty("--bar-h", `${heightOf(el)}px`);
     set();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(set);
@@ -101,7 +105,7 @@ export function ReportNav({ sections, mini, watchId }: { sections: NavSection[];
     const target = () => {
       const top = el.getBoundingClientRect().top + window.scrollY;
       const head = up ? (document.querySelector(".site-head") as HTMLElement | null)?.offsetHeight ?? 0 : 0;
-      return Math.max(0, top - head - (bar.current?.offsetHeight ?? 0) - 20);
+      return Math.max(0, top - head - heightOf(bar.current) - 20);
     };
     jumping.current = true;
     setActive(id);
