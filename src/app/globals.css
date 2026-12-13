@@ -305,6 +305,7 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 400; 
  * 26 (section titles), 48 (the verdict).
  */
 .notice { display: flex; gap: 10px; align-items: baseline; padding: 12px 16px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--muted); font-size: var(--s-13); margin: 8px 0 0; }
+.notice-link { margin-left: auto; padding-left: 16px; color: var(--text); white-space: nowrap; }
 .notice::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--caution); flex: none; transform: translateY(-1px); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -36,7 +36,18 @@ const dropTone = (d: number | null): Tone | undefined => (d === null ? undefined
 
 const COVERAGE_TEXT = { ok: "Loaded", partial: "Partial", empty: "No records", unsupported: "Not available", plan: "Needs Analyst plan", missing: "Not fetched", error: "Failed" } as const;
 
-export function ReportView({ report, notice, sharePath }: { report: Report; notice?: string; sharePath?: string }) {
+export function ReportView({
+  report,
+  notice,
+  noticeLink,
+  sharePath,
+}: {
+  report: Report;
+  notice?: string;
+  /** An action shown at the right end of the notice. */
+  noticeLink?: { href: string; label: string };
+  sharePath?: string;
+}) {
   const chain = CHAINS[report.chain];
   const { verdict, stats, token } = report;
   const ext = (href: string, label: React.ReactNode, className?: string) =>
@@ -60,7 +71,12 @@ export function ReportView({ report, notice, sharePath }: { report: Report; noti
 
   return (
     <article className="report">
-      {notice ? <p className="notice">{notice}</p> : null}
+      {notice ? (
+        <p className="notice">
+          <span>{notice}</span>
+          {noticeLink ? <Link className="notice-link" href={noticeLink.href}>{noticeLink.label}</Link> : null}
+        </p>
+      ) : null}
 
       {/* 1. Summary: one card. Left, the verdict. Right, the numbers. */}
       <section className="summary card" id="verdict-card" data-tone={vTone} aria-label="Summary">

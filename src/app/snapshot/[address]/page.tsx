@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { ReportView } from "@/components/ReportView";
@@ -27,10 +26,8 @@ export default async function SnapshotPage(props: PageProps<"/snapshot/[address]
           report={report}
           sharePath={`/snapshot/${address}`}
           notice={`Saved report. Data collected ${dateTime(Math.floor(Date.parse(report.collectedAt) / 1000))} and not updated since.`}
+          noticeLink={{ href: `/token/${address}`, label: "Run a fresh report" }}
         />
-        <p style={{ marginTop: 32 }}>
-          <Link href={`/token/${address}`}>Run a fresh report with live data</Link>
-        </p>
       </main>
       <Footer />
     </>
