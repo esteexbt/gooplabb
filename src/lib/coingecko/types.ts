@@ -69,6 +69,23 @@ export interface TokenDataResponse {
   included?: PoolResource[];
 }
 
+/** /onchain/wallets/{address}/balances (Analyst plan and up). */
+export interface WalletBalance {
+  network: string;
+  address: string;
+  token_type: string;
+  name?: string | null;
+  symbol?: string | null;
+  decimals?: number | null;
+  balance?: string | null;
+  balance_raw?: string | null;
+  price_usd?: string | null;
+  value_usd?: string | null;
+}
+export interface WalletBalancesResponse {
+  data: { id: string; type: string; attributes: { total_value_usd?: string | null; total_holdings?: number; balances: WalletBalance[] } };
+}
+
 export interface PoolsResponse {
   data: PoolResource[];
 }

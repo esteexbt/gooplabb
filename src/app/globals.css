@@ -1117,3 +1117,29 @@ td[data-tone] { color: var(--tone); }
 @keyframes ph-sweep { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .skeleton .ph::after { animation: none; } }
 @media (max-width: 720px) { .ph-verdict .ph-headline { height: 2rem; width: 75%; } }
+
+/* Wallet check */
+.wallet-entry { display: grid; gap: 14px; max-width: 560px; margin: 32px auto 0; }
+
+.wallet-entry .dock-slot, .wallet-entry .dock-bar { width: 100%; }
+.wallet-paste .search { max-width: none; }
+.wallet-error { color: var(--death); font-size: var(--s-15); margin: 0; }
+.wallet-note { font-size: var(--s-13, 0.8125rem); margin: 0; }
+.wallet-switch { margin-top: 20px; background: none; border: 0; padding: 4px 0; color: var(--muted); font: inherit; font-size: var(--s-15); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wallet-switch:hover { color: var(--text); }
+.wallet-connect { justify-self: center; }
+.wallet-dialog { width: min(420px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--line-strong); border-radius: 28px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.wallet-dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+.wd-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.wd-head h2 { font-size: var(--s-17); font-weight: 500; margin: 0; }
+.wd-close { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.wd-close:hover { background: var(--surface-2); color: var(--text); }
+.wd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wd-list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 18px 8px 8px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: var(--s-15); text-align: left; cursor: pointer; }
+.wd-list button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-strong); }
+.wd-list button:disabled { opacity: 0.6; cursor: default; }
+.wd-list img { width: 32px; height: 32px; border-radius: 999px; flex: none; }
+.wd-state { margin-left: auto; font-size: var(--s-13, 0.8125rem); }
+.wd-empty { color: var(--muted); font-size: var(--s-15); margin: 0; }
+.wd-empty a { color: var(--text); }
+.wd-note { font-size: var(--s-13, 0.8125rem); margin: 16px 0 0; text-align: center; }

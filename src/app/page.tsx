@@ -108,6 +108,14 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="section home-section" aria-labelledby="wallet-h">
+          <h2 id="wallet-h">Check everything you hold</h2>
+          <p className="section-lede">Connect or paste a Solana wallet. Every token in it gets checked at once: which already died and how, and which live ones show warning signs. Read-only, nothing to sign.</p>
+          <p className="ob-more">
+            <Link href="/wallet">Check your wallet</Link>
+          </p>
+        </section>
+
         <section className="section home-section" aria-labelledby="agents-h">
           <h2 id="agents-h">For trading agents too</h2>
           <p className="section-lede">The same answer as JSON, one request per token, so an agent can check a token before it trades.</p>

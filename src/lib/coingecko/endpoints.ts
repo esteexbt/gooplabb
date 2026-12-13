@@ -8,6 +8,7 @@ import type {
   Timeframe,
   TokenDataResponse,
   TokenInfoResponse,
+  WalletBalancesResponse,
   TopHoldersResponse,
   TopTradersResponse,
   TradesResponse,
@@ -30,6 +31,14 @@ export function getToken(network: string, token: string): Promise<CgResult<Token
 }
 
 /** Every pool the token trades in (first page, up to 20), including old ones the token lookup leaves out. */
+/** Tokens a wallet holds on one network, largest value first (used by the wallet check). */
+export function getWalletBalances(network: string, wallet: string): Promise<CgResult<WalletBalancesResponse>> {
+  return cgGet(`/onchain/wallets/${e(wallet)}/balances`, { networks: network, token_type: "non_native", sort: "value_usd_desc", per_page: 100 }, {
+    endpoint: "/onchain/wallets/{address}/balances",
+    ttl: 120,
+  });
+}
+
 export function getTokenPools(network: string, token: string): Promise<CgResult<PoolsResponse>> {
   return cgGet(`${n(network)}/tokens/${e(token)}/pools`, { page: 1 }, {
     endpoint: `/onchain/networks/${network}/tokens/{token}/pools`,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { FootScene } from "./FootScene";
 import { AddressForm } from "./AddressForm";
 import { GoopMark } from "./GoopMark";
@@ -20,15 +21,25 @@ function Wordmark() {
  * "scroll" shows it once you've scrolled down and brought the header back; "dock" (homepage)
  * lets the hero search travel up into it.
  */
-export function Header({ current, search = "always" }: { current?: "method" | "obituary"; search?: "always" | "scroll" | "dock" }) {
+export function Header({
+  current,
+  search = "always",
+  form,
+}: {
+  current?: "method" | "obituary" | "wallet";
+  search?: "always" | "scroll" | "dock";
+  /** The header's search box; the token search when left out. */
+  form?: ReactNode;
+}) {
   return (
     <StickyHead dock={search === "dock"}>
       <Wordmark />
       <div className="head-search" data-mode={search}>
-        {search === "dock" ? <AddressForm compact shareKey="home" placeholder="Paste a Solana token address or link" submitLabel="Run report" /> : <AddressForm compact />}
+        {form ?? (search === "dock" ? <AddressForm compact shareKey="home" placeholder="Paste a Solana token address or link" submitLabel="Run report" /> : <AddressForm compact />)}
       </div>
       <nav className="site-nav" aria-label="Main">
         <Link href="/obituary" aria-current={current === "obituary" ? "page" : undefined}>Obituary</Link>
+        <Link href="/wallet" aria-current={current === "wallet" ? "page" : undefined}>Wallet</Link>
         <Link href="/method" aria-current={current === "method" ? "page" : undefined}>Method</Link>
         <HeadSearchToggle dock={search === "dock"} />
         <ThemeToggle />
@@ -79,6 +90,7 @@ export function Footer() {
           <div>
             <h3>Product</h3>
             <Link href="/obituary">Obituary</Link>
+            <Link href="/wallet">Check your wallet</Link>
             <Link href="/method">Method</Link>
             <Link href="/agents">For agents</Link>
             <Link href="/snapshot/J149HSkELP6ZYQ3vX9JVWpnXms15htJViEeNBjuCpump">Example report</Link>

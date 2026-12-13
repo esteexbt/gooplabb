@@ -89,7 +89,7 @@ The rules are the same for every token. The test tokens are an answer key, not s
 Every number in a report comes from the Coingecko API's onchain endpoints, with the Solana network ID `solana`. Gooplabb uses them to build each token's full price life from launch, find the time of death, see which wallets sold and who pulled liquidity, and run the health check on live tokens. The key is read on the server only and never reaches the browser. Every page that shows this data credits it with a link to Coingecko.
 
 <details>
-<summary><b>The nine endpoints, and what each is used for</b></summary>
+<summary><b>The ten endpoints, and what each is used for</b></summary>
 <br>
 
 | Endpoint | Used for |
@@ -103,6 +103,7 @@ Every number in a report comes from the Coingecko API's onchain endpoints, with 
 | `/onchain/networks/solana/tokens/{token}/top_holders` | Who holds supply now |
 | `/onchain/networks/solana/tokens/{token}/top_traders` | Who sold the most over the token's life |
 | `/onchain/networks/solana/tokens/{token}/holders_chart` | Holders arriving or leaving |
+| `/onchain/wallets/{address}/balances?networks=solana` | The wallet check: every token a wallet holds, largest value first |
 
 </details>
 
@@ -117,6 +118,8 @@ Gooplabb is built for Solana tokens. You paste a Solana token (SPL mint) address
 - **Liquidity:** liquidity added and pulled in PumpSwap and Meteora DAMM v2 pools.
 - **Holders:** who holds supply now, and holders arriving or leaving over time.
 - **The token's own settings:** whether its mint or freeze authority is still active, and how much the developer address holds.
+
+- **Your wallet:** connect a Solana wallet (Phantom, Solflare, Backpack) or paste any wallet address, and Gooplabb reads the wallet's Solana token balances, then checks every token in it: which already died and how, and which live ones show Watch flags. Read-only: the wallet is never asked to sign anything.
 
 The agent API gives Solana trading agents the same answer as JSON, so a bot can check a token before it trades it.
 
