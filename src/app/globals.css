@@ -1119,7 +1119,7 @@ td[data-tone] { color: var(--tone); }
 @media (max-width: 720px) { .ph-verdict .ph-headline { height: 2rem; width: 75%; } }
 
 /* Wallet check */
-.wallet-entry { display: grid; gap: 14px; max-width: 560px; margin: 32px auto 0; }
+.wallet-entry { display: grid; gap: 14px; width: 100%; max-width: 640px; margin: 0 auto; }
 
 .wallet-entry .dock-slot, .wallet-entry .dock-bar { width: 100%; }
 .wallet-paste .search { max-width: none; }
