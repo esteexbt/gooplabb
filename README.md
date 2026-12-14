@@ -11,18 +11,41 @@
   <a href="https://www.gooplabb.com/method">How it decides</a>
 </p>
 
+<h3 align="center">Gooplabb tells you how any Solana token died,<br>and whether the one you're holding is showing the same signs.</h3>
+
 <p align="center">
-  Built for <b>Long Tail</b>, the Solana hackathon by CoinGecko API and Superteam (1 to 15 Dec 2026).<br>
-  Track: Analytics, Data & Media. Data by Coingecko API.
+  <a href="https://youtu.be/_j8pH9f525Y"><b>Watch the 2-minute demo</b></a>
 </p>
 
 <br>
 
-Paste a Solana token address. If the token is dead, Gooplabb finds when it died and names the cause, with the on-chain evidence behind every claim. If it is still trading, Gooplabb checks it for the conditions found in tokens that collapsed. Trading agents get the same answer as JSON from one API call.
+Most Solana tokens die, and nobody can say how. The chart shows the drop, but not who sold, whether the liquidity was pulled, or whether people just drifted away. So every dead token gets the same word, "rugged", and nobody learns anything.
 
-When the evidence doesn't fit a rule, Gooplabb says "inconclusive" instead of guessing. It describes what addresses did on-chain, never intent. Not financial advice.
+Gooplabb reads the trail every token leaves on-chain and tells you what actually happened.
 
-**[Watch the demo (1 min 51 s)](https://youtu.be/_j8pH9f525Y)** · **[Open Gooplabb](https://www.gooplabb.com)**
+- **Check a token.** Paste any Solana token. If it's dead, see when it died, the cause, and the wallets that sold. If it's alive, see whether it shows the conditions found in tokens that collapsed before.
+- **Check your wallet.** Connect any Solana wallet, or paste an address, and every token you hold is checked at once. Read-only, nothing to sign.
+- **Read the obituary.** The Solana tokens that died in the last 24 hours, each with a cause of death, updated every hour.
+- **Plug in an agent.** Trading bots get the same answer as JSON from one call, so they can check a token before they buy it.
+
+When the evidence isn't clear, Gooplabb says "inconclusive" instead of guessing. On 10 tokens with a documented fate it scored **4 correct, 0 wrong, 6 inconclusive**. It describes what addresses did, never why, and never what you should buy.
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logos/gooplabb-mark-white.svg">
+    <img width="88" alt="The Gooplabb mark: a blob of goop with two cut-out eyes and a drip that curls back into its body." src="public/brand/logos/gooplabb-mark-black.svg">
+  </picture>
+</p>
+
+<p align="center"><b>Meet the goop.</b> The mark is a blob of goop with two cut-out eyes. Its drip reaches out and curls back into the body, like liquidity leaving a pool, or a token melting down to nothing. It's what's left when a token dies, and Gooplabb follows the trail back to how it happened.<br><a href="https://www.gooplabb.com/brand">See the full brand: logo, colours, type, icons and share cards</a></p>
+
+<p align="center">
+  <img width="32%" alt="Share card: insider dump" src="public/brand/cards/share-card-insider-dump-1080.png">
+  <img width="32%" alt="Share card: liquidity pull" src="public/brand/cards/share-card-liquidity-pull-1080.png">
+  <img width="32%" alt="Share card: still trading" src="public/brand/cards/share-card-still-trading-1080.png">
+</p>
 
 <br>
 
@@ -160,6 +183,8 @@ Open http://localhost:3000. Without a key, the sample reports at `/demo/rug_pull
 - A wallet is an address, not a person.
 
 ## What is new
+
+Built for **Long Tail**, the Solana hackathon by CoinGecko API and Superteam (1 to 15 Dec 2026), in the Analytics, Data & Media track. Data by Coingecko API.
 
 All code and design in this repository were made from 1 December 2026 for this hackathon. The Gooplabb name comes from the owner's earlier design work; no code from any earlier Gooplabb project was reused.
 
