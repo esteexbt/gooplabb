@@ -1145,7 +1145,8 @@ td[data-tone] { color: var(--tone); }
 .section-block table tbody tr:last-child > td { padding-bottom: 0; }
 
 /* Card download picker */
-.card-dialog { width: min(560px, calc(100vw - 32px), calc(100svh - 250px)); min-width: min(340px, calc(100vw - 32px)); overflow: hidden; }
+.card-dialog { width: min(560px, calc(100vw - 32px), calc(100svh - 250px)); min-width: min(340px, calc(100vw - 32px)); overflow: hidden; padding: 16px; }
+.card-dialog .wd-head { margin-bottom: 12px; padding-left: 4px; }
 .cd-frame { container-type: inline-size; }
 .cd-preview { position: relative; height: 100cqw; border-radius: 16px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line-strong); transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .cd-preview[data-size="wide"] { height: calc(100cqw * 630 / 1200); }

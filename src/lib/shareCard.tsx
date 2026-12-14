@@ -198,7 +198,7 @@ export async function reportCard(report: Report, opts: { sample?: boolean; size?
   const C = PALETTES[opts.theme ?? "dark"];
   const { width: W, height: H } = CARD_SIZES[size];
   const sq = size === "square";
-  const pad = sq ? 80 : 72;
+  const pad = sq ? 56 : 52;
   const { verdict, stats, token } = report;
   const tone = toneOf(verdict.cls, C);
   const vt = valueTone(verdict.cls, C);
@@ -206,10 +206,11 @@ export async function reportCard(report: Report, opts: { sample?: boolean; size?
 
   // Layout from the brand kit's card(): everything hangs off the logo row.
   const y0 = pad + 120;
-  const chart = sq ? { x: pad, y: y0 + 290, w: W - 2 * pad, h: 260 } : { x: W - pad - 440, y: y0 - 40, w: 440, h: 230 };
+  const statsBase = H - pad - 96;
+  // On the square card the chart fills the space down to the stats row.
+  const chart = sq ? { x: pad, y: y0 + 290, w: W - 2 * pad, h: statsBase - 90 - (y0 + 290) } : { x: W - pad - 440, y: y0 - 40, w: 440, h: 230 };
   const textW = sq ? W - 2 * pad : chart.x - pad - 40;
   const series = cardSeries(report, chart.w, chart.h);
-  const statsBase = H - pad - 96;
 
   const name = token.name.length > 26 ? `${token.name.slice(0, 25)}…` : token.name;
   const sameName = token.symbol.toLowerCase() === token.name.toLowerCase();
@@ -289,7 +290,7 @@ export async function reportCard(report: Report, opts: { sample?: boolean; size?
 export async function fallbackCard(line: string, size: CardSize = "wide", theme: CardTheme = "dark"): Promise<ImageResponse> {
   const { width: W, height: H } = CARD_SIZES[size];
   const C = PALETTES[theme];
-  const pad = size === "square" ? 80 : 72;
+  const pad = size === "square" ? 56 : 52;
   return new ImageResponse(
     (
       <div style={{ width: W, height: H, display: "flex", position: "relative", background: C.bg }}>
