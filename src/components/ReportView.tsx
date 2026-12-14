@@ -3,7 +3,8 @@ import { CHAINS } from "@/lib/chains";
 import { date, dateTime, duration, pct, price, shortAddress } from "@/lib/format";
 import { dexName, sourceName } from "@/lib/analysis/analyse";
 import type { Report, SourceKey, Tone, VerdictClass, WalletRole } from "@/lib/analysis/types";
-import { cardFileName, shareOnXUrl } from "@/lib/share";
+import { shareOnXUrl } from "@/lib/share";
+import { CardDownload } from "./CardDownload";
 import { Attribution } from "./Chrome";
 import { ReportNav, type NavSection } from "./ReportNav";
 import { Timeline } from "./Timeline";
@@ -99,12 +100,9 @@ export function ReportView({
           <div className="meta">
             <span className="pill" data-tone={STATUS_TONE[report.status]}>{STATUS_TEXT[report.status]}</span>
             {verdict.confidence ? <span className="pill" data-c={verdict.confidence}>{CONFIDENCE_TEXT[verdict.confidence]}</span> : null}
-            <Link className="method-link" href="/method">How this was decided</Link>
             {sharePath ? (
               <span className="share-actions">
-                <a className="share-x" href={`${sharePath}/card`} download={cardFileName(report)}>
-                  Download card
-                </a>
+                <CardDownload href={`${sharePath}/card`} />
                 <a className="share-x" href={shareOnXUrl(report, sharePath)} target="_blank" rel="noopener noreferrer">
                   Share on X
                 </a>
@@ -247,7 +245,12 @@ export function ReportView({
 
       {/* 5. Evidence */}
       {report.signals.length ? (
-        <Section id="evidence" title="Evidence" lede="What was measured, the rule each measurement is held to, and the result. Rows with a dot are the ones the verdict rests on.">
+        <Section id="evidence" title="Evidence" lede={
+            <>
+              What was measured, the rule each measurement is held to, and the result. Rows with a dot are the ones the verdict rests on.{" "}
+              <Link href="/method">See how every verdict is decided</Link>.
+            </>
+          }>
           <div className="table-wrap">
             <table className="data evidence">
               <thead>
@@ -343,7 +346,7 @@ export function ReportView({
 }
 
 /** Every section has the same shape: title and one line of context, then full-width content. */
-function Section({ id, title, lede, children }: { id: string; title: string; lede?: string; children: React.ReactNode }) {
+function Section({ id, title, lede, children }: { id: string; title: string; lede?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="section-block" id={id} aria-labelledby={`${id}-h`}>
       <div className="section-head">

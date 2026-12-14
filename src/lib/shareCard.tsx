@@ -21,7 +21,7 @@ export const CARD_SIZES: Record<CardSize, { width: number; height: number }> = {
   square: { width: 1080, height: 1080 },
 };
 
-const C = {
+const DARK = {
   bg: "#000000",
   pill: "#161616",
   rule: "#1F1F1F",
@@ -33,15 +33,30 @@ const C = {
   alive: "#6FD39A",
 };
 
-/** Colour of the headline and the death line, by verdict. */
-const TONE: Record<VerdictClass, string> = {
-  rug_pull: C.death,
-  insider_dump: C.death,
-  slow_bleed: C.caution,
-  organic_fade: C.caution,
-  still_alive: C.alive,
-  inconclusive: C.text,
+/** The same card on a light ground, in the site's light-theme colours. */
+const LIGHT: typeof DARK = {
+  bg: "#F6F6F3",
+  pill: "#E9E9E4",
+  rule: "#E2E2DD",
+  text: "#1A1D1C",
+  muted: "#5D6560",
+  faint: "#8B928D",
+  death: "#C2402F",
+  caution: "#A8690C",
+  alive: "#1F8A4C",
 };
+
+export type CardTheme = "dark" | "light";
+type Palette = typeof DARK;
+const PALETTES: Record<CardTheme, Palette> = { dark: DARK, light: LIGHT };
+
+/** Colour of the headline and the death line, by verdict. */
+function toneOf(cls: VerdictClass, C: Palette): string {
+  if (cls === "rug_pull" || cls === "insider_dump") return C.death;
+  if (cls === "slow_bleed" || cls === "organic_fade") return C.caution;
+  if (cls === "still_alive") return C.alive;
+  return C.text;
+}
 
 type Font = { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" };
 let fonts: Promise<Font[]> | null = null;
@@ -120,7 +135,7 @@ function cardSeries(report: Report, w: number, h: number) {
 }
 
 /** Value colours, as in the brand kit: red for deaths, amber for slow ones, green for alive. */
-function valueTone(cls: VerdictClass): string | undefined {
+function valueTone(cls: VerdictClass, C: Palette): string | undefined {
   if (cls === "rug_pull" || cls === "insider_dump") return C.death;
   if (cls === "slow_bleed" || cls === "organic_fade") return C.caution;
   return undefined;
@@ -157,7 +172,7 @@ function T({ x, base, size, children, color, weight = 400, mono = false, track =
   return <div style={style}>{children}</div>;
 }
 
-function Pill({ right, top, label }: { right: number; top: number; label: string }) {
+function Pill({ right, top, label, C }: { right: number; top: number; label: string; C: Palette }) {
   return (
     <div style={{ position: "absolute", right, top, height: 43, borderRadius: 22, background: C.pill, color: C.muted, fontFamily: "Manrope", fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", padding: "0 22px" }}>
       {label}
@@ -165,27 +180,28 @@ function Pill({ right, top, label }: { right: number; top: number; label: string
   );
 }
 
-function Logo({ x, y }: { x: number; y: number }) {
+function Logo({ x, y, color }: { x: number; y: number; color: string }) {
   // The brand kit's lockup at 24px cap height: the mark is 37.2px tall.
   const scale = 0.12;
   return (
     <svg style={{ position: "absolute", left: x, top: y }} width={LOCKUP_W * scale} height={LOCKUP_H * scale} viewBox={`0 0 ${LOCKUP_W} ${LOCKUP_H}`}>
       {/* Paths written out here: the image renderer only accepts plain SVG elements. */}
-      <path transform="scale(0.31)" fill={C.text} fillRule="evenodd" d={GOOP_PATH} />
-      <path transform="translate(404.02 255) scale(0.13889)" fill={C.text} d={WORDMARK_PATH} />
+      <path transform="scale(0.31)" fill={color} fillRule="evenodd" d={GOOP_PATH} />
+      <path transform="translate(404.02 255) scale(0.13889)" fill={color} d={WORDMARK_PATH} />
     </svg>
   );
 }
 
 /** The card for one report, in either size. */
-export async function reportCard(report: Report, opts: { sample?: boolean; size?: CardSize } = {}): Promise<ImageResponse> {
+export async function reportCard(report: Report, opts: { sample?: boolean; size?: CardSize; theme?: CardTheme } = {}): Promise<ImageResponse> {
   const size = opts.size ?? "wide";
+  const C = PALETTES[opts.theme ?? "dark"];
   const { width: W, height: H } = CARD_SIZES[size];
   const sq = size === "square";
   const pad = sq ? 80 : 72;
   const { verdict, stats, token } = report;
-  const tone = TONE[verdict.cls];
-  const vt = valueTone(verdict.cls);
+  const tone = toneOf(verdict.cls, C);
+  const vt = valueTone(verdict.cls, C);
   const dying = report.status === "dead" || report.status === "dying";
 
   // Layout from the brand kit's card(): everything hangs off the logo row.
@@ -217,8 +233,8 @@ export async function reportCard(report: Report, opts: { sample?: boolean; size?
   return new ImageResponse(
     (
       <div style={{ width: W, height: H, display: "flex", position: "relative", background: C.bg }}>
-        <Logo x={pad} y={pad - 6} />
-        <Pill right={pad} top={pad - 10} label={opts.sample ? "Sample" : "Solana token report"} />
+        <Logo x={pad} y={pad - 6} color={C.text} />
+        <Pill right={pad} top={pad - 10} label={opts.sample ? "Sample" : "Solana token report"} C={C} />
 
         <T x={pad} base={y0} size={30} weight={600} color={C.text} track={-0.3}>
           {symbol ? `${name}  ${symbol}` : name}
@@ -270,13 +286,14 @@ export async function reportCard(report: Report, opts: { sample?: boolean; size?
 }
 
 /** When there's no report to show (bad address, API down): a plain branded card. */
-export async function fallbackCard(line: string, size: CardSize = "wide"): Promise<ImageResponse> {
+export async function fallbackCard(line: string, size: CardSize = "wide", theme: CardTheme = "dark"): Promise<ImageResponse> {
   const { width: W, height: H } = CARD_SIZES[size];
+  const C = PALETTES[theme];
   const pad = size === "square" ? 80 : 72;
   return new ImageResponse(
     (
       <div style={{ width: W, height: H, display: "flex", position: "relative", background: C.bg }}>
-        <Logo x={pad} y={pad - 6} />
+        <Logo x={pad} y={pad - 6} color={C.text} />
         <T x={pad} base={H / 2} size={size === "square" ? 76 : 84} color={C.text} track={-2} width={W - 2 * pad}>
           How did this token die?
         </T>
