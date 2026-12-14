@@ -4,6 +4,7 @@ import { FootScene } from "./FootScene";
 import { AddressForm } from "./AddressForm";
 import { GoopMark } from "./GoopMark";
 import { HeadSearchToggle } from "./HeadSearchToggle";
+import { MobileMenu } from "./MobileMenu";
 import { StickyHead } from "./StickyHead";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -43,6 +44,7 @@ export function Header({
         <Link href="/method" aria-current={current === "method" ? "page" : undefined}>Method</Link>
         <HeadSearchToggle dock={search === "dock"} />
         <ThemeToggle />
+        <MobileMenu />
       </nav>
     </StickyHead>
   );
