@@ -115,9 +115,9 @@ export default function BrandPage() {
             <Download href={KIT} primary>
               Download the brand kit
             </Download>
-            <Download href={GUIDE}>
+            <a className="bk-btn" href={GUIDE} target="_blank" rel="noopener noreferrer">
               Read the guidelines
-            </Download>
+            </a>
           </div>
         </section>
 
@@ -357,9 +357,9 @@ export default function BrandPage() {
             <Download href={KIT} primary>
               Download the brand kit
             </Download>
-            <Download href={GUIDE}>
+            <a className="bk-btn" href={GUIDE} target="_blank" rel="noopener noreferrer">
               Read the guidelines
-            </Download>
+            </a>
           </div>
         </section>
       </main>
