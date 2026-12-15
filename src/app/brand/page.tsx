@@ -320,22 +320,24 @@ export default function BrandPage() {
         <section className="home-section" id="voice" aria-labelledby="voice-h">
           <h2 id="voice-h">How we write</h2>
           <p className="section-lede">Say what the data shows, in plain words. Describe what wallets did, never why. No hype, no slang in the product, no exclamation marks.</p>
-          <table className="bk-voice">
-            <thead>
-              <tr>
-                <th scope="col">Write this</th>
-                <th scope="col">Not this</th>
-              </tr>
-            </thead>
-            <tbody>
-              {VOICE.map(([good, bad]) => (
-                <tr key={good}>
-                  <td>{good}</td>
-                  <td>{bad}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="bk-voice">
+            <section className="bk-voice-card" data-kind="do" aria-label="Write this">
+              <h3>Write this</h3>
+              <ul>
+                {VOICE.map(([good]) => (
+                  <li key={good}>{good}</li>
+                ))}
+              </ul>
+            </section>
+            <section className="bk-voice-card" data-kind="dont" aria-label="Not this">
+              <h3>Not this</h3>
+              <ul>
+                {VOICE.map(([good, bad]) => (
+                  <li key={good}>{bad}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
           <ul className="bk-musts">
             <li>
               <strong>Credit the data.</strong> Anything that shows CoinGecko data carries &quot;Data by Coingecko API&quot;.
