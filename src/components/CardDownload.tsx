@@ -44,6 +44,36 @@ export function CardDownload({ href }: { href: string }) {
   }, [ready, top, layers.length]);
 
   // Wait a frame so the image is painted hidden first, then fades in.
+  const [saving, setSaving] = useState<"idle" | "working" | "done">("idle");
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  // Fetch the card, save it, say so, then close: a plain link gives no sign anything happened.
+  async function download() {
+    setSaveError(null);
+    setSaving("working");
+    try {
+      const res = await fetch(`${href}?${query}`);
+      if (!res.ok) throw new Error(String(res.status));
+      const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? "gooplabb-card.png";
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      setSaving("done");
+      setTimeout(() => {
+        dialog.current?.close();
+        setSaving("idle");
+      }, 1400);
+    } catch {
+      setSaving("idle");
+      setSaveError("The card didn't download. Try again in a moment.");
+    }
+  }
+
   const markReady = (src: string) => requestAnimationFrame(() => setReady((r) => (r.has(src) ? r : new Set(r).add(src))));
 
   useEffect(() => {
@@ -105,9 +135,24 @@ export function CardDownload({ href }: { href: string }) {
           </div>
         </div>
 
-        <a className="button cd-download" href={`${href}?${query}`} download>
-          Download {size === "wide" ? "wide" : "square"} card
-        </a>
+        <button type="button" className="button cd-download" onClick={download} disabled={saving !== "idle"} data-state={saving}>
+          {saving === "working" ? (
+            <>
+              <span className="cd-spinner" aria-hidden="true" />
+              Preparing card…
+            </>
+          ) : saving === "done" ? (
+            <>
+              <svg className="cd-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              Saved to your downloads
+            </>
+          ) : (
+            `Download ${size === "wide" ? "wide" : "square"} card`
+          )}
+        </button>
+        {saveError ? <p className="wallet-error cd-error" role="alert">{saveError}</p> : null}
       </dialog>
     </>
   );
