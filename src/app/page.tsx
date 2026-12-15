@@ -111,9 +111,34 @@ export default async function Home() {
         <section className="section home-section" aria-labelledby="wallet-h">
           <h2 id="wallet-h">Check everything you hold</h2>
           <p className="section-lede">Connect or paste a Solana wallet. Every token in it gets checked at once: which already died and how, and which live ones show warning signs. Read-only, nothing to sign.</p>
-          <p className="ob-more">
-            <Link href="/wallet">Check your wallet</Link>
-          </p>
+          <Link href="/wallet" className="home-agent home-wallet" aria-label="Check your wallet">
+            <div className="ha-req">
+              <span className="hw-connect">Connect any Solana wallet</span>
+              <p>Phantom, Solflare, Backpack and the rest, or paste an address. Only the public address is read.</p>
+              <span className="ha-cta">Check your wallet</span>
+            </div>
+            <div className="hw-list" aria-hidden="true">
+              <span className="hw-cap">Example wallet</span>
+              <ul>
+                <li>
+                  <b>HNUT</b>
+                  <span data-tone="bad">Dead: Insider dump</span>
+                </li>
+                <li>
+                  <b>TRUMP</b>
+                  <span data-tone="warn">Slow bleed</span>
+                </li>
+                <li>
+                  <b>LIBRA</b>
+                  <span>Inconclusive</span>
+                </li>
+                <li>
+                  <b>USDC</b>
+                  <span data-tone="good">All checks clear</span>
+                </li>
+              </ul>
+            </div>
+          </Link>
         </section>
 
         <section className="section home-section" aria-labelledby="agents-h">

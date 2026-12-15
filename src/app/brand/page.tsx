@@ -113,10 +113,10 @@ export default function BrandPage() {
           <p className="bk-lede">A blob of goop, two holes for eyes, and a lot of black. Everything you need to show Gooplabb properly, free to download.</p>
           <div className="bk-actions">
             <Download href={KIT} primary>
-              Download the brand kit <span>ZIP, 7.8 MB</span>
+              Download the brand kit
             </Download>
             <Download href={GUIDE}>
-              Guidelines <span>PDF</span>
+              Read the guidelines
             </Download>
           </div>
         </section>
@@ -355,10 +355,10 @@ export default function BrandPage() {
           <p>Logos, colours, fonts, icons, social images, share cards, flyers and the full guidelines, in one file.</p>
           <div className="bk-actions">
             <Download href={KIT} primary>
-              Download the brand kit <span>ZIP, 7.8 MB</span>
+              Download the brand kit
             </Download>
             <Download href={GUIDE}>
-              Guidelines <span>PDF</span>
+              Read the guidelines
             </Download>
           </div>
         </section>
